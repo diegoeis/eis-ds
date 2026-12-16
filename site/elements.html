@@ -18,19 +18,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="../src/web/web.css">
 <style>
 /* page-only layout for the specimens */
-.doc-demo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-200);padding:var(--space-300) var(--space-200)}
-.doc-demo + .doc-demo{border-top:var(--border-width-100) solid var(--line)}
+.doc-demo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-sm);padding:var(--spacing-md) var(--spacing-sm)}
+.doc-demo + .doc-demo{border-top:var(--border-width-100) solid var(--color-hairline)}
 .doc-demo--col{flex-direction:column;align-items:stretch}
 .doc-demo__name{flex-basis:100%}
-.doc-note{padding:var(--space-200);color:var(--ink-muted)}
-.doc-note code{color:var(--ink)}
+.doc-note{padding:var(--spacing-sm);color:var(--color-ink-muted)}
+.doc-note code{color:var(--color-ink)}
 .doc-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.doc-compare > div{padding:var(--space-300) var(--space-200);display:flex;flex-direction:column;gap:var(--space-200)}
-.doc-compare > div + div{border-left:var(--border-width-100) solid var(--line)}
-.doc-compare p.doc-row{display:flex;flex-wrap:wrap;gap:var(--space-100);align-items:center}
+.doc-compare > div{padding:var(--spacing-md) var(--spacing-sm);display:flex;flex-direction:column;gap:var(--spacing-sm)}
+.doc-compare > div + div{border-left:var(--border-width-100) solid var(--color-hairline)}
+.doc-compare p.doc-row{display:flex;flex-wrap:wrap;gap:var(--spacing-xs);align-items:center}
 @media (max-width:640px){
   .doc-compare{grid-template-columns:minmax(0,1fr)}
-  .doc-compare > div + div{border-left:0;border-top:var(--border-width-100) solid var(--line)}
+  .doc-compare > div + div{border-left:0;border-top:var(--border-width-100) solid var(--color-hairline)}
 }
 </style>
 </head>
@@ -104,7 +104,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <p class="doc-note"><code>.eis-button</code> (white) + <code>--black</code> · <code>--ghost</code> · <code>--accent</code> · <code>--success</code>. Variants change colour only. Sizes: <code>--sm</code> · default · <code>--lg</code>. Icons (Lucide, <code>eis-icon</code>) go left or right of the text. <code>--icon</code>: square, icon only, with <code>aria-label</code> and <code>title</code>. One <code>--black</code> per view; <code>--accent</code> only for the action that is itself the accent (record, go live).</p>
     </div>
-    <p><code>eis-actions</code> groups the buttons that end a form or a step: at the right, in a row that wraps, under a <code>--line</code>. The <code>--primary</code> button goes last. It works in an <code>eis-form</code> (see Fields), at the end of a panel body, or with no panel. The Save of a settings panel stays in <code>eis-panel__footer</code>.</p>
+    <p><code>eis-actions</code> groups the buttons that end a form or a step: at the right, in a row that wraps, under a <code>--color-hairline</code>. The <code>--primary</code> button goes last. It works in an <code>eis-form</code> (see Fields), at the end of a panel body, or with no panel. The Save of a settings panel stays in <code>eis-panel__footer</code>.</p>
     <div>
       <div class="eis-panel">
         <div class="eis-panel__body">
@@ -193,7 +193,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="eis-web-doc" id="fields" aria-labelledby="fields-h">
     <header>
       <h2 id="fields-h"><small class="eis-label">03</small>Fields</h2>
-      <p>Label above, in the label style. Hint and error below, in mono. Control outlines use <code>--ink-muted</code> so they pass the 3:1 contrast WCAG asks of components.</p>
+      <p>Label above, in the label style. Hint and error below, in mono. Control outlines use <code>--color-ink-muted</code> so they pass the 3:1 contrast WCAG asks of components.</p>
     </header>
     <form class="eis-panel eis-form" action="#" onsubmit="return false">
       <div class="eis-field">
@@ -314,7 +314,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="eis-web-doc" id="table" aria-labelledby="table-h">
     <header>
       <h2 id="table-h"><small class="eis-label">05</small>Table</h2>
-      <p>A real <code>&lt;table&gt;</code>. Hairlines between rows, no zebra, cells vertically centred (top-aligned in a row that holds an <code>eis-disclosure</code>), numbers in mono and right-aligned. A selected row (<code>aria-selected="true"</code>) gets <code>--surface-selected</code>.</p>
+      <p>A real <code>&lt;table&gt;</code>. Hairlines between rows, no zebra, cells vertically centred (top-aligned in a row that holds an <code>eis-disclosure</code>), numbers in mono and right-aligned. A selected row (<code>aria-selected="true"</code>) gets <code>--color-surface-selected</code>.</p>
     </header>
     <div class="eis-panel eis-web-scroll">
       <table class="eis-table">
@@ -386,7 +386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </details>
         <details class="eis-disclosure">
           <summary><h3>Stacked disclosure</h3><span class="eis-mono">3</span></summary>
-          <p class="doc-note">Stacked disclosures get a <code>--line</code> between them. A closed summary under the pointer gets <code>--surface-hover</code>, and its count turns <code>--ink</code>.</p>
+          <p class="doc-note">Stacked disclosures get a <code>--color-hairline</code> between them. A closed summary under the pointer gets <code>--color-surface-hover</code>, and its count turns <code>--color-ink</code>.</p>
         </details>
       </section>
     </div>

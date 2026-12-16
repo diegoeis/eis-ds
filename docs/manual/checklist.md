@@ -8,7 +8,7 @@ Run this before calling a piece, element or token done. Every box must be true.
 - [ ] Uses only shared classes and the classes of its own scope.
 - [ ] Scope CSS or a page in `site/` changed? `python3 scripts/check-css.py` passes.
 - [ ] No raw colours, font sizes, spacing or radii (only the exceptions in `tokens-usage.md` §8).
-- [ ] Backgrounds, text, lines and accent use roles (`--surface-*`, `--ink*`, `--line`, `--accent*`), not primitives.
+- [ ] Backgrounds, text, lines and accent use roles (`--color-surface-*`, `--color-ink*`, `--color-hairline`, `--color-accent*`), not primitives.
 - [ ] Does not restyle any element from `elements.css`.
 - [ ] Every class of the system starts with `eis-`. Every `eis-*` class on the page exists in eis-ds. Classes of your own page CSS use your own prefix (`doc-` on the pages of this repository).
 - [ ] Variants change colour only.
@@ -33,14 +33,14 @@ Run this before calling a piece, element or token done. Every box must be true.
 
 - [ ] Accent used once per piece, ≤ 5% of the area (or one declared accent block). Small state marks (a count badge, an overdue dot) do not count.
 - [ ] Statuses are chips. Actions are buttons. The main action is `eis-button--primary` (one per view, or one per panel that saves on its own). In an app page head it is `eis-button--accent`, the page's one accent. Remove/delete is `eis-button--danger`.
-- [ ] Every border and divider is `--line`, 1px.
+- [ ] Every border and divider is `--color-hairline`, 1px.
 - [ ] Numbers are mono and tabular. Labels use the label style. Running text is in sentence case.
 - [ ] Two surface levels only: canvas and panel. No panel inside a panel.
 
 ## Contrast
 
 - [ ] You measured every text/background pair that is not in the pairing table (`tokens-usage.md` §1): ≥ 4.5:1 text, ≥ 3:1 large text and UI graphics.
-- [ ] No white or `--ink-inverse` on `--accent`. No `--accent` as text.
+- [ ] No white or `--color-ink-inverse` on `--color-accent`. No `--color-accent` as text.
 
 ## Responsive
 

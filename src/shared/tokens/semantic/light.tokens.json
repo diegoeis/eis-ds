@@ -1,98 +1,101 @@
 {
-  "surface": {
+  "color": {
     "$type": "color",
     "canvas": {
       "$value": "{color.neutral.0}",
       "$description": "Page background. Solid; no grid."
     },
-    "panel": {
-      "$value": "{color.white}",
-      "$description": "Content surface: panels, the sidebar, fields, tables. White. The second and last surface level. Same value as surface.raised today, with another role."
+    "surface": {
+      "panel": {
+        "$value": "{color.white}",
+        "$description": "Content surface: panels, the sidebar, fields, tables. White. The second and last surface level. Same value as color.surface.raised today, with another role."
+      },
+      "head": {
+        "$value": "{color.neutral.200}",
+        "$description": "Head strip of a panel (eis-panel__head). Text on it is --color-ink: --color-ink-muted fails there (4.2:1). Not a page surface."
+      },
+      "selected": {
+        "$value": "{color.neutral.50}",
+        "$description": "Background of a selected table row (aria-selected=true; a checked checkbox does not select the row). Every text role still passes on it: ink 16.6:1, ink-muted 4.5:1, accent-ink 5.0:1. Not a page surface."
+      },
+      "hover": {
+        "$value": "{color.neutral.100}",
+        "$description": "Background of a closed disclosure summary under the pointer. Text on it is --color-ink (15.7:1); --color-ink-muted fails there (4.3:1), so muted helpers in the summary take --color-ink on hover. Not a page surface."
+      },
+      "raised": {
+        "$value": "{color.white}",
+        "$description": "Background of a default button: a control raised above the canvas. Same value as color.surface.panel today, with another role (a control, not a content area). Not for page areas."
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}",
+        "$description": "The dark surface: active nav item, checked tab, table head, solid tag, black button. The primary button uses color.primary."
+      }
     },
-    "head": {
-      "$value": "{color.neutral.200}",
-      "$description": "Head strip of a panel (eis-panel__head). Text on it is --ink: --ink-muted fails there (4.2:1). Not a page surface."
-    },
-    "selected": {
-      "$value": "{color.neutral.50}",
-      "$description": "Background of a selected table row (aria-selected=true; a checked checkbox does not select the row). Every text role still passes on it: ink 16.6:1, ink-muted 4.5:1, accent-ink 5.0:1. Not a page surface."
-    },
-    "hover": {
-      "$value": "{color.neutral.100}",
-      "$description": "Background of a closed disclosure summary under the pointer. Text on it is --ink (15.7:1); --ink-muted fails there (4.3:1), so muted helpers in the summary take --ink on hover. Not a page surface."
-    },
-    "raised": {
-      "$value": "{color.white}",
-      "$description": "Background of a default button: a control raised above the canvas. Same value as surface.panel today, with another role (a control, not a content area). Not for page areas."
-    },
-    "inverse": {
-      "$value": "{color.neutral.900}",
-      "$description": "Active nav item, primary button, solid tag."
-    }
-  },
-  "line": {
-    "$type": "color",
-    "$root": {
+    "hairline": {
       "$value": "{color.neutral.300}",
       "$description": "Every separator and border."
-    }
-  },
-  "ink": {
-    "$type": "color",
-    "$root": {
-      "$value": "{color.neutral.900}",
-      "$description": "Primary text."
-    },
-    "muted": {
-      "$value": "{color.neutral.600}",
-      "$description": "Labels, metadata, secondary text."
-    },
-    "inverse": {
-      "$value": "{color.neutral.0}",
-      "$description": "Text on surface.inverse."
-    }
-  },
-  "accent": {
-    "$type": "color",
-    "$root": {
-      "$value": "{color.orange.500}",
-      "$description": "Fills and marks for the one thing that matters: overdue, conflict, urgent."
     },
     "ink": {
-      "$value": "{color.orange.700}",
-      "$description": "Accent as text: overdue dates, current breadcrumb."
+      "$root": {
+        "$value": "{color.neutral.900}",
+        "$description": "Primary text."
+      },
+      "muted": {
+        "$value": "{color.neutral.600}",
+        "$description": "Labels, metadata, secondary text."
+      },
+      "inverse": {
+        "$value": "{color.neutral.0}",
+        "$description": "Text on color.surface.inverse."
+      }
     },
-    "on": {
+    "primary": {
+      "$value": "{color.neutral.900}",
+      "$description": "Fill of the main action of a view or of a panel: the primary button. Ink, not the accent."
+    },
+    "on-primary": {
+      "$value": "{color.neutral.0}",
+      "$description": "Text and icons placed on a primary fill."
+    },
+    "accent": {
+      "$root": {
+        "$value": "{color.orange.500}",
+        "$description": "Fills and marks for the one thing that matters: overdue, conflict, urgent."
+      },
+      "ink": {
+        "$value": "{color.orange.700}",
+        "$description": "Accent as text: overdue dates, current breadcrumb."
+      }
+    },
+    "on-accent": {
       "$value": "{color.neutral.900}",
       "$description": "Text placed on a accent fill."
-    }
-  },
-  "success": {
-    "$type": "color",
-    "$root": {
-      "$value": "{color.green.500}",
-      "$description": "Fill for a positive state: done, saved, sent. Use sparingly; it never competes with the accent."
     },
-    "ink": {
-      "$value": "{color.green.700}",
-      "$description": "Success as text: 'Saved', 'Sent'."
+    "success": {
+      "$root": {
+        "$value": "{color.green.500}",
+        "$description": "Fill for a positive state: done, saved, sent. Use sparingly; it never competes with the accent."
+      },
+      "ink": {
+        "$value": "{color.green.700}",
+        "$description": "Success as text: 'Saved', 'Sent'."
+      }
     },
-    "on": {
+    "on-success": {
       "$value": "{color.neutral.900}",
       "$description": "Text placed on a success fill."
-    }
-  },
-  "danger": {
-    "$type": "color",
-    "$root": {
-      "$value": "{color.red.500}",
-      "$description": "Fill for a destructive action on hover (eis-button--danger). Never decoration."
     },
-    "ink": {
-      "$value": "{color.red.700}",
-      "$description": "Danger as text and as the border of a danger button."
+    "danger": {
+      "$root": {
+        "$value": "{color.red.500}",
+        "$description": "Fill for a destructive action on hover (eis-button--danger). Never decoration."
+      },
+      "ink": {
+        "$value": "{color.red.700}",
+        "$description": "Danger as text and as the border of a danger button."
+      }
     },
-    "on": {
+    "on-danger": {
       "$value": "{color.neutral.900}",
       "$description": "Text placed on a danger fill."
     }

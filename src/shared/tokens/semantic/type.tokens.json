@@ -1,7 +1,7 @@
 {
-  "type": {
+  "typography": {
     "$type": "typography",
-    "$description": "Text styles. Each becomes per-property variables and a .type-<name> class.",
+    "$description": "Text styles. Each becomes per-property variables and a .eis-typography-<name> class.",
     "display": {
       "$value": {
         "fontFamily": "{font.family.sans}",
@@ -71,6 +71,16 @@
         "lineHeight": "{font.line-height.tight}"
       },
       "$description": "Uppercase panel labels, table heads, tags. Always text-transform: uppercase."
+    },
+    "button": {
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.200}",
+        "fontWeight": "{font.weight.medium}",
+        "letterSpacing": "{font.letter-spacing.wide}",
+        "lineHeight": "{font.line-height.tight}"
+      },
+      "$description": "Button and tab labels. Always text-transform: uppercase. A size (--sm, --lg) changes the font size only."
     }
   }
 }

@@ -20,50 +20,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="src/web/web.css">
 <style>
 /* Landing page only: illustrations and the specimen. Structure comes from src/web/web.css. */
-.doc-mini{background:var(--surface-panel);border:var(--border-width-100) solid var(--line);border-radius:var(--radius-100);padding:var(--space-100);display:grid;gap:calc(var(--space-100)/2);align-content:start;min-width:0}
-.doc-mini i{display:block;height:var(--space-100);background:var(--color-neutral-200);border-radius:var(--radius-full)}
-.doc-mini i.is-dark{background:var(--ink)}
-.doc-mini i.is-accent{background:var(--accent)}
-.doc-mini--ui{grid-template-columns:28% 1fr;gap:var(--space-100)}
-.doc-mini--ui > div{display:grid;gap:calc(var(--space-100)/2);align-content:start;min-width:0}
+.doc-mini{background:var(--color-surface-panel);border:var(--border-width-100) solid var(--color-hairline);border-radius:var(--rounded-sm);padding:var(--spacing-xs);display:grid;gap:calc(var(--spacing-xs)/2);align-content:start;min-width:0}
+.doc-mini i{display:block;height:var(--spacing-xs);background:var(--color-neutral-200);border-radius:var(--rounded-full)}
+.doc-mini i.is-dark{background:var(--color-ink)}
+.doc-mini i.is-accent{background:var(--color-accent)}
+.doc-mini--ui{grid-template-columns:28% 1fr;gap:var(--spacing-xs)}
+.doc-mini--ui > div{display:grid;gap:calc(var(--spacing-xs)/2);align-content:start;min-width:0}
 .doc-cells{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
 .doc-cells b{aspect-ratio:1;background:var(--color-neutral-300);border-radius:1px}
 .doc-cells b:nth-child(3n){background:var(--color-neutral-500)}
-.doc-cells b:nth-child(7n){background:var(--ink)}
-.doc-cells b:nth-child(13){background:var(--accent)}
-.doc-mini--slide{aspect-ratio:16/9;align-self:center;align-content:end;padding:var(--space-200)}
+.doc-cells b:nth-child(7n){background:var(--color-ink)}
+.doc-cells b:nth-child(13){background:var(--color-accent)}
+.doc-mini--slide{aspect-ratio:16/9;align-self:center;align-content:end;padding:var(--spacing-sm)}
 .doc-big{font-weight:var(--font-weight-light);font-size:var(--font-size-600);line-height:var(--font-line-height-tight);letter-spacing:var(--font-letter-spacing-tight)}
 .doc-mini--mail{width:70%;justify-self:center}
-.doc-mini--mail .doc-mailbtn{width:40%;height:var(--space-200);background:var(--ink);border-radius:2px;margin-top:calc(var(--space-100)/2)}
-.doc-mini--image{background:var(--ink);padding:0;overflow:hidden;border-color:var(--ink)}
+.doc-mini--mail .doc-mailbtn{width:40%;height:var(--spacing-sm);background:var(--color-ink);border-radius:2px;margin-top:calc(var(--spacing-xs)/2)}
+.doc-mini--image{background:var(--color-ink);padding:0;overflow:hidden;border-color:var(--color-ink)}
 .doc-mini--image svg{width:100%;height:100%;display:block}
-.doc-dotmark,.doc-ring,.doc-sq{width:var(--space-200);height:var(--space-200)}
-.doc-dotmark{border-radius:var(--radius-full);background:var(--accent)}
-.doc-ring{border-radius:var(--radius-full);border:var(--border-width-100) solid var(--ink-muted)}
-.doc-sq{border-radius:2px;border:var(--border-width-100) solid var(--line)}
-.doc-sq.is-panel{background:var(--surface-panel)}
-.doc-sq.is-canvas{background:var(--surface-canvas)}
-.doc-hair{width:var(--space-300);height:var(--border-width-100);background:var(--ink)}
+.doc-dotmark,.doc-ring,.doc-sq{width:var(--spacing-sm);height:var(--spacing-sm)}
+.doc-dotmark{border-radius:var(--rounded-full);background:var(--color-accent)}
+.doc-ring{border-radius:var(--rounded-full);border:var(--border-width-100) solid var(--color-ink-muted)}
+.doc-sq{border-radius:2px;border:var(--border-width-100) solid var(--color-hairline)}
+.doc-sq.is-panel{background:var(--color-surface-panel)}
+.doc-sq.is-canvas{background:var(--color-canvas)}
+.doc-hair{width:var(--spacing-md);height:var(--border-width-100);background:var(--color-ink)}
 .doc-aa{font-size:var(--font-size-500);line-height:1}
 .doc-aa.is-mono{font-family:var(--font-family-mono)}
-.doc-specimen{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-200);margin-top:var(--space-300)}
-.doc-specimen > *{border:var(--border-width-100) solid var(--line);border-radius:var(--radius-200);padding:var(--space-200);min-width:0}
-.doc-swatches{grid-column:span 7;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:var(--space-100);list-style:none;align-content:start}
-.doc-swatches li{display:grid;gap:var(--space-100)}
-.doc-swatches figure{aspect-ratio:1;border-radius:var(--radius-100);border:var(--border-width-100) solid var(--line);background:var(--sw)}
-.doc-swatches code{font-family:var(--font-family-mono);font-size:var(--font-size-100);color:var(--ink-muted);overflow-wrap:anywhere}
-.doc-type-card{grid-column:span 5;display:grid;gap:var(--space-200);align-content:space-between}
+.doc-specimen{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--spacing-sm);margin-top:var(--spacing-md)}
+.doc-specimen > *{border:var(--border-width-100) solid var(--color-hairline);border-radius:var(--rounded-md);padding:var(--spacing-sm);min-width:0}
+.doc-swatches{grid-column:span 7;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:var(--spacing-xs);list-style:none;align-content:start}
+.doc-swatches li{display:grid;gap:var(--spacing-xs)}
+.doc-swatches figure{aspect-ratio:1;border-radius:var(--rounded-sm);border:var(--border-width-100) solid var(--color-hairline);background:var(--sw)}
+.doc-swatches code{font-family:var(--font-family-mono);font-size:var(--font-size-100);color:var(--color-ink-muted);overflow-wrap:anywhere}
+.doc-type-card{grid-column:span 5;display:grid;gap:var(--spacing-sm);align-content:space-between}
 .doc-aa-big{font-weight:var(--font-weight-light);font-size:var(--web-font-size-specimen);line-height:var(--font-line-height-tight);letter-spacing:var(--font-letter-spacing-tight)}
-.doc-aa-big span{font-family:var(--font-family-mono);color:var(--ink-muted)}
-.doc-live{grid-column:span 12;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-200)}
+.doc-aa-big span{font-family:var(--font-family-mono);color:var(--color-ink-muted)}
+.doc-live{grid-column:span 12;display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-sm)}
 .doc-live > .eis-label{flex-basis:100%}
 @media (max-width:1024px){
   .doc-swatches,.doc-type-card{grid-column:span 12}
 }
-.doc-start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:var(--space-200);margin-top:var(--space-300)}
-.doc-start figure{display:grid;gap:var(--space-100);min-width:0;align-content:start}
+.doc-start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:var(--spacing-sm);margin-top:var(--spacing-md)}
+.doc-start figure{display:grid;gap:var(--spacing-xs);min-width:0;align-content:start}
 .doc-start .eis-web-code{margin-top:0;height:100%;white-space:pre-wrap;overflow-wrap:anywhere}
-.doc-start__note{margin-top:var(--space-200)}
+.doc-start__note{margin-top:var(--spacing-sm)}
 </style>
 <script src="src/web/js/lines.js" defer></script>
 </head>
@@ -195,12 +195,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </header>
         <div class="doc-specimen">
           <ul class="doc-swatches" aria-label="Colour roles">
-            <li><figure style="--sw:var(--surface-canvas)"></figure><code>surface-canvas</code></li>
-            <li><figure style="--sw:var(--surface-panel)"></figure><code>surface-panel</code></li>
-            <li><figure style="--sw:var(--line)"></figure><code>line</code></li>
-            <li><figure style="--sw:var(--ink-muted)"></figure><code>ink-muted</code></li>
-            <li><figure style="--sw:var(--ink)"></figure><code>ink</code></li>
-            <li><figure style="--sw:var(--accent)"></figure><code>accent</code></li>
+            <li><figure style="--sw:var(--color-canvas)"></figure><code>surface-canvas</code></li>
+            <li><figure style="--sw:var(--color-surface-panel)"></figure><code>surface-panel</code></li>
+            <li><figure style="--sw:var(--color-hairline)"></figure><code>line</code></li>
+            <li><figure style="--sw:var(--color-ink-muted)"></figure><code>ink-muted</code></li>
+            <li><figure style="--sw:var(--color-ink)"></figure><code>ink</code></li>
+            <li><figure style="--sw:var(--color-accent)"></figure><code>accent</code></li>
           </ul>
           <div class="doc-type-card">
             <span class="eis-label">Type</span>
@@ -340,7 +340,7 @@ Check the piece against the checklist before you finish.</code></pre>
   const a = el("svg", { viewBox: "0 0 200 150", preserveAspectRatio: "xMidYMid slice" });
   for (let i = 1; i <= 9; i++) a.appendChild(el("circle", { cx: 100, cy: 75, r: i * 11, fill: "none", stroke: "var(--color-neutral-600)", "stroke-width": .6 }));
   a.appendChild(el("line", { x1: 0, x2: 200, y1: 75, y2: 75, stroke: "var(--color-neutral-500)", "stroke-width": .6 }));
-  a.appendChild(el("circle", { cx: 133, cy: 53, r: 7, fill: "var(--accent)" }));
+  a.appendChild(el("circle", { cx: 133, cy: 53, r: 7, fill: "var(--color-accent)" }));
   document.getElementById("eis-art").appendChild(a);
 })();
 </script>

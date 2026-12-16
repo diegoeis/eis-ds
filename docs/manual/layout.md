@@ -80,13 +80,13 @@ Element roles:
 
 | Where | Space |
 |---|---|
-| Page padding | `--space-300` desktop, `--space-200` below 1024px |
-| Gap between page regions (header, metric row, panel grid) | `--space-300` |
-| Gap between panels in a grid | `--space-200` |
-| Panel padding, row padding | `--space-200` |
-| Inside components | `--space-100` |
+| Page padding | `--spacing-md` desktop, `--spacing-sm` below 1024px |
+| Gap between page regions (header, metric row, panel grid) | `--spacing-md` |
+| Gap between panels in a grid | `--spacing-sm` |
+| Panel padding, row padding | `--spacing-sm` |
+| Inside components | `--spacing-xs` |
 
-Surfaces: page on `--surface-canvas`, content in `--surface-panel` panels. Nothing else. No background grid, no gradients, no shadows.
+Surfaces: page on `--color-canvas`, content in `--color-surface-panel` panels. Nothing else. No background grid, no gradients, no shadows.
 
 ## 4. Grids and responsiveness
 
@@ -117,7 +117,7 @@ Every piece MUST work from 360px to wide screens with **no horizontal scroll**, 
 ## 6. Data visualisation
 
 - Data as a matrix of equal cells (like device keys) or thin bars. No pie charts, no 3D, no gradients.
-- Grey ramp for normal values, `--accent` only for the exception (see `tokens-usage.md` §2).
+- Grey ramp for normal values, `--color-accent` only for the exception (see `tokens-usage.md` §2).
 - Every chart has `role="img"` and an `aria-label` that states the numbers.
 - Legends are lists (`<ul>`), `aria-hidden` if the `aria-label` already carries the data.
 
@@ -127,7 +127,7 @@ eis-ds is several design systems in one. They share the same base and never conf
 
 | Folder | Use for | Load | Class prefix | Variable prefix |
 |---|---|---|---|---|
-| `src/shared/` | Every scope | Imported by each scope entry. Optional `shared/js/icons.js` (with Lucide) for icons, `shared/js/multiselect.js` for the multi-select, `shared/js/modal.js` for the modal | `eis-` | `--color-`, `--space-`, `--ink`… |
+| `src/shared/` | Every scope | Imported by each scope entry. Optional `shared/js/icons.js` (with Lucide) for icons, `shared/js/multiselect.js` for the multi-select, `shared/js/modal.js` for the modal | `eis-` | `--color-`, `--space-`, `--color-ink`… |
 | `src/web/` | Websites, landing pages, marketing pages, documentation | `web/web.css` or `dist/eis-web.min.css`, optional `web/js/lines.js` | `eis-web-` | `--web-` |
 | `src/app/` | Dashboards, tools, system screens | `app/app.css` or `dist/eis-app.min.css`, optional `app/js/sidebar.js` | `eis-app-` | `--app-` |
 
@@ -157,7 +157,7 @@ Rules:
 | `eis-web-lines` + `data-eis-web-lines` | Line art drawn by `web/js/lines.js`. Options: `data-seed`, `data-step` |
 | `eis-web-section` (`__head`, `__body`) | Landing section. `__head` holds the label, the `h2` and an optional `p`. The label and the title use the left five columns. The `p` goes to the right six columns, level with the bottom of the title. Do not put a class on the `p` and do not move it out of `__head`. Without a `p`, `__head` uses the left five columns and `__body` sits next to it. With a `p`, `__body` goes below it in the right column |
 | `eis-web-numbered`, `eis-web-cards`/`eis-web-card`, `eis-web-principles`, `eis-web-steps` | Numbered list, cards with a figure, principles grid, step timeline. A chip at the end of `eis-web-card__body` keeps its own width (for example `Future` on a surface that is not available yet). `eis-web-card__figure` on the card `<figure>` puts one short code (`<span>`) at the bottom left in large mono type. `eis-web-card__figure--accent` fills it with the accent. Use the accent on one card only |
-| `eis-web-proof` | Band of proof numbers on a landing (`<dl>`): each cell is a `<div>` with a `<dt class="eis-label">`, the value `<dd>` in `metric` type and a context `<dd>` in muted ink. Cells wrap at 200px or more, with a `--line` above the band and under each cell. No panel. For a row of numbers in a panel, use the shared `eis-metrics` |
+| `eis-web-proof` | Band of proof numbers on a landing (`<dl>`): each cell is a `<div>` with a `<dt class="eis-label">`, the value `<dd>` in `metric` type and a context `<dd>` in muted ink. Cells wrap at 200px or more, with a `--color-hairline` above the band and under each cell. No panel. For a row of numbers in a panel, use the shared `eis-metrics` |
 | `eis-web-plans`, `eis-web-plan` (`__price`) | Pricing cards. `eis-web-plans` is the grid (cards of 280px or more). Each card is a `<section class="eis-panel eis-web-plan">` with an `eis-panel__body` and an `eis-panel__footer`. The body holds a label, an `h3`, a `<p class="eis-web-plan__price">` (price in `metric` type, period in a `<small>`) and a `<ul>` of features. The footer holds one button. The bodies fill the cards, so the buttons line up. Mark the plan you recommend with one `eis-chip--accent` in its label |
 | `eis-web-faq` | Questions and answers on a landing: an `eis-panel` with one `eis-disclosure` per question (the question as `<h3 class="eis-label">` in the `<summary>`). Each answer is a `<p>` in muted ink, 64 characters wide at most, with space under it. Put it on the `eis-web-section__body` |
 | `eis-web-code`, `eis-web-cta`, `eis-web-footer`, `eis-web-arrow` | Code block, closing call to action, landing footer, arrow link |
@@ -175,7 +175,7 @@ Panel parts: `eis-web-scroll` (around a table) and an `eis-web-spec` table go di
 | `eis-app-main`, `eis-app-page-head` (`__meta`), `eis-app-toolbar` | Main region (content max `--app-size-main`, in the centre of the free space), page head, action toolbar. See "Page head" below |
 | `eis-app-grid` (`--halves`, `--main`), `eis-app-stack` | Panel grids and the side column stack |
 | `eis-app-agenda`, `eis-app-cells`, `eis-app-legend`, `eis-app-bar`, `eis-app-pips` | Agenda list, cell matrix, legend, stacked bar, pips |
-| `eis-app-task-meta` | A task's fields in one line under its text: `<dl class="eis-app-task-meta">` with one `<div><dt>Source</dt><dd>…</dd></div>` per field (label upper case, value in ink, at most `--space-300` × 5 wide, cut with an ellipsis). Use `—` for an empty value |
+| `eis-app-task-meta` | A task's fields in one line under its text: `<dl class="eis-app-task-meta">` with one `<div><dt>Source</dt><dd>…</dd></div>` per field (label upper case, value in ink, at most `--spacing-md` × 5 wide, cut with an ellipsis). Use `—` for an empty value |
 | `eis-app-notes` | Dated notes under a task (the sub-items of a markdown task): `<ul class="eis-app-notes">`, each `<li>` a `<time>` (or an empty `<span>`) then a `<div>` with the text. A rule on the left; the date column stacks above the text below 760px; a long note grows with its text and does not scroll. A small icon button (`eis-button--ghost eis-button--icon eis-button--sm`) at the end of a note's `<p>` sits inline, right after the text: use it to delete the note |
 | `eis-app-priority` (`--highest`, `--high`, `--medium`, `--low`, `--lowest`) | The priority of a task, on a small chip at the end of the task title, after a no-break space: `…the last word&nbsp;<span class="eis-chip eis-chip--sm eis-app-priority--high">High</span>`. Never on a line of its own. One colour per level, strongest first |
 | `eis-app-add-bar` | The form that adds an item, first in a list panel, before its groups: `<form class="eis-app-add-bar">` with `eis-field`s side by side, aligned on their bottom edge, then an `eis-app-inline` with Cancel and Save. The fields are a row of fields (see "Rows of fields" below): give the short ones a width helper and the main one `eis-grow`. An `eis-field__error` takes a row of its own |

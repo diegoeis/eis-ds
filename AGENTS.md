@@ -7,7 +7,8 @@ Version 0.8.0, draft. Only the light mode exists.
 ## Read before you change anything
 1. `README.md` — what the system is and how a project uses it.
 2. `docs/manual/` — how to use tokens and elements. MUST read before you build a piece.
-3. `docs/tokens.md` — the token format (W3C DTCG 2025.10). MUST read before you change a token.
+3. `docs/tokens.md` — the token format (W3C DTCG 2025.10) and the names shared with `DESIGN.md`. MUST read before you change a token.
+   `DESIGN.md` — the system in the DESIGN.md format, for coding agents that build with eis-ds. Its token names are the CSS variable names.
 4. `docs/visual-guidance/visual-guidance.md` — visual direction, references and the decision log. Read it before you propose a new value.
 5. `site/` — the visual manual. Start at `site/foundations.html`.
 
@@ -30,6 +31,7 @@ src/                     the design system. Copy shared/ + one scope into a proj
     app.css              entry a page links: imports shared, tokens, components
     tokens/  css/tokens.css (GENERATED)  css/components.css
 dist/                    GENERATED. One minified file per scope: eis-web.min.css, eis-app.min.css. Committed
+DESIGN.md                the system for coding agents, in the DESIGN.md format. scripts/check-design.py keeps it equal to the tokens
 index.html               landing page: what the system is, for whom, how to start
 llms.txt                 index of the manual for LLMs (llmstxt.org format). Written by hand, except the rules block
 llms-full.txt            GENERATED from llms.txt + docs/manual/. The full manual in one file. Committed
@@ -45,6 +47,7 @@ scripts/check-css.py     checks that scopes never use each other's classes or va
 scripts/build-icons.py   writes src/shared/css/icons.css from pinned lucide-static (--check: fail if stale). Needs the network
 scripts/build-css.py     bundles each scope entry into dist/eis-<scope>.min.css (--check: fail if stale)
 scripts/build-llms.py    copies the manual rules into llms.txt and generates llms-full.txt (--check: fail if stale)
+scripts/check-design.py  checks that DESIGN.md agrees with the tokens and the CSS: names, values, references, components, sections
 .github/workflows/       check.yml: on every push and pull request, fails if a generated file is stale
 ```
 
@@ -53,6 +56,7 @@ A project needs `src/shared/` and one scope. `site/` and `docs/` document the sy
 ## Workflow
 
 1. Token: edit the `.tokens.json` file of `shared` or of one scope. Run `python3 scripts/build-tokens.py`. If it fails, do not use the result.
+   A token of the groups `color`, `spacing`, `rounded` and `typography` has the same name in `DESIGN.md` (`docs/tokens.md` §3b). Make the same change in `DESIGN.md`, then run `python3 scripts/check-design.py`. Do the same when you add or change an element that `DESIGN.md` describes.
 2. Element: change it in `src/shared/css/elements.css`, show it on `elements.html` and document it in `docs/manual/elements.md`. Scope component: change it in `src/<scope>/css/components.css` and list it in `docs/manual/layout.md` §7. Then run `python3 scripts/check-css.py`.
    After every change in `src/` (tokens or CSS), run `python3 scripts/build-css.py` and commit `dist/` with the change. Never edit `dist/` by hand.
    Before a release tag, set the new version in `index.html` (hero index, brand, footer), in the `site/` pages, in `README.md` and in this file. Then run `python3 scripts/build-css.py --check`, `python3 scripts/build-llms.py --check` and `python3 scripts/build-icons.py --check`. The tag must contain an up-to-date `dist/`, `llms-full.txt` and `icons.css`.

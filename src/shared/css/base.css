@@ -5,27 +5,27 @@
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{background:var(--surface-canvas);color:var(--ink);-webkit-font-smoothing:antialiased}
-body{font-family:var(--type-body-font-family);font-size:var(--type-body-font-size);line-height:var(--type-body-line-height)}
+html{background:var(--color-canvas);color:var(--color-ink);-webkit-font-smoothing:antialiased}
+body{font-family:var(--typography-body-font-family);font-size:var(--typography-body-font-size);line-height:var(--typography-body-line-height)}
 /* lists: a bare <ul>/<ol> is a text list, with its markers. An element built on a list removes them in its own rule.
    :where keeps this at zero specificity, so any element rule wins */
 :where(ul){list-style:disc}
 :where(ol){list-style:decimal}
-:where(ul,ol){padding-inline-start:var(--space-300)}
+:where(ul,ol){padding-inline-start:var(--spacing-md)}
 table{border-collapse:collapse;width:100%}
 th,td{vertical-align:middle}
 button,input,select,textarea{font:inherit;color:inherit}
 code{font-family:var(--font-family-mono);font-size:var(--font-size-200)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+:focus-visible{outline:2px solid var(--color-ink);outline-offset:2px}
 [hidden]{display:none !important} /* components that set display must not show hidden elements */
 .eis-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- text helpers ----------
-   label: in ink, on every surface (it names what follows; 13.9:1 on --surface-head, the lowest).
+   label: in ink, on every surface (it names what follows; 13.9:1 on --color-surface-head, the lowest).
    mono: metadata, in muted ink */
-.eis-label{font-family:var(--type-label-font-family);font-size:var(--type-label-font-size);font-weight:var(--type-label-font-weight);
-  letter-spacing:var(--type-label-letter-spacing);line-height:var(--type-label-line-height);text-transform:uppercase;color:var(--ink)}
-.eis-mono{font-family:var(--type-mono-font-family);font-size:var(--type-mono-font-size);color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.eis-label{font-family:var(--typography-label-font-family);font-size:var(--typography-label-font-size);font-weight:var(--typography-label-font-weight);
+  letter-spacing:var(--typography-label-letter-spacing);line-height:var(--typography-label-line-height);text-transform:uppercase;color:var(--color-ink)}
+.eis-mono{font-family:var(--typography-mono-font-family);font-size:var(--typography-mono-font-size);color:var(--color-ink-muted);font-variant-numeric:tabular-nums}
 
 /* ---------- width helpers ----------
    On a field, a button or a block: fit = as wide as its content, 100–500 = the --width-* step.
@@ -43,12 +43,12 @@ code{font-family:var(--font-family-mono);font-size:var(--font-size-200)}
 .eis-grow{flex-grow:3;min-inline-size:0}
 
 /* ---------- link ----------
-   Every link is underlined and turns --accent-ink on hover (5.3:1 on --surface-panel,
-   4.7:1 on --surface-canvas; --accent itself fails as text). :where() keeps the
+   Every link is underlined and turns --color-accent-ink on hover (5.3:1 on --color-surface-panel,
+   4.7:1 on --color-canvas; --color-accent itself fails as text). :where() keeps the
    specificity at zero, so buttons and navigation components set their own look. */
 :where(a){color:inherit;text-decoration:underline;text-decoration-thickness:var(--border-width-100);text-underline-offset:3px;
   transition:color .12s linear,text-decoration-color .12s linear}
-:where(a):hover{color:var(--accent-ink)}
-.eis-link{color:var(--ink);text-decoration-color:var(--line)}
-.eis-link:hover{color:var(--accent-ink);text-decoration-color:var(--accent-ink)}
+:where(a):hover{color:var(--color-accent-ink)}
+.eis-link{color:var(--color-ink);text-decoration-color:var(--color-hairline)}
+.eis-link:hover{color:var(--color-accent-ink);text-decoration-color:var(--color-accent-ink)}
 

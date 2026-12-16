@@ -9,7 +9,10 @@ Stdlib only. Run from anywhere:
 Scopes: shared, then each folder in src/ that has tokens/<scope>.resolver.json.
 For each scope: merge the sets in resolutionOrder, check every rule in docs/tokens.md
 section 10 that a machine can check, then write one CSS custom property per token
-(aliases stay live as var()) plus an .eis-<name> class per typography token.
+(aliases stay live as var()) plus an .eis-typography-<name> class per typography token.
+
+Names: the groups color, spacing, rounded and typography use the names of DESIGN.md
+(docs/tokens.md section 3b). scripts/check-design.py checks that DESIGN.md agrees.
 
 Scope rules:
 - shared tokens never reference another scope, and no shared group is named after a scope.
@@ -200,7 +203,7 @@ def build_css(tokens: dict, scope: str) -> str:
                 lines.append(f"  {base}-{prop}: {css_value(tok['value'][key], sub)};")
                 decl.append(f"  {prop}: var({base}-{prop});")
             classes.append(f".eis-{base[2:]} {{\n" + "\n".join(decl) +
-                           ("\n  text-transform: uppercase;" if name.endswith("label") else "") + "\n}")
+                           ("\n  text-transform: uppercase;" if name.endswith(("label", "button")) else "") + "\n}")
             continue
         lines.append(f"  {var_name(name)}: {css_value(tok['value'], tok['type'])};")
     lines.append("}\n")

@@ -67,7 +67,8 @@ Use only eis- classes and tokens. Do not write CSS that eis-ds already covers. C
 - `site/foundations.html`, `site/elements.html`, `site/examples.html` — the visual manual: tokens, elements and examples, running live.
 - `docs/manual/` — the written rules: which token, which element, page layout, scopes, checklist. Written to be applied literally by people and LLMs.
 - `llms.txt`, `llms-full.txt` — the manual for LLMs: an index and the full text in one file. `scripts/build-llms.py` generates `llms-full.txt`.
-- `docs/tokens.md` — the token format (W3C Design Tokens Format Module 2025.10).
+- `DESIGN.md` — the system for coding agents, in the [DESIGN.md format](https://github.com/google-labs-code/design.md): tokens in the front matter, then the visual language, the components and the do's and don'ts. Its token names are the names of the CSS variables (`colors.canvas` is `--color-canvas`).
+- `docs/tokens.md` — the token format (W3C Design Tokens Format Module 2025.10) and the naming rule shared with `DESIGN.md`.
 - `docs/visual-guidance/visual-guidance.md` — visual direction, Pinterest references and the decision log.
 
 ## Change it
@@ -79,6 +80,7 @@ python3 scripts/build-tokens.py   # validate the tokens of every scope and write
 python3 scripts/check-css.py      # check that scopes never use each other's classes or variables, and that pages use no eis-* class missing from src/
 python3 scripts/build-css.py      # write dist/eis-<scope>.min.css. Run it after every CSS change and commit dist/
 python3 scripts/build-llms.py     # copy the manual rules into llms.txt and write llms-full.txt. Run it after every change in docs/manual/ or llms.txt
+python3 scripts/check-design.py   # check that DESIGN.md agrees with the tokens and the CSS. Run it after every change of a token, of an element or of DESIGN.md
 ```
 
 `python3 scripts/build-css.py --check` fails if `dist/` is not up to date. `python3 scripts/build-llms.py --check` does the same for `llms-full.txt`, and `python3 scripts/build-icons.py --check` for `src/shared/css/icons.css` (it needs the network). Run all three before you create a release tag. The GitHub Action `.github/workflows/check.yml` runs these checks on every push and pull request.

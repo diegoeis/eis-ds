@@ -9,7 +9,7 @@ Every basic element: when to use it, the HTML to copy, variants, and what is for
 - A **variant changes colour only** (through the local `--bg`, `--fg`, `--bd`, `--glow`). Never size, padding, radius, structure or behaviour.
 - A **size** (`--sm`, `--lg`) changes size only: height, padding, gap and font size, all from the spacing and type tokens. Never colour. Combine one size with any variant. No size class = medium.
 - A piece MUST NOT restyle an element from `elements.css`. If it needs something different, change the element in the system (and on `elements.html`).
-- Every control is keyboard-reachable and has a visible focus (`:focus-visible`, 2px `--ink` outline — already global).
+- Every control is keyboard-reachable and has a visible focus (`:focus-visible`, 2px `--color-ink` outline — already global).
 
 ---
 
@@ -41,7 +41,7 @@ Every basic element: when to use it, the HTML to copy, variants, and what is for
 | | Button | Chip |
 |---|---|---|
 | Meaning | Acts | Describes |
-| Shape | Rectangle, `--radius-100` | Pill, `--radius-full` |
+| Shape | Rectangle, `--rounded-sm` | Pill, `--rounded-full` |
 | Text | MONO UPPERCASE, tracked | Mono sentence case |
 | Height | 40px | 24px |
 | Cursor | pointer | default |
@@ -50,7 +50,7 @@ Every basic element: when to use it, the HTML to copy, variants, and what is for
 
 A status MUST be a chip. A chip MUST NOT be clickable.
 
-Naming: the orange is **accent** (`--accent`, `eis-button--accent`, `eis-chip--accent`), the market name for the brand highlight colour. The main action is **primary** (`eis-button--primary`, ink fill). `eis-button--black` is the same ink fill as a colour, for a dark button that is not the main action (a pressed choice). A remove or delete action is **danger** (`eis-button--danger`). Plain `eis-button` is the default (white).
+Naming: the orange is **accent** (`--color-accent`, `eis-button--accent`, `eis-chip--accent`), the market name for the brand highlight colour. The main action is **primary** (`--color-primary`, `eis-button--primary`, an ink fill). `eis-button--black` is the same ink fill as a colour, for a dark button that is not the main action (a pressed choice). A remove or delete action is **danger** (`eis-button--danger`). Plain `eis-button` is the default (white).
 
 ---
 
@@ -68,8 +68,8 @@ Naming: the orange is **accent** (`--accent`, `eis-button--accent`, `eis-chip--a
 |---|---|---|
 | `--primary` | The main action of a view, or of a panel that saves on its own (each Save on a settings page). | Use for a secondary action. |
 | `--black` | Ink fill as a colour: a pressed choice, a dark button that is not the main action. | Use for the main action (use `--primary`). |
-| `--danger` | Remove, delete: an action that loses data. A ghost with a red line and red text (`--danger-ink`); on hover it fills `--danger` with dark text. | Use for anything that does not remove or break. |
-| *(default)* | Secondary actions. White background (`--surface-raised`), line border. | — |
+| `--danger` | Remove, delete: an action that loses data. A ghost with a red line and red text (`--color-danger-ink`); on hover it fills `--color-danger` with dark text. | Use for anything that does not remove or break. |
+| *(default)* | Secondary actions. White background (`--color-surface-raised`), line border. | — |
 | `--ghost` | Low-emphasis actions next to others (Skip, Clear). | No glow on hover. |
 | `--accent` | Only when the action **is** the accent: record, go live, publish. In the app scope: the main action of the page head (`eis-app-page-head`), e.g. "New task" (layout.md §7, "Page head"). | Rare: one per page, and it counts toward the accent budget. Never "Save" or "Delete". |
 | `--success` | Save, when the page asks for a positive action in green. | Not together with a `--primary` button for the same action. |
@@ -94,9 +94,9 @@ Naming: the orange is **accent** (`--accent`, `eis-button--accent`, `eis-chip--a
 
 | Size | Height | Padding | Font | Use for |
 |---|---|---|---|---|
-| `--sm` | `--space-300` (32px) | 1.5 × `--space-100` | `--font-size-100` | Actions inside a row, a table or a dense toolbar. |
-| *(default)* | 40px | `--space-200` | `--font-size-200` | Forms and page toolbars. |
-| `--lg` | 1.5 × `--space-300` (48px) | `--space-300` | `--font-size-300` | The single main action of an empty state or landing view. |
+| `--sm` | `--spacing-md` (32px) | 1.5 × `--spacing-xs` | `--font-size-100` | Actions inside a row, a table or a dense toolbar. |
+| *(default)* | 40px | `--spacing-sm` | `--font-size-200` | Forms and page toolbars. |
+| `--lg` | 1.5 × `--spacing-md` (48px) | `--spacing-md` | `--font-size-300` | The single main action of an empty state or landing view. |
 
 ## Chip
 
@@ -125,9 +125,9 @@ Naming: the orange is **accent** (`--accent`, `eis-button--accent`, `eis-chip--a
 
 | Size | Height | Padding | Font | Use for |
 |---|---|---|---|---|
-| `--sm` | `--space-200` (16px) | 0.75 × `--space-100` | `--font-size-100` | Inline with a line of text: a task title, a table cell. |
+| `--sm` | `--spacing-sm` (16px) | 0.75 × `--spacing-xs` | `--font-size-100` | Inline with a line of text: a task title, a table cell. |
 | *(default)* | 24px | 10px | `--font-size-200` | Meta rows, lists, panel heads. |
-| `--lg` | `--space-300` (32px) | 1.5 × `--space-100` | `--font-size-300` | A status that leads a section or a page head. |
+| `--lg` | `--spacing-md` (32px) | 1.5 × `--spacing-xs` | `--font-size-300` | A status that leads a section or a page head. |
 
 - Text in sentence case (`Overdue`, not `OVERDUE`).
 - Never wrap a chip in `<a>` or `<button>`.
@@ -204,7 +204,7 @@ The script starts the fields that are in the page when it loads. A page that add
 - The field is a `fieldset` with a `legend`, because it holds a group of controls.
 - `shared/js/multiselect.js` shows each checked option as a chip with a remove button (`eis-chip__remove`), in the order of the list. The remove button unchecks the option. Esc and a click outside the field close the list. After a remove, the focus goes to the next remove button, or to the summary.
 - The placeholder in `__placeholder` shows while the user has no option checked. With a value, it leaves the view, but screen readers still read it as the name of the summary.
-- The list stays open while the user checks options. It is as wide as the field, and scrolls when it is taller than 256px (2 × `--space-500`).
+- The list stays open while the user checks options. It is as wide as the field, and scrolls when it is taller than 256px (2 × `--spacing-xl`).
 - The field grows in height when the chips wrap to more rows. With no value, or with chips on one row, it is 40px tall, as the other fields.
 - A script that checks an option from code must dispatch a `change` event (`bubbles: true`) on the checkbox, so the chips follow. A form reset updates the chips.
 - Error: put `aria-invalid="true"` and `aria-describedby` on the `fieldset`, and the `.eis-field__error` after the `.eis-multiselect`.
@@ -249,7 +249,7 @@ The script starts the fields that are in the page when it loads. A page that add
 </div>
 ```
 
-- `.eis-actions` groups the buttons of one task: Cancel and Create, Clear and Save. It puts them at the right, in one row that wraps, with a `--line` above it.
+- `.eis-actions` groups the buttons of one task: Cancel and Create, Clear and Save. It puts them at the right, in one row that wraps, with a `--color-hairline` above it.
 - The `--primary` button goes last. Use one `--primary` button in a group, or none.
 - Use it in an `eis-form` (as the last child), at the end of an `eis-panel__body`, or in a page section with no panel. It is not a panel part: never put it as a direct child of an `eis-panel`.
 - Use `<button>` elements, or `<a class="eis-button">` for a link. A group holds only buttons.
@@ -294,10 +294,10 @@ A checkbox can show a mixed state, some of a group checked: set `indeterminate =
 ```
 
 - It is a radio group (not ARIA tabs). Use it to switch the **view** of the current page, 2–4 options.
-- The checked option has the `--surface-inverse` fill and `--ink-inverse` text, as the current item of a nav. An option under the pointer has the `--surface-canvas` fill.
+- The checked option has the `--color-surface-inverse` fill and `--color-ink-inverse` text, as the current item of a nav. An option under the pointer has the `--color-canvas` fill.
 - Height 40px, like the default button, input and select: in a toolbar, put tabs next to a default-size button (not `--sm`), and they line up.
 - When the options do not fit the width (narrow screens), they wrap to more rows and each row fills the width. There is never a horizontal scroll.
-- Radius `--radius-100`, like buttons, inputs and selects. The selected item uses the inner radius (`--radius-100` minus the padding).
+- Radius `--rounded-sm`, like buttons, inputs and selects. The selected item uses the inner radius (`--rounded-sm` minus the padding).
 - Not for navigation between pages (use links) and not for form answers (use radio).
 - Count: when an option filters a list, put the number of items after its text, in `<span class="eis-tabs__count">` inside the option's `<span>`: `<span>Team <span class="eis-tabs__count">04</span></span>`. Two digits at least, as in metrics. The count of the whole list goes on `All`.
 
@@ -329,11 +329,11 @@ A checkbox can show a mixed state, some of a group checked: set `indeterminate =
 
 - Tabular data MUST be `<table>` with `<thead>`, `<tbody>`, `<th scope>`. Never a grid of `div`s.
 - Every table has a `<caption>` (visually hidden if the panel already has a title).
-- Cells are vertically centred (`th`, `td`: `vertical-align: middle`). Don't override. A row that holds an `eis-disclosure` (a list that opens) aligns its cells to the top instead, so the row's title stays at the top when the list is open, and a disclosure after other content in the cell (a date, a text) keeps `--space-200` above it. The table sets both: write no class.
+- Cells are vertically centred (`th`, `td`: `vertical-align: middle`). Don't override. A row that holds an `eis-disclosure` (a list that opens) aligns its cells to the top instead, so the row's title stays at the top when the list is open, and a disclosure after other content in the cell (a date, a text) keeps `--spacing-sm` above it. The table sets both: write no class.
 - Numbers: `.eis-num` (mono, tabular, right-aligned), including the header cell.
-- Header row (`thead th`): `--surface-inverse` background, `--ink-inverse` text, label type, inner padding. A scope may change the inline padding of the header to align it with its cells. It never changes the colours.
-- Rows separated by `--line`. No zebra stripes, no vertical lines.
-- A selected row gets the `--surface-selected` background. A row is selected when it has `aria-selected="true"`; a checked checkbox in the row does not select it (a done task is not a selection). Write no class. Every text role passes on it, `--ink-muted` included.
+- Header row (`thead th`): `--color-surface-inverse` background, `--color-ink-inverse` text, label type, inner padding. A scope may change the inline padding of the header to align it with its cells. It never changes the colours.
+- Rows separated by `--color-hairline`. No zebra stripes, no vertical lines.
+- A selected row gets the `--color-surface-selected` background. A row is selected when it has `aria-selected="true"`; a checked checkbox in the row does not select it (a done task is not a selection). Write no class. Every text role passes on it, `--color-ink-muted` included.
 - On narrow screens a table MAY reflow into cards with CSS (`display:block/grid` on `tr`), keeping the HTML a table. If it can't reflow, wrap it in a horizontally scrollable container — the page itself MUST NOT scroll sideways.
 
 ## Panel
@@ -348,10 +348,10 @@ A checkbox can show a mixed state, some of a group checked: set `indeterminate =
 </section>
 ```
 
-- The only container. `--surface-panel`, 1px `--line`, `--radius-100`, no shadow.
-- Head: `--surface-head` background, text in `--ink`. The title is `eis-panel__title` (label type, ink: it names the panel, it is not a muted label) on the left, mono meta (count, range) on the right. `eis-mono` and an outline chip in the head take `--ink`: `--ink-muted` fails on `--surface-head` (3.8:1). `eis-label` is in `--ink` on every surface.
+- The only container. `--color-surface-panel`, 1px `--color-hairline`, `--rounded-sm`, no shadow.
+- Head: `--color-surface-head` background, text in `--color-ink`. The title is `eis-panel__title` (label type, ink: it names the panel, it is not a muted label) on the left, mono meta (count, range) on the right. `eis-mono` and an outline chip in the head take `--color-ink`: `--color-ink-muted` fails on `--color-surface-head` (3.8:1). `eis-label` is in `--color-ink` on every surface.
 - MUST NOT nest a panel inside a panel. Separate inside with hairlines.
-- Content padding: `--space-200`.
+- Content padding: `--spacing-sm`.
 
 ### Panel structure
 
@@ -375,7 +375,7 @@ A panel holds only its parts, as direct children, in this order:
 - In an `eis-disclosure`, the same parts come after the `<summary>`: a body, then an optional footer.
 - `scripts/check-css.py` fails when a page in `site/` or `index.html` breaks these rules.
 
-- `eis-panel__body`: the padded content area under the head. Its children stack with a `--space-200` gap. Use it for any panel that holds fields or text, not for a panel that holds a table or a metric row.
+- `eis-panel__body`: the padded content area under the head. Its children stack with a `--spacing-sm` gap. Use it for any panel that holds fields or text, not for a panel that holds a table or a metric row.
 - When a script fills the body of a panel, put the `id` on the body itself: `<div class="eis-panel__body" id="doctor">`. The script writes the content into it. Never put an empty `<div id="…">` in the panel, or around or inside the body, for the script: the body loses its padding and gap, or the content gets them twice. The same rule applies to an `eis-panel__section` that a script fills.
 - `eis-bleed` (helper): a direct child of `eis-panel__body` that touches the panel edges: no side padding, none above it when it is first, none below it when it is last. Use it for a quoted block or a strip, never to remove the body padding of fields.
 - `eis-panel__footer`: the bottom area for actions. Same padding, buttons in one row that wraps. No line above it. After a body it drops its top padding, so body and footer share one gap.
@@ -408,8 +408,8 @@ A panel holds only its parts, as direct children, in this order:
 - When the body has only one part, do not use a section. Put the content directly in `eis-panel__body`. The panel title names it.
 - A section is a direct child of `eis-panel__body`. Do not mix sections and loose content in one body. Do not put a section in a section.
 - The title is the first child: `<h3 class="eis-label">` with an `id` (one level below the panel title). The `<section>` has `aria-labelledby` with that `id`. The section shows its title one step up (`--font-size-200`), as the heading of a disclosure, so it reads above the field labels of the part.
-- The content of a section stacks with a `--space-200` gap, as in the body. `eis-bleed` works in a section as it does in the body.
-- From the second section on, a `--line` above the section touches the panel edges. Do not write an `<hr>` between sections.
+- The content of a section stacks with a `--spacing-sm` gap, as in the body. `eis-bleed` works in a section as it does in the body.
+- From the second section on, a `--color-hairline` above the section touches the panel edges. Do not write an `<hr>` between sections.
 
 ## Disclosure
 
@@ -421,9 +421,9 @@ A panel holds only its parts, as direct children, in this order:
 ```
 
 - Native `<details>`/`<summary>`. It opens and closes without JS. It is the only element that opens and closes: groups of tasks, topics or any list use it too.
-- The CSS draws the marker on the right: Lucide `plus` when closed, `minus` when open. Write no icon in the summary. When open, the summary gets `--surface-canvas` background and a `--line` under it. A closed summary under the pointer gets `--surface-hover`; `eis-mono` in it takes `--ink` (`--ink-muted` fails on `--surface-hover`).
-- The heading in the summary (`h2`, `h3` or `h4`, no class needed) uses the label type one step up (`--font-size-200`), in `--ink`: it names the group. A count or a path goes after it in `eis-mono`.
-- A `--line` separates stacked disclosures. To list several, put them as direct children of one `eis-panel`.
+- The CSS draws the marker on the right: Lucide `plus` when closed, `minus` when open. Write no icon in the summary. When open, the summary gets `--color-canvas` background and a `--color-hairline` under it. A closed summary under the pointer gets `--color-surface-hover`; `eis-mono` in it takes `--color-ink` (`--color-ink-muted` fails on `--color-surface-hover`).
+- The heading in the summary (`h2`, `h3` or `h4`, no class needed) uses the label type one step up (`--font-size-200`), in `--color-ink`: it names the group. A count or a path goes after it in `eis-mono`.
+- A `--color-hairline` separates stacked disclosures. To list several, put them as direct children of one `eis-panel`.
 - Content goes right after the summary: an `eis-panel__body` for text and fields, or an `eis-table` (its first row drops its top line, the summary line already separates them), then an optional `eis-panel__footer`.
 - The styles reach only the disclosure's own summary (`> summary`). A `<details>` inside the content keeps its own style.
 
@@ -464,13 +464,13 @@ Load the script at the end of `<body>`:
 - The script listens on the document. A dialog or an opener that a page adds later works with no extra call.
 - Parts, in this order, as direct children of the dialog: `eis-modal__head` (first), `eis-modal__body`, optional `eis-modal__footer` (last). No wrapper between the dialog and its parts.
 - The head holds the title (`eis-modal__title`, label type, with an `id`) and the close button (`eis-modal__close`). The dialog has `aria-labelledby` with the `id` of the title. The close button has no text: it MUST have `aria-label` and `title`. The CSS draws its x (Lucide `x`).
-- The body stacks its content with a `--space-200` gap. It scrolls when the modal is taller than the window.
-- The footer holds the buttons, at the right, under a `--line`. The main action goes last, as in every group of buttons.
+- The body stacks its content with a `--spacing-sm` gap. It scrolls when the modal is taller than the window.
+- The footer holds the buttons, at the right, under a `--color-hairline`. The main action goes last, as in every group of buttons.
 - A form in a modal: make the `<form>` the body (`<form class="eis-modal__body" method="dialog">`). The submit button in the footer points to the form with `form="<form id>"`. With `method="dialog"`, a submit closes the modal and puts the `value` of the button in `dialog.returnValue`. A page that sends the data itself listens to `submit` and calls `preventDefault()`.
 - `autofocus` on the first field puts the focus there when the modal opens. Without it, the focus goes to the close button.
-- The modal is `--width-500` wide (480px) and never wider than the window minus `--space-200` on each side. `eis-modal--lg` makes it 1.5 × `--width-500` (720px).
-- Look: `--surface-panel`, a 1px `--line`, `--radius-300`, no shadow. The head takes `--surface-head`, as the head of a panel. The backdrop is `--surface-inverse` at 24% and blurs the page by half of `--space-100`.
-- The modal fades in and rises by `--space-100` when it opens. With `prefers-reduced-motion: reduce` it opens with no motion.
+- The modal is `--width-500` wide (480px) and never wider than the window minus `--spacing-sm` on each side. `eis-modal--lg` makes it 1.5 × `--width-500` (720px).
+- Look: `--color-surface-panel`, a 1px `--color-hairline`, `--rounded-lg`, no shadow. The head takes `--color-surface-head`, as the head of a panel. The backdrop is `--color-surface-inverse` at 24% and blurs the page by half of `--spacing-xs`.
+- The modal fades in and rises by `--spacing-xs` when it opens. With `prefers-reduced-motion: reduce` it opens with no motion.
 - While a modal is open, the page under it does not scroll.
 
 ## Metrics (label–value)
@@ -482,10 +482,10 @@ Load the script at the end of `<body>`:
 </dl>
 ```
 
-- Always `<dl>`. Each cell is a `<div>` with a `<dt>` (the label, `eis-label`), a `<dd>` (the value) and an optional second `<dd>` (the context line). The CSS sets the context line in mono and `--ink-muted`. Write no class on it.
+- Always `<dl>`. Each cell is a `<div>` with a `<dt>` (the label, `eis-label`), a `<dd>` (the value) and an optional second `<dd>` (the context line). The CSS sets the context line in mono and `--color-ink-muted`. Write no class on it.
 - The first `<dd>` takes the `metric` type. Write numbers with two digits at least (`06`, not `6`).
-- One column per cell: two cells make two columns, four make four. A `--line` separates the cells. Prefer two to four cells. The min height of a cell is `--space-400` × 2.
-- Small screens: at ≤760px, two cells stay side by side and four cells go 2 × 2. Other counts stack in one column at ≤640px, with a `--line` between the cells. On a small screen the value drops to `--font-size-600`.
+- One column per cell: two cells make two columns, four make four. A `--color-hairline` separates the cells. Prefer two to four cells. The min height of a cell is `--spacing-lg` × 2.
+- Small screens: at ≤760px, two cells stay side by side and four cells go 2 × 2. Other counts stack in one column at ≤640px, with a `--color-hairline` between the cells. On a small screen the value drops to `--font-size-600`.
 - `eis-metrics__cell--accent` on a cell puts an accent dot before its label. Use it only on the metric that is the exception (overdue, conflict), once per row.
 - Put the `<dl>` as a direct child of an `eis-panel`, under its `eis-panel__head`. The cells have their own padding.
 - It is the one row of numbers for every scope. The app scope has no metrics component of its own.
@@ -501,15 +501,15 @@ Load the script at the end of `<body>`:
 <p>Read the <a class="eis-link" href="/foundations">foundations</a> first.</p>
 ```
 
-- Breadcrumb is `<nav>` + `<ol>`. The current item has `aria-current="page"` and shows in `--accent-ink`.
-- Every `<a>` is underlined and turns `--accent-ink` on hover. This is the base style: you get it with no class. Never remove the underline from a link in text.
-- `.eis-link` makes a link in running text quieter: `--ink` text with a `--line` underline. On hover the text and the underline turn `--accent-ink`.
-- Use `--accent-ink`, not `--accent`, for link text: `--accent` fails contrast as text (3.1:1 on `--surface-panel`).
+- Breadcrumb is `<nav>` + `<ol>`. The current item has `aria-current="page"` and shows in `--color-accent-ink`.
+- Every `<a>` is underlined and turns `--color-accent-ink` on hover. This is the base style: you get it with no class. Never remove the underline from a link in text.
+- `.eis-link` makes a link in running text quieter: `--color-ink` text with a `--color-hairline` underline. On hover the text and the underline turn `--color-accent-ink`.
+- Use `--color-accent-ink`, not `--color-accent`, for link text: `--color-accent` fails contrast as text (3.1:1 on `--color-surface-panel`).
 - Exceptions, set by the component: `.eis-button` links look like buttons, and navigation menus (`.eis-app-nav`, the web header and doc nav) have no underline because the whole item is the target.
 
 ## Lists and avatar
 
-A list of short texts (facts, steps, notes) is a bare `<ul>` or `<ol>`. It shows its markers: discs for `<ul>`, numbers for `<ol>`, indented by `--space-300`.
+A list of short texts (facts, steps, notes) is a bare `<ul>` or `<ol>`. It shows its markers: discs for `<ul>`, numbers for `<ol>`, indented by `--spacing-md`.
 
 ```html
 <h3 class="eis-label">Risks</h3>
@@ -543,7 +543,7 @@ A list inside a panel body, rows to the panel edges:
 </div>
 ```
 
-- Lists are `<ul>`/`<ol class="eis-list">`. A `--line` separates the rows. The first row has no line.
+- Lists are `<ul>`/`<ol class="eis-list">`. A `--color-hairline` separates the rows. The first row has no line.
 - A row is one line: an optional leading `eis-avatar`, then one `<p>` that takes the free width, then optional trailing items (chips, buttons, a switch). The trailing items stay at the right end and never shrink.
 - The `<p>` holds the title. An optional `<small class="eis-mono">` under it holds the description, in muted ink. Long text wraps.
 - When the main part of a row is not a `<p>` (for example a `<form>` that edits the row in place), give it `eis-grow`. It then takes the free width like the `<p>`.
@@ -584,7 +584,7 @@ A row with a title, a description and a group of options (a topic and the worksp
 </div>
 ```
 
-- `<hr>` is a hairline: one `--border-width-100` line in `--line`, no margin. The gap of the container spaces it.
+- `<hr>` is a hairline: one `--border-width-100` line in `--color-hairline`, no margin. The gap of the container spaces it.
 - Use it to split two parts of the same panel body that have no title. In an `eis-panel__body` it touches the panel edges, like the rows of a list.
 - When each part has a title, use `eis-panel__section` (see Panel). The section draws the line. Do not add an `<hr>`.
 - Do not use it between panels or between list rows. Panels have their own border and lists draw their own lines.
@@ -604,7 +604,7 @@ Load at the end of `<body>`, Lucide first:
 
 - Load a fixed Lucide version, never `@latest`. A new version can remove or rename an icon. Change the version on purpose and check the pages after the change.
 - The set is [Lucide](https://lucide.dev/icons) (ISC licence): line icons with a 2px stroke, the same weight as the system lines. Use the Lucide name in `data-lucide`.
-- `eis-icon` is 16px (`--space-200`) and takes the text colour (`currentColor`). Never colour an icon on its own. It follows the button or text it sits in.
+- `eis-icon` is 16px (`--spacing-sm`) and takes the text colour (`currentColor`). Never colour an icon on its own. It follows the button or text it sits in.
 - `shared/js/icons.js` calls Lucide on load. Lucide draws only the `<i>` that are on the page at that moment. A page that writes HTML with JavaScript after the load (`innerHTML` from a data file) adds new `<i>`, so the script watches the page and draws them too. A page that writes no HTML with JavaScript does not need that part, and it does no harm.
 - Lucide hides the icon from screen readers (`aria-hidden="true"`) and keeps the `class`. Do not write `aria-hidden` on the `<i>`. The text or the `aria-label` of the control carries the meaning.
 - Without the network the icon is empty. So an icon never is the only way to know what a control does: the control has text, or `aria-label` plus `title`.
@@ -616,8 +616,8 @@ Load at the end of `<body>`, Lucide first:
 
 ## Labels and helpers
 
-- `.eis-label` — label text style (mono, 11, uppercase, `--ink`). For panel titles, table heads, nav section titles, the title of a part of a panel body. It is in `--ink` on every surface: it names what follows, it is not metadata. Measured: 18.9:1 on `--surface-panel`, 17.6:1 on `--surface-canvas`, 13.9:1 on `--surface-head`. Use `eis-mono` for muted metadata.
-- `.eis-mono` — mono metadata (12, `--ink-muted`, tabular numbers).
+- `.eis-label` — label text style (mono, 10, uppercase, `--color-ink`). For panel titles, table heads, nav section titles, the title of a part of a panel body. It is in `--color-ink` on every surface: it names what follows, it is not metadata. Measured: 18.9:1 on `--color-surface-panel`, 17.6:1 on `--color-canvas`, 13.9:1 on `--color-surface-head`. Use `eis-mono` for muted metadata.
+- `.eis-mono` — mono metadata (12, `--color-ink-muted`, tabular numbers).
 - `.eis-visually-hidden` — hidden on screen, read by screen readers. For captions, legends and labels the design doesn't show.
 - `.eis-width-fit`, `.eis-width-100` … `.eis-width-500` — the width of a field, a button or a block: as wide as its content, or the `--width-*` step (128, 192, 256, 360, 480px). Never wider than the container. In a flex row (`eis-app-inline`) the item keeps its width and the others take the rest. In a row of fields (`eis-app-add-bar`, `eis-app-form-row`, `eis-app-filters__fields`) the step is the base and the minimum width of the field: it grows into the free room and wraps when it no longer fits (layout.md §7, "Rows of fields"). `eis-width-fit` in a row of fields keeps the content's width and does not grow. A short select before the field it controls is `<div class="eis-field eis-width-fit">`. Don't write a width in page CSS for this.
 - `.eis-grow` — the item takes the free room of its flex row first (it grows three times as fast as the others). In a row of fields it marks the main field: it has no `--width-400` limit, while the other fields stop growing at `--width-400`. Put it on one item per row. With a width helper, the helper sets its base.

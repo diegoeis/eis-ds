@@ -1,50 +1,50 @@
 {
-  "space": {
+  "spacing": {
     "$type": "dimension",
     "$description": "Seven steps, each double the previous. Covers margin, padding, gap and offsets.",
-    "100": {
+    "xs": {
       "$value": {
         "value": 8,
         "unit": "px"
       },
       "$description": "Inside a component: icon to label, tag padding."
     },
-    "200": {
+    "sm": {
       "$value": {
         "value": 16,
         "unit": "px"
       },
       "$description": "Between siblings: rows, list items, panel padding."
     },
-    "300": {
+    "md": {
       "$value": {
         "value": 32,
         "unit": "px"
       },
       "$description": "Between blocks: panels, groups."
     },
-    "400": {
+    "lg": {
       "$value": {
         "value": 64,
         "unit": "px"
       },
       "$description": "Between sections and page-level gutters."
     },
-    "500": {
+    "xl": {
       "$value": {
         "value": 128,
         "unit": "px"
       },
       "$description": "Large layout: space around a hero or a page opening."
     },
-    "600": {
+    "xxl": {
       "$value": {
         "value": 256,
         "unit": "px"
       },
       "$description": "Large layout: offsets on wide marketing pages."
     },
-    "700": {
+    "xxxl": {
       "$value": {
         "value": 512,
         "unit": "px"
@@ -52,30 +52,30 @@
       "$description": "Large layout: the largest offset on wide marketing pages."
     }
   },
-  "radius": {
+  "rounded": {
     "$type": "dimension",
-    "100": {
+    "sm": {
       "$value": {
         "value": 7,
         "unit": "px"
       },
       "$description": "Controls: buttons, inputs, selects, tabs, nav items."
     },
-    "200": {
+    "md": {
       "$value": {
         "value": 10,
         "unit": "px"
       },
       "$description": "Panels."
     },
-    "300": {
+    "lg": {
       "$value": {
         "value": 15,
         "unit": "px"
       },
       "$description": "Large surfaces: cards that stand alone, dialogs."
     },
-    "400": {
+    "xl": {
       "$value": {
         "value": 20,
         "unit": "px"

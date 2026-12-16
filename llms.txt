@@ -31,6 +31,7 @@ Rules that have no exceptions:
 
 ## Optional
 
+- [DESIGN.md](https://diegoeis.github.io/eis-ds/DESIGN.md): the system in the DESIGN.md format: tokens, visual language, components, do's and don'ts. Its token names are the CSS variable names.
 - [Token format](https://diegoeis.github.io/eis-ds/docs/tokens.md): the format of the token files (W3C DTCG). Only to change the system.
 - [Visual guidance](https://diegoeis.github.io/eis-ds/docs/visual-guidance/visual-guidance.md): visual direction, references and the decision log. Read it to understand why.
 - [Foundations](https://diegoeis.github.io/eis-ds/site/foundations.html): the tokens, rendered live.

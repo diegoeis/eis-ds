@@ -1,7 +1,7 @@
 {
   "color": {
     "$type": "color",
-    "$description": "Raw palette. Pieces never use these directly; use the semantic roles.",
+    "$description": "Colours. The palette first (neutral, orange, green, red, category): pieces use it only for data and categories. Then the roles (canvas, surface, hairline, ink, primary, accent, success, danger): pieces use these for every surface, text, line and accent.",
     "white": {
       "$value": {
         "colorSpace": "srgb",
@@ -12,7 +12,7 @@
         ],
         "hex": "#ffffff"
       },
-      "$description": "Pure white. For surface.panel (panels, sidebar) and surface.raised (controls). Not a third page surface."
+      "$description": "Pure white. For color.surface.panel (panels, sidebar) and color.surface.raised (controls). Not a third page surface."
     },
     "neutral": {
       "$description": "Cool neutral ramp. Kept deliberately small; no two steps within ~4 hex points.",
@@ -43,7 +43,7 @@
           ],
           "hex": "#f0f0f0"
         },
-        "$description": "Selected row of a table (surface.selected). Holds ink-muted at 4.5:1 and ink at 16.6:1.",
+        "$description": "Selected row of a table (color.surface.selected). Holds ink-muted at 4.5:1 and ink at 16.6:1.",
         "$extensions": {
           "com.diegoeis.eis-ds": {
             "source": "author's request, 2026-11-03: a lighter selected row (was neutral.100, #eaeaea), so the lighter ink-muted #6d6d6d still passes on it"
@@ -60,7 +60,7 @@
           ],
           "hex": "#eaeaea"
         },
-        "$description": "Hover of a closed disclosure summary (surface.hover). Text on it is ink (15.7:1): ink-muted fails there (4.3:1). Was the canvas until 2026-10-30.",
+        "$description": "Hover of a closed disclosure summary (color.surface.hover). Text on it is ink (15.7:1): ink-muted fails there (4.3:1). Was the canvas until 2026-10-30.",
         "$extensions": {
           "com.diegoeis.eis-ds": {
             "source": "author's choice, 2026-10-25 (was #e6e6e6, sampled from docs/visual-guidance/references/interface main-1..3)"
@@ -194,18 +194,6 @@
     },
     "green": {
       "$description": "Status colour for success. Not a second accent: it only confirms a state. green.$root is the green category colour.",
-      "$root": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.596,
-            0.851,
-            0.643
-          ],
-          "hex": "#98d9a4"
-        },
-        "$description": "Green category (--color-green). Not success: success is green.500. neutral.900 on it 11.5:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
-      },
       "500": {
         "$value": {
           "colorSpace": "srgb",
@@ -258,77 +246,92 @@
         "$description": "Danger when it has to BE text or a line on light surfaces. 6.6:1 on white, 6.1:1 on neutral.0."
       }
     },
-    "pink": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1.0,
-          0.416,
-          0.549
-        ],
-        "hex": "#ff6a8c"
+    "category": {
+      "$description": "Category hues. They tell groups apart: a team, a project, a topic. Never a state and never data.",
+      "pink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.416,
+            0.549
+          ],
+          "hex": "#ff6a8c"
+        },
+        "$description": "Pink category. neutral.900 on it 6.9:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
       },
-      "$description": "Pink category. neutral.900 on it 6.9:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
-    },
-    "terracotta": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.91,
-          0.565,
-          0.431
-        ],
-        "hex": "#e8906e"
+      "terracotta": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.91,
+            0.565,
+            0.431
+          ],
+          "hex": "#e8906e"
+        },
+        "$description": "Light terracotta category. Softer and browner than the accent (1.4:1 apart), so it does not read as the accent. neutral.900 on it 7.8:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
       },
-      "$description": "Light terracotta category. Softer and browner than the accent (1.4:1 apart), so it does not read as the accent. neutral.900 on it 7.8:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
-    },
-    "yellow": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          1.0,
-          0.851,
-          0.4
-        ],
-        "hex": "#ffd966"
+      "yellow": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.851,
+            0.4
+          ],
+          "hex": "#ffd966"
+        },
+        "$description": "Yellow category. Pastel almost disappears on canvas (1.1:1): the text carries the label. neutral.900 on it 13.8:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
       },
-      "$description": "Yellow category. Pastel almost disappears on canvas (1.1:1): the text carries the label. neutral.900 on it 13.8:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
-    },
-    "aqua": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.498,
-          0.812,
-          0.816
-        ],
-        "hex": "#7fcfd0"
+      "green": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.596,
+            0.851,
+            0.643
+          ],
+          "hex": "#98d9a4"
+        },
+        "$description": "Green category (--color-category-green). Not success: success is green.500. neutral.900 on it 11.5:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
       },
-      "$description": "Aqua category. neutral.900 on it 10.6:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
-    },
-    "blue": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.616,
-          0.706,
-          1.0
-        ],
-        "hex": "#9db4ff"
+      "aqua": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.498,
+            0.812,
+            0.816
+          ],
+          "hex": "#7fcfd0"
+        },
+        "$description": "Aqua category. neutral.900 on it 10.6:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
       },
-      "$description": "Blue category. neutral.900 on it 9.4:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
-    },
-    "lilac": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.765,
-          0.651,
-          0.949
-        ],
-        "hex": "#c3a6f2"
+      "blue": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.616,
+            0.706,
+            1.0
+          ],
+          "hex": "#9db4ff"
+        },
+        "$description": "Blue category. neutral.900 on it 9.4:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
       },
-      "$description": "Lilac category. neutral.900 on it 9.0:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
+      "lilac": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.765,
+            0.651,
+            0.949
+          ],
+          "hex": "#c3a6f2"
+        },
+        "$description": "Lilac category. neutral.900 on it 9.0:1. Category colour: tells groups apart (tags, chips, calendar events), never a state or an accent. Text on it is neutral.900."
+      }
     },
     "pastel": {
       "$type": "number",

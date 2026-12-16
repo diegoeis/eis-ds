@@ -38,4 +38,4 @@ The other files of this manual give the details of each rule.
 - **MUST / MUST NOT** — no exceptions.
 - **Prefer** — the default. Deviate only for a reason you can state.
 - Code blocks are copy-ready. Replace only the text and the `id`/`for` values.
-- This manual writes variable names without `var()`: `--ink` means `var(--ink)`.
+- This manual writes variable names without `var()`: `--color-ink` means `var(--color-ink)`.

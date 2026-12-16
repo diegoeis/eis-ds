@@ -38,3 +38,6 @@ jobs:
 
       - name: llms.txt and llms-full.txt are up to date with the manual
         run: python3 scripts/build-llms.py --check
+
+      - name: DESIGN.md agrees with the tokens and the CSS
+        run: python3 scripts/check-design.py

@@ -28,7 +28,7 @@ An object with `$value` is a token. An object without `$value` is a group.
 {
   "color": {
     "$type": "color",
-    "$description": "Primitive colors. Do not use directly in pieces; use the semantic roles.",
+    "$description": "Colours. The palette first, then the roles.",
     "neutral": {
       "900": {
         "$value": { "colorSpace": "srgb", "components": [0.067, 0.067, 0.067], "hex": "#111111" },
@@ -61,23 +61,45 @@ Reserved properties (`$` prefix):
 **eis-ds conventions:**
 - All lowercase, `kebab-case`, no spaces or accents: `line-height`, not `Line Height`.
 - Never two names that differ only in case.
-- Path = category › property › variant, from general to specific: `color.neutral.900`, `space.200`, `font.size.300`.
-- Numeric scales use steps of 100 (`100`, `200`, `300`…) to leave room for insertion without renaming.
-- A primitive name describes **what it is** (`neutral.900`). A semantic name describes **what it is for** (`surface.base`, `ink.primary`). Never mix them.
+- Path = category › property › variant, from general to specific: `color.neutral.900`, `spacing.sm`, `font.size.300`.
+- **The groups that `DESIGN.md` names use the names of the DESIGN.md format.** The group is `color`, `spacing`, `rounded` or `typography`. A colour role is named for its job (`canvas`, `hairline`, `primary`, `on-primary`). Space and radius use t-shirt sizes: `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, `xxxl`, and `full` for the pill radius. See §3b.
+- The other numeric scales (`color.neutral`, `font.size`, `width`) use steps of 100 (`100`, `200`, `300`…) to leave room for insertion without renaming.
+- A palette name describes **what it is** (`color.neutral.900`). A role name describes **what it is for** (`color.surface.panel`, `color.ink.muted`). Never mix them.
+- Text and icons on a fill are `on-<fill>`: `color.on-primary`, `color.on-accent`.
 
 **From path to CSS:** replace `.` with `-` and prefix with `--`.
 `color.neutral.900` → `--color-neutral-900`. For `$root`, the segment is dropped: `color.accent.$root` → `--color-accent`.
+
+## 3b. Tokens, CSS and DESIGN.md use one name
+
+`DESIGN.md` at the repository root describes the system to coding agents, in the DESIGN.md format (https://github.com/google-labs-code/design.md). A token there and a CSS variable here have the same name:
+
+| DESIGN.md | Token path | CSS variable |
+|---|---|---|
+| `colors.canvas` | `color.canvas` | `--color-canvas` |
+| `colors.surface-panel` | `color.surface.panel` | `--color-surface-panel` |
+| `colors.on-accent` | `color.on-accent` | `--color-on-accent` |
+| `colors.neutral.200` | `color.neutral.200` | `--color-neutral-200` |
+| `spacing.sm` | `spacing.sm` | `--spacing-sm` |
+| `rounded.full` | `rounded.full` | `--rounded-full` |
+| `typography.body` | `typography.body` | `--typography-body-font-size`, `-font-family`, … and the class `eis-typography-body` |
+
+- The rule is the one of the format: `--color-<name>`, `--spacing-<name>`, `--rounded-<name>`, with `.` replaced by `-`. The DESIGN.md group is `colors` (plural). The token group and the variable are `color`.
+- When you add, rename or change a token of these four groups, make the same change in `DESIGN.md`. `python3 scripts/check-design.py` fails when a name or a value in `DESIGN.md` does not agree with the tokens.
+- Tokens that `DESIGN.md` does not list (`font.*`, `width.*`, `border.*`, `color.orange`, `color.green`, `color.red`, the scope tokens) have no name there. They follow the rules of this file only.
 
 ## 4. Layers
 
 | Layer | Folder | Content | Consumed by |
 |---|---|---|---|
-| Primitives | `src/shared/tokens/primitive/` | Raw values: the palette, the space scale, the fonts. | Pieces, for everything without a semantic role. |
-| Semantics | `src/shared/tokens/semantic/` | Color roles that carry meaning (`surface`, `ink`, `line`, `accent`) and text styles. They point to primitives by reference. | Pieces, whenever the role exists. |
+| Primitives | `src/shared/tokens/primitive/` | Raw values: the palette (`color.neutral`, `color.orange`, `color.category`…), the space scale, the radii, the fonts. | Pieces, for everything without a semantic role. |
+| Semantics | `src/shared/tokens/semantic/` | Colour roles that carry meaning (`color.canvas`, `color.surface`, `color.hairline`, `color.ink`, `color.primary`, `color.accent`…) and text styles (`typography`). They point to primitives by reference. | Pieces, whenever the role exists. |
+
+Both layers put their colours in the group `color`, so every colour variable starts with `--color-`. The layer is the folder of the file, not a prefix of the name.
 
 - **Semantic only when it adds meaning.** A role exists if it says *what a color is for* (background, text, line, accent) or if it will change between modes. An alias that only renames a primitive is complexity with no gain and is not added.
-- **Using the primitive directly is normal** for space, radius, border, font size and weight, and for the chart gray scale (`--color-neutral-200 · 400 · 600 · 900`).
-- **Surface, text, line and accent colors always through the role** (`--surface-panel`, `--ink-muted`, `--accent`), never through the primitive, because that is what changes when a new mode is added.
+- **Using the primitive directly is normal** for space (`--spacing-*`), radius (`--rounded-*`), border, font size and weight, and for the chart gray scale (`--color-neutral-200 · 400 · 600 · 900`).
+- **Surface, text, line and accent colors always through the role** (`--color-surface-panel`, `--color-ink-muted`, `--color-accent`), never through the primitive, because that is what changes when a new mode is added.
 - When creating dark mode, reassess the chart scale: if it needs to invert, then it gets semantic roles.
 
 ## 5. References (aliases)
@@ -150,7 +172,7 @@ Each token becomes a native CSS custom property. Conversion rules:
 | `fontWeight` | number |
 | `number` | number |
 | alias | `var(--path-of-referenced)`, so the chain stays live in the CSS |
-| `typography` | CSS has no composite variable: it becomes one variable per property (`--type-body-font-size`, `--type-body-line-height`…) **and** a `.eis-type-<name>` class that applies them all (`text-transform: uppercase` on `label`) |
+| `typography` | CSS has no composite variable: it becomes one variable per property (`--typography-body-font-size`, `--typography-body-line-height`…) **and** a `.eis-typography-<name>` class that applies them all (`text-transform: uppercase` on `label` and `button`) |
 | `border`, `shadow` | the CSS shorthand (`1px solid var(--…)`, `0 2px 8px 0 rgb(…)`) |
 
 Modes in CSS: the default mode goes in `:root`, the others in `[data-mode="<name>"]`, redefining **only** semantic variables.

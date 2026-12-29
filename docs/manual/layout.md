@@ -128,7 +128,7 @@ eis-ds is several design systems in one. They share the same base and never conf
 | Folder | Use for | Load | Class prefix | Variable prefix |
 |---|---|---|---|---|
 | `src/shared/` | Every scope | Imported by each scope entry. Optional `shared/js/icons.js` (with Lucide) for icons, `shared/js/multiselect.js` for the multi-select, `shared/js/modal.js` for the modal | `eis-` | `--color-`, `--space-`, `--color-ink`… |
-| `src/web/` | Websites, landing pages, marketing pages, documentation | `web/web.css` or `dist/eis-web.min.css`, optional `web/js/lines.js` | `eis-web-` | `--web-` |
+| `src/web/` | Websites, landing pages, marketing pages, blogs, documentation | `web/web.css` or `dist/eis-web.min.css`, optional `web/js/lines.js` | `eis-web-` | `--web-` |
 | `src/app/` | Dashboards, tools, system screens | `app/app.css` or `dist/eis-app.min.css`, optional `app/js/sidebar.js` | `eis-app-` | `--app-` |
 
 To build a website, copy `src/shared/` and `src/web/`. To build a dashboard, copy `src/shared/` and `src/app/`. More scopes (slides, email, docs) follow the same pattern.
@@ -153,7 +153,15 @@ Rules:
 | `eis-web-docfoot` | Footer of documentation pages |
 | `eis-web-sheet`, `eis-web-wrap`, `eis-web-grid` | Landing sheet on the canvas (always 32px from the window edge, 24px up to 760px), side padding, 12-column grid |
 | `eis-web-header`, `eis-web-brand` | Landing top bar and brand mark |
-| `eis-web-hero` (`__index`, `__meta`, `__lead`, `__sub`, `__actions`) | Hero block |
+| `eis-web-hero` (`__index`, `__meta`, `__lead`, `__sub`, `__actions`, `__top`, `__tags`, `__back`) | Hero block. The `h1` can hold one link (on a blog home, the latest post): ink, no underline, accent ink on hover. `__top` is a row above the title: `__tags` (clickable chips) at the left, `__back` (a mono link with a Lucide `arrow-left`) at the right edge. When the two do not fit, the back link goes to a line of its own above the chips, still at the right |
+| `eis-web-hero--plain` | A hero with no line art: its own bottom space and a smaller, tighter title (`clamp(--font-size-700, 7vw, --web-font-size-hero)`, three times the tight letter spacing). Holds an optional `eis-web-bar` at the right of the meta row. Write the parts in this order: `__index`, `h1`, the bar, `__meta`, `__lead`, `__actions` |
+| `eis-web-hero--article` | The head of an article or a content page: `__top`, the title (`clamp(--font-size-600, 6.4vw, --web-font-size-title)`, no rule under it), `__lead`, then `__meta` under a hairline, with the values in muted ink. No index, no line art. Put `eis-web-inverse` on it, or around it, for a dark head. See "Blog and content pages" below |
+| `eis-web-bar` (`--accent`) | A thick flat rule (`--spacing-md` tall) as a graphic mark, in `--color-ink`. `--accent`: in the accent colour. It is then the one accent of the page |
+| `eis-web-inverse` | A dark section of a web page: the head of an article, a dark band. It swaps the shared roles to the `--web-color-inverse-*` tokens. Every element and component inside works with no dark variant. Primary buttons turn light, default buttons turn dark, and chips, links and the focus ring follow. A local section, not a dark mode. Put it on a whole band (header and hero together): two dark blocks side by side can leave a thin seam |
+| `eis-web-prose` | The running text of an article, as a CMS writes it: `h2`, `h3`, `p`, `ul`, `ol`, `code`, `pre`, `blockquote`, `figure` + `figcaption`, `hr`, links. `--font-size-400`, `--font-line-height-relaxed`, at most `--web-size-measure` (640px) wide. Each `h2` gets its number above it (`01 /`). Write no class inside it |
+| `eis-web-post` (`__index`, `__date`, `__title`, `__excerpt`, `__meta`, `__tags`) | One entry of a list of posts, on an `<article>`. Parts: number, `<time>`, title (`h2`/`h3` with one link), excerpt and a meta row. The meta row holds a `<ul>` of tags and optional `<span>` chips (Members, Paid) |
+| `eis-web-post-list` (`--compact`) | A list of posts (`<ol>` of `eis-web-post`): rows split by a hairline on the 12-column grid (number, date, title and excerpt, tags at the right). The whole row is the link: the title link covers the row, so write one `<a>` per row. On hover the title turns accent ink. Below 1024px the row stacks, below 760px the number takes a narrow first column. `--compact`: related posts under an article. Smaller rows, no excerpt, the hover and focus paint the row, no rule under the last row |
+| `eis-web-listhead` | The head of a list: its label (`h2.eis-label`) at the left, a count or a link (`eis-mono`) at the right |
 | `eis-web-lines` + `data-eis-web-lines` | Line art drawn by `web/js/lines.js`. Options: `data-seed`, `data-step` |
 | `eis-web-section` (`__head`, `__body`) | Landing section. `__head` holds the label, the `h2` and an optional `p`. The label and the title use the left five columns. The `p` goes to the right six columns, level with the bottom of the title. Do not put a class on the `p` and do not move it out of `__head`. Without a `p`, `__head` uses the left five columns and `__body` sits next to it. With a `p`, `__body` goes below it in the right column |
 | `eis-web-numbered`, `eis-web-cards`/`eis-web-card`, `eis-web-principles`, `eis-web-steps` | Numbered list, cards with a figure, principles grid, step timeline. A chip at the end of `eis-web-card__body` keeps its own width (for example `Future` on a surface that is not available yet). `eis-web-card__figure` on the card `<figure>` puts one short code (`<span>`) at the bottom left in large mono type. `eis-web-card__figure--accent` fills it with the accent. Use the accent on one card only |
@@ -163,6 +171,87 @@ Rules:
 | `eis-web-code`, `eis-web-cta`, `eis-web-footer`, `eis-web-arrow` | Code block, closing call to action, landing footer, arrow link |
 
 Panel parts: `eis-web-scroll` (around a table) and an `eis-web-spec` table go directly in an `eis-panel`, after its head, in place of an `eis-panel__body` (elements.md, "Panel structure"). Every other web component goes in a body. `scripts/check-css.py` keeps the same list in `PANEL_CONTENT`: change both together.
+
+### Blog and content pages
+
+The web scope has what a blog or a content site needs: a list page (home, category, archive) and a content page (article, case study, changelog entry). Use the landing header and footer (`eis-web-header`, `eis-web-footer`). Write no page CSS. Example: `site/examples/blog/` (`list.html`, `post.html`).
+
+**List page**: a plain hero, then the list of posts.
+
+```html
+<section class="eis-web-hero eis-web-hero--plain" aria-labelledby="hero-h">
+  <div class="eis-web-wrap eis-web-grid">
+    <p class="eis-web-hero__index">No. 128</p>
+    <h1 id="hero-h"><a href="/latest-post/">Title of the latest post</a></h1>
+    <span class="eis-web-bar eis-web-bar--accent" aria-hidden="true"></span>
+    <dl class="eis-web-hero__meta">
+      <div><dt class="eis-label">Posts</dt><dd>128</dd></div>
+      <div><dt class="eis-label">Latest</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div>
+    </dl>
+    <p class="eis-web-hero__lead">What the site is about, in one sentence.</p>
+  </div>
+</section>
+<section class="eis-web-section" aria-labelledby="list-h">
+  <div class="eis-web-wrap">
+    <header class="eis-web-listhead"><h2 class="eis-label" id="list-h">/01 · Writing</h2><span class="eis-mono">128 posts</span></header>
+    <ol class="eis-web-post-list">
+      <li><article class="eis-web-post">
+        <span class="eis-web-post__index">128</span>
+        <time class="eis-web-post__date" datetime="2026-12-18">18 Dec 2026</time>
+        <h3 class="eis-web-post__title"><a href="/latest-post/">Title of the post</a></h3>
+        <p class="eis-web-post__excerpt">One or two sentences from the post.</p>
+        <div class="eis-web-post__meta"><ul class="eis-web-post__tags"><li>Product</li><li>Process</li></ul><span class="eis-chip eis-chip--outline">Members</span></div>
+      </article></li>
+    </ol>
+  </div>
+</section>
+```
+
+A category page uses the same list. Put its own head above it (the category name as the `h1`) in place of the hero.
+
+**Content page**: an article hero in a dark band with the site header, then the text.
+
+```html
+<div class="eis-web-inverse">
+  <header class="eis-web-wrap eis-web-grid eis-web-header">…</header>
+  <header class="eis-web-hero eis-web-hero--article">
+    <div class="eis-web-wrap eis-web-grid">
+      <div class="eis-web-hero__top">
+        <div class="eis-web-hero__tags"><a class="eis-chip eis-chip--outline" href="/tag/product/">Product</a></div>
+        <a class="eis-web-hero__back" href="/"><i data-lucide="arrow-left" class="eis-icon"></i>All posts</a>
+      </div>
+      <h1 id="title-h">Title of the post</h1>
+      <p class="eis-web-hero__lead">The excerpt or the subtitle of the post.</p>
+      <dl class="eis-web-hero__meta">
+        <div><dt class="eis-label">Published</dt><dd><time datetime="2026-12-18">18 December 2026</time></dd></div>
+        <div><dt class="eis-label">Reading</dt><dd>5 min</dd></div>
+      </dl>
+    </div>
+  </header>
+</div>
+<main>
+  <article class="eis-web-section" aria-labelledby="title-h">
+    <div class="eis-web-wrap"><div class="eis-web-prose">…the HTML of the post…</div></div>
+  </article>
+  <section class="eis-web-section" aria-labelledby="rel-h">
+    <div class="eis-web-wrap">
+      <header class="eis-web-listhead"><h2 class="eis-label" id="rel-h">Keep reading</h2><a class="eis-link eis-mono" href="/">All posts</a></header>
+      <ol class="eis-web-post-list eis-web-post-list--compact">…</ol>
+    </div>
+  </section>
+</main>
+```
+
+- For a light head, leave out `eis-web-inverse`.
+- The prose sits at the left of the wrap, under the lead. To put it in other columns (next to a table of contents), place it with your own layout CSS.
+- Use the accent once: the bar of the list page, or one accent element of the content page.
+
+**On Ghost** (a note: the CSS does not depend on Ghost):
+
+- The list is `index.hbs` and the category page is `tag.hbs` (route `/tag/<slug>/`). Both write the same post partial in `{{#foreach posts}}`.
+- The chips of a post: `{{#foreach tags}}<a class="eis-chip eis-chip--outline" href="{{url}}">{{name}}</a>{{/foreach}}`.
+- The text of a post: `<div class="eis-web-prose">{{content}}</div>`. Ghost writes the `h2`, lists, quotes and figures that the prose styles.
+- A signup form is a `<form data-members-form="signup">` with `eis-field` and `eis-button`. A search button takes `data-ghost-search` (Sodo Search).
 
 ### App components
 

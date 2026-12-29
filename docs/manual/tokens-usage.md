@@ -77,6 +77,8 @@ Use the role above whenever one exists. Use these primitives directly **only** f
 | `--color-neutral-400` | `#a3a3a3` | Data ramp. |
 | `--color-neutral-500` | `#858585` | Data ramp. Icons and non-text graphics (3.4:1 on panel). Section labels in the app sidebar (`.eis-app-sidebar .eis-label`, author's choice). Never body text. |
 | `--color-neutral-600` | `#6d6d6d` | Data ramp. (As text, use `--color-ink-muted`.) |
+| `--color-neutral-700` | `#3a3a3a` | — (use `--web-color-inverse-hairline`). Never data, text or a page surface. |
+| `--color-neutral-800` | `#232323` | — (use `--web-color-inverse-surface-hover`). Never data, text or a page surface. |
 | `--color-neutral-900` | `#111111` | Data ramp, highest step. (As text, use `--color-ink`.) |
 
 ### Data ramp
@@ -172,6 +174,7 @@ Apply with the class (`.eis-typography-*`) or the per-property variables (`--typ
 | `heading` | sans 24 / 400 / 1.25 | Section titles in documents and pages. |
 | `lead` | sans 18 / 400 / 1.45 | Intro paragraph under a title. |
 | `body` | sans 14 / 400 / 1.45 | Body text, UI text, task text, table text. The default on `<body>`. |
+| *(long text)* | sans 18 / 400 / 1.6 | The running text of an article: `eis-web-prose` sets it. `--font-size-400` with `--font-line-height-relaxed`, at most `--web-size-measure` wide. Not a text style: use the component. |
 | `metric` | mono 48 / 300 / −1.5 / 1 | Big numbers in panels and summaries. `--font-size-600` on mobile. |
 | `mono` | mono 12 / 400 | Dates, times, sources, metadata, counts, codes. Also `.eis-mono`. |
 | `label` | mono 10 / 500 / +0.88 / 1 / UPPERCASE | Panel titles, table headers, field labels, nav section titles. Also `.eis-label`. |
@@ -182,10 +185,13 @@ Rules:
 - UPPERCASE is only for the `label` and `button` styles. Running text MUST be sentence case.
 - Weights: 300 for display/metric, 400 for text, 500 for labels and emphasis, 600 only for the brand mark. No bold (700).
 - Don't invent sizes. Use `--font-size-100…800`.
+- Line heights: `--font-line-height-tight` (1) for display and metrics, `-snug` (1.25) for headings, `-normal` (1.45) for body text, `-relaxed` (1.6) only for long reading text (`eis-web-prose`).
 
 ## 6. Mode
 
 Only the light mode exists. Pieces MUST still use roles for surfaces/ink/line/accent so a dark mode can be added by redefining roles only.
+
+The web scope has one local dark section, `eis-web-inverse` (layout.md §7). It is not a mode: it redefines the roles inside one section with the `--web-color-inverse-*` tokens. Because pieces use roles, every element in it works with no dark variant. Measured: `--web-color-inverse-ink` on `--web-color-inverse-surface` 17.6:1, `--web-color-inverse-ink-muted` 7.5:1 (6.2:1 on `--web-color-inverse-surface-hover`), `--accent` as link hover text 5.6:1, `--web-color-inverse-hairline` 1.7:1 (a hairline, like `--color-hairline` on the canvas).
 
 ## 7. Scope tokens
 
@@ -200,6 +206,9 @@ Use a scope token only inside that scope.
 | `--web-font-size-section` | = `--font-size-800` | Landing section titles. |
 | `--web-font-size-sub` | 16px | Hero sub-paragraph (`eis-web-hero__sub`). |
 | `--web-font-size-specimen` | 90px | Large type specimen. |
+| `--web-font-size-title` | 88px | Title of an article or content page (`eis-web-hero--article`). Use `clamp(--font-size-600, 6.4vw, --web-font-size-title)`. |
+| `--web-size-measure` | 640px | Max width of running text (`eis-web-prose`, the excerpt of a post): 70 to 75 characters a line at 18px. A length, not `ch`: `ch` changes with the font size. |
+| `--web-color-inverse-surface` · `-surface-hover` · `-ink` · `-ink-muted` · `-hairline` | neutral.900 · 800 · 0 · 400 · 700 | The roles of a dark section. `eis-web-inverse` applies them: use the component, not the variables (§6). |
 | `--app-size-sidebar` | 248px | Sidebar width. |
 | `--app-size-sidebar-collapsed` | 64px | Collapsed sidebar width: the toggle plus the side padding. |
 | `--app-size-main` | 1200px | Max width of the main content, without its padding. |

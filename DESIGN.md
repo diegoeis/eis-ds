@@ -207,6 +207,16 @@ components:
     rounded: "{rounded.full}"
     padding: 0 10px
     height: 24px
+  chip-clickable:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.mono}"
+    rounded: "{rounded.full}"
+    padding: 0 10px
+    height: 24px
+  chip-clickable-hover:
+    backgroundColor: "{colors.surface-hover}"
+    textColor: "{colors.ink}"
   chip-outline:
     textColor: "{colors.ink-muted}"
     typography: "{typography.mono}"
@@ -682,7 +692,7 @@ Motion is almost absent. A control changes colour in a tenth of a second. Only t
 - **Language:** Interface text is in English.
 - **Capitalization:** Sentence case for all text in the HTML: headings, buttons, labels, navigation. The label and button styles make the text uppercase in the CSS. Do not type uppercase text.
 - **Button and action labels:** A verb or a verb and a noun that name the result: "Save", "Cancel", "New task", "Get started". In a group of buttons, the secondary or ghost button comes first and the primary button comes last, at the right.
-- **States:** A state is a chip, in one or two words: "Accepted", "Conflict", "Urgent", "At risk", "New". An action is a button. Do not make a chip that acts.
+- **States:** A state is a chip, in one or two words: "Accepted", "Conflict", "Urgent", "At risk", "New". An action is a button. Do not make a chip that acts. A chip can be a link to a page or open a modal.
 - **Empty and error states:** An empty value is an em dash (`—`). An error message goes below its field in `{colors.accent-ink}` and says what to correct. The result of one button shows next to that button: "Saved".
 - **Numbers, dates and units:** Counts and list positions have a leading zero and two digits: `01`, `06`. Section indexes on a landing page are `/01`, `/02`. Times use the 24-hour clock: `10:30–11:30`. Short dates are day and month with a point: `23.10`. Every date and time is a `<time datetime="…">` element. A number and its unit have no space in mono data: `8px`, `48k`.
 - **Example content:** Fictional only: invented first names and invented codes such as `PLT-204`. Never real people, clients or data.
@@ -717,7 +727,11 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 ### Chips
 
-**`chip`** — `eis-chip`. A pill that describes a state. It does not act: default cursor, no hover. Background `{colors.canvas}`, text `{colors.ink-muted}`, type `{typography.mono}` in sentence case, minimum height 24px, padding 0 × 10px, rounded `{rounded.full}`. Small size: 16px high, 10px type. Large size: 32px high, 14px type. `eis-chip--dot` puts a 6px dot before the text.
+**`chip`** — `eis-chip`. A pill that describes a state, a category or a code. It never acts. A `<span>` chip has the default cursor and no hover. Background `{colors.canvas}`, text `{colors.ink-muted}`, type `{typography.mono}` in sentence case, minimum height 24px, padding 0 × 10px, rounded `{rounded.full}`. Small size: 16px high, 10px type. Large size: 32px high, 14px type. `eis-chip--dot` puts a 6px dot before the text.
+
+**`chip-clickable`** — `eis-chip` on an `<a>` that goes to a page (a tag page, a filtered list) or on a `<button>` that opens a modal or a menu. It still describes: save, delete and send are buttons. No modifier: the element makes it clickable. Pointer cursor, no underline. Every colour variant works. Inside `eis-web-inverse` it takes the dark roles.
+
+**`chip-clickable-hover`** — Under the pointer the line and the text become `{colors.ink}`. The neutral chips fill with `{colors.surface-hover}`. The solid, accent and success chips take a lighter fill. Category, pastel and hatch chips keep their fill. Pressed: the ink line doubles. Focus: the 2px ink outline.
 
 **`chip-outline`** — `eis-chip--outline`. No fill, with a 1px `{colors.hairline}` border.
 
@@ -901,7 +915,7 @@ Every piece MUST work from 360px to wide screens with no horizontal scroll, no c
 - `{components.tabs}` is 40px high. Each option is 30px high inside it.
 - `{components.app-nav-item}` has a minimum height of 32px. A list row in the app scope has a minimum height of 44px.
 - `{components.checkbox}` and `{components.radio}` are 16 × 16px. Put them in a label (`eis-choice`) so that the text is part of the target.
-- `{components.chip}` is 24px high and is not interactive.
+- `{components.chip}` is 24px high. A `<span>` chip is not interactive. `{components.chip-clickable}` is a link or a button that opens a modal, never an action.
 
 ### Collapsing Strategy
 - The app sidebar leaves the page below 1024px. A fixed top bar takes its place and opens the sidebar as a drawer over the dimmed page.

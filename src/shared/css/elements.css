@@ -74,8 +74,11 @@
 .eis-button:disabled:hover{background:var(--bg);border-color:var(--bd);box-shadow:none}
 .eis-button--ghost:hover{box-shadow:none}
 
-/* ---------- chip: pill, sentence case. Describes a state; default cursor, no hover. ---------- */
+/* ---------- chip: pill, sentence case. Describes a state, a category or a code. It never acts.
+   A <span> chip has the default cursor and no hover. A chip can also be a link (<a>, it goes to a page) or a
+   <button> that opens a modal or a menu: see "clickable chip" below. --*-hover are the colours of that state ---------- */
 .eis-chip{--bg:var(--color-canvas);--fg:var(--color-ink-muted);--bd:transparent;
+  --bg-hover:var(--color-surface-hover);--fg-hover:var(--color-ink);--bd-hover:var(--color-ink);
   display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;
   border:var(--border-width-100) solid var(--bd);border-radius:var(--rounded-full);background:var(--bg);color:var(--fg);
   font-family:var(--font-family-mono);font-size:var(--font-size-200);font-weight:var(--font-weight-regular);
@@ -83,9 +86,10 @@
 .eis-chip--sm{min-height:var(--spacing-sm);padding:0 calc(var(--spacing-xs) * .75);gap:calc(var(--spacing-xs) / 2);font-size:var(--font-size-100)}
 .eis-chip--lg{min-height:var(--spacing-md);padding:0 calc(var(--spacing-xs) * 1.5);gap:var(--spacing-xs);font-size:var(--font-size-300)}
 .eis-chip--outline{--bg:transparent;--bd:var(--color-hairline)}
-.eis-chip--solid{--bg:var(--color-surface-inverse);--fg:var(--color-ink-inverse)}
-.eis-chip--accent{--bg:var(--color-accent);--fg:var(--color-on-accent)}
-.eis-chip--success{--bg:var(--color-success);--fg:var(--color-on-success)}
+.eis-chip--solid{--bg:var(--color-surface-inverse);--fg:var(--color-ink-inverse);
+  --bg-hover:color-mix(in srgb,var(--color-surface-inverse) 80%,var(--color-surface-panel));--fg-hover:var(--color-ink-inverse);--bd-hover:var(--bg-hover)}
+.eis-chip--accent{--bg:var(--color-accent);--fg:var(--color-on-accent);--bg-hover:color-mix(in srgb,var(--color-accent) 85%,var(--color-surface-panel));--fg-hover:var(--color-on-accent)}
+.eis-chip--success{--bg:var(--color-success);--fg:var(--color-on-success);--bg-hover:color-mix(in srgb,var(--color-success) 85%,var(--color-surface-panel));--fg-hover:var(--color-on-success)}
 /* category colours: tell groups apart, never a state. --pastel mixes the same hue with white */
 .eis-chip--pink{--hue:var(--color-category-pink)}
 .eis-chip--terracotta{--hue:var(--color-category-terracotta)}
@@ -94,12 +98,20 @@
 .eis-chip--aqua{--hue:var(--color-category-aqua)}
 .eis-chip--blue{--hue:var(--color-category-blue)}
 .eis-chip--lilac{--hue:var(--color-category-lilac)}
-.eis-chip:is(.eis-chip--pink,.eis-chip--terracotta,.eis-chip--yellow,.eis-chip--green,.eis-chip--aqua,.eis-chip--blue,.eis-chip--lilac){--bg:var(--hue);--fg:var(--color-ink)}
+.eis-chip:is(.eis-chip--pink,.eis-chip--terracotta,.eis-chip--yellow,.eis-chip--green,.eis-chip--aqua,.eis-chip--blue,.eis-chip--lilac){--bg:var(--hue);--fg:var(--color-ink);--bg-hover:var(--bg)}
 .eis-chip.eis-chip--pastel{--bg:color-mix(in srgb,var(--hue) calc(var(--color-pastel) * 100%),var(--color-white))}
-.eis-chip--hatch{--bg:repeating-linear-gradient(135deg,var(--color-surface-panel) 0 3px,var(--color-hairline) 3px 4px);--bd:var(--color-hairline)}
+.eis-chip--hatch{--bg:repeating-linear-gradient(135deg,var(--color-surface-panel) 0 3px,var(--color-hairline) 3px 4px);--bd:var(--color-hairline);--bg-hover:var(--bg)}
 .eis-chip--dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+/* clickable chip: an <a> that goes to a page (a tag page, a filtered list) or a <button> that opens a modal or a menu.
+   It still describes: an action (save, delete, send) is an eis-button. The element says it reacts, so no modifier.
+   Hover: the line turns ink and the text ink, on --color-surface-hover for the neutral chips and on a lighter fill for
+   the solid, accent and success chips (hue, pastel and hatch keep their fill). Pressed: the ink line doubles.
+   Focus: the base ring. Measured in visual-guidance.md (2026-12-29). Inside eis-web-inverse it takes the dark roles */
+:is(a,button).eis-chip{cursor:pointer;text-decoration:none;transition:background-color .12s linear,border-color .12s linear,color .12s linear}
+:is(a,button).eis-chip:hover{background:var(--bg-hover);border-color:var(--bd-hover);color:var(--fg-hover)}
+:is(a,button).eis-chip:active{outline:var(--border-width-100) solid var(--bd-hover);outline-offset:0}
 /* remove: the button inside a chip that takes the value off (multi-select). Lucide x, drawn by the CSS.
-   The chip itself stays without hover: only the button reacts */
+   The chip is a <span>, so it stays without hover: only the button reacts. Never put it in a clickable chip */
 .eis-chip__remove{flex:none;display:grid;place-items:center;inline-size:var(--spacing-sm);block-size:var(--spacing-sm);
   margin-right:calc(var(--spacing-xs) / -2);border:0;border-radius:var(--rounded-full);background:transparent;color:inherit;cursor:pointer}
 .eis-chip__remove::before{content:"";inline-size:calc(var(--spacing-xs) * 1.5);block-size:calc(var(--spacing-xs) * 1.5);

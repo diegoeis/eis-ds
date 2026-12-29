@@ -16,6 +16,13 @@
           "unit": "px"
         },
         "$description": "Max width of a documentation page."
+      },
+      "measure": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$description": "Max width of running text (eis-web-prose): 70 to 75 characters a line at font.size.400. A length, not ch: ch changes with the font size of each block."
       }
     },
     "font-size": {
@@ -51,6 +58,39 @@
           "unit": "px"
         },
         "$description": "Large type specimen (Aa) on landing pages."
+      },
+      "title": {
+        "$value": {
+          "value": 88,
+          "unit": "px"
+        },
+        "$description": "Title of an article or content page (eis-web-hero--article). Between the section title (font.size.800) and the hero (web.font-size.hero). Scales down with clamp() to font.size.600."
+      }
+    },
+    "color": {
+      "$type": "color",
+      "inverse": {
+        "$description": "Roles of a dark section in a web page (eis-web-inverse): the head of an article, a dark band. The section swaps the shared roles to these values, so every element inside works with no dark variant. It is not a dark mode.",
+        "surface": {
+          "$value": "{color.neutral.900}",
+          "$description": "Background of the dark section. Also the panel and raised surfaces inside it."
+        },
+        "surface-hover": {
+          "$value": "{color.neutral.800}",
+          "$description": "Hover, canvas, head and selected surfaces in the dark section. web.color.inverse.ink on it 14.7:1."
+        },
+        "ink": {
+          "$value": "{color.neutral.0}",
+          "$description": "Text in the dark section. 17.6:1 on web.color.inverse.surface."
+        },
+        "ink-muted": {
+          "$value": "{color.neutral.400}",
+          "$description": "Secondary text in the dark section. 7.5:1 on web.color.inverse.surface, 6.2:1 on web.color.inverse.surface-hover."
+        },
+        "hairline": {
+          "$value": "{color.neutral.700}",
+          "$description": "Every hairline in the dark section. 1.7:1 on web.color.inverse.surface, the same weight as color.hairline on canvas."
+        }
       }
     }
   }

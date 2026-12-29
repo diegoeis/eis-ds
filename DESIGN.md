@@ -35,6 +35,8 @@ colors:
     "400": "#a3a3a3"
     "500": "#858585"
     "600": "#6d6d6d"
+    "700": "#3a3a3a"
+    "800": "#232323"
     "900": "#111111"
   category:
     pink: "#ff6a8c"
@@ -554,8 +556,9 @@ The palette is cool neutrals and one orange. Backgrounds, text, lines and the ac
 - There is no warning colour and no information colour. The accent marks a problem.
 
 ### Neutral
-- **Neutral ramp** (`{colors.neutral.0}` #f7f7f7, `{colors.neutral.50}` #f0f0f0, `{colors.neutral.100}` #eaeaea, `{colors.neutral.200}` #dddddd, `{colors.neutral.300}` #cfcfcf, `{colors.neutral.400}` #a3a3a3, `{colors.neutral.500}` #858585, `{colors.neutral.600}` #6d6d6d, `{colors.neutral.900}` #111111): The grey palette behind the roles. Use a role when a role exists.
+- **Neutral ramp** (`{colors.neutral.0}` #f7f7f7, `{colors.neutral.50}` #f0f0f0, `{colors.neutral.100}` #eaeaea, `{colors.neutral.200}` #dddddd, `{colors.neutral.300}` #cfcfcf, `{colors.neutral.400}` #a3a3a3, `{colors.neutral.500}` #858585, `{colors.neutral.600}` #6d6d6d, `{colors.neutral.700}` #3a3a3a, `{colors.neutral.800}` #232323, `{colors.neutral.900}` #111111): The grey palette behind the roles. Use a role when a role exists.
 - Use the ramp directly for ordinal data only: age, volume, intensity. It goes from light to dark, low to high: `200`, `300`, `400`, `500`, `600`, `900`. `{colors.accent}` marks the exception. With fewer than six buckets, skip steps so that neighbours differ more.
+- `{colors.neutral.700}` and `{colors.neutral.800}` are not for data. They are the hairline and the hover surface of the dark section of the web scope (`--web-color-inverse-hairline`, `--web-color-inverse-surface-hover`).
 - `{colors.neutral.500}` also colours icons and other non-text graphics, and the section labels of the app sidebar. Never body text.
 - There are no hues for data.
 

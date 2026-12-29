@@ -12,6 +12,8 @@
   --color-neutral-400: #a3a3a3;
   --color-neutral-500: #858585;
   --color-neutral-600: #6d6d6d;
+  --color-neutral-700: #3a3a3a;
+  --color-neutral-800: #232323;
   --color-neutral-900: #111111;
   --color-orange-500: #f35919;
   --color-orange-700: #b5400c;
@@ -94,6 +96,7 @@
   --font-line-height-tight: 1;
   --font-line-height-snug: 1.25;
   --font-line-height-normal: 1.45;
+  --font-line-height-relaxed: 1.6;
   --font-letter-spacing-tight: -1.5px;
   --font-letter-spacing-none: 0;
   --font-letter-spacing-wide: 0.88px;

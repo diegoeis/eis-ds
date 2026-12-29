@@ -6,9 +6,16 @@
   /* web */
   --web-size-sheet: 1440px;
   --web-size-page: 1280px;
+  --web-size-measure: 640px;
   --web-font-size-hero: 134px;
   --web-font-size-cta: 100px;
   --web-font-size-section: var(--font-size-800);
   --web-font-size-sub: 16px;
   --web-font-size-specimen: 90px;
+  --web-font-size-title: 88px;
+  --web-color-inverse-surface: var(--color-neutral-900);
+  --web-color-inverse-surface-hover: var(--color-neutral-800);
+  --web-color-inverse-ink: var(--color-neutral-0);
+  --web-color-inverse-ink-muted: var(--color-neutral-400);
+  --web-color-inverse-hairline: var(--color-neutral-700);
 }

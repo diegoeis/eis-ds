@@ -113,6 +113,10 @@
       "normal": {
         "$value": 1.45,
         "$description": "Body and multi-line text."
+      },
+      "relaxed": {
+        "$value": 1.6,
+        "$description": "Long reading text: the running text of an article at font.size.400 (eis-web-prose). normal (1.45) is tight for a read of several minutes."
       }
     },
     "letter-spacing": {

@@ -87,6 +87,7 @@ Reserved properties (`$` prefix):
 - The rule is the one of the format: `--color-<name>`, `--spacing-<name>`, `--rounded-<name>`, with `.` replaced by `-`. The DESIGN.md group is `colors` (plural). The token group and the variable are `color`.
 - When you add, rename or change a token of these four groups, make the same change in `DESIGN.md`. `python3 scripts/check-design.py` fails when a name or a value in `DESIGN.md` does not agree with the tokens.
 - Tokens that `DESIGN.md` does not list (`font.*`, `width.*`, `border.*`, `color.orange`, `color.green`, `color.red`, the scope tokens) have no name there. They follow the rules of this file only.
+- A colour role of a scope goes in the group `<scope>.color` and uses the role words of `DESIGN.md` (`surface`, `surface-hover`, `ink`, `ink-muted`, `hairline`). Example: `web.color.inverse.hairline` is `--web-color-inverse-hairline`.
 
 ## 4. Layers
 

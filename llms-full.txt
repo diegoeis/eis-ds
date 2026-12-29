@@ -1,12 +1,12 @@
 # eis-ds
 
-> eis-ds is a visual design system in plain HTML and CSS: tokens (colour, type, space, shape), basic elements and scope components. A page links one CSS file and builds with native HTML and `eis-` classes. Light mode only.
+> eis-ds is a visual design system in plain HTML and CSS: tokens (colour, type, space, shape), basic elements and scope components. A page links one CSS file and builds with native HTML and `eis-` classes. Light mode only: the web scope has one local dark section (`eis-web-inverse`), not a dark mode.
 
 This file is for LLMs and agents that build pages with eis-ds. Read the manual before you write HTML or CSS, and apply it literally. For the full manual in one file, read [llms-full.txt](https://diegoeis.github.io/eis-ds/llms-full.txt). To match a pinned release, read the same file from the tag: `https://raw.githubusercontent.com/diegoeis/eis-ds/<tag>/llms-full.txt`.
 
 Load one scope. Do not load a separate font link:
 
-- Web scope (websites, landing pages, documentation): `https://diegoeis.github.io/eis-ds/dist/eis-web.min.css`
+- Web scope (websites, landing pages, blogs, documentation): `https://diegoeis.github.io/eis-ds/dist/eis-web.min.css`
 - App scope (dashboards, tools, system screens): `https://diegoeis.github.io/eis-ds/dist/eis-app.min.css`
 
 Rules that have no exceptions:
@@ -325,6 +325,7 @@ Every basic element: when to use it, the HTML to copy, variants, and what is for
 | Trigger an action (save, filter, export, create) | **Button** `<button class="eis-button">` |
 | Go to another page | **Link** `<a>` — styled as button (`<a class="eis-button">`) only if it's a call to action |
 | Show a status, category, tag, code, count | **Chip** `<span class="eis-chip">` |
+| Link a category or tag to its page, or open a modal from a short label | **Clickable chip** `<a class="eis-chip">` or `<button class="eis-chip">` |
 | Pick several independent options | **Checkbox** |
 | Pick one of a few options in a form | **Radio** group |
 | Pick one of many options | **Select** |
@@ -349,11 +350,12 @@ Every basic element: when to use it, the HTML to copy, variants, and what is for
 | Shape | Rectangle, `--rounded-sm` | Pill, `--rounded-full` |
 | Text | MONO UPPERCASE, tracked | Mono sentence case |
 | Height | 40px | 24px |
-| Cursor | pointer | default |
-| Hover | Background change + glow | None |
-| Element | `<button>` / `<a>` | `<span>` |
+| Cursor | pointer | default. Pointer on a clickable chip |
+| Hover | Background change + glow | None. Ink line and ink text on a clickable chip, no glow |
+| Element | `<button>` / `<a>` | `<span>`. `<a>` or `<button>` when it is clickable |
+| Click | Does an action: save, delete, send, filter | Goes to a page or opens a modal. Never an action |
 
-A status MUST be a chip. A chip MUST NOT be clickable.
+A status MUST be a chip. A chip MAY be a link or open a modal. A chip MUST NOT do an action: an action is a button.
 
 Naming: the orange is **accent** (`--color-accent`, `eis-button--accent`, `eis-chip--accent`), the market name for the brand highlight colour. The main action is **primary** (`--color-primary`, `eis-button--primary`, an ink fill). `eis-button--black` is the same ink fill as a colour, for a dark button that is not the main action (a pressed choice). A remove or delete action is **danger** (`eis-button--danger`). Plain `eis-button` is the default (white).
 
@@ -435,11 +437,29 @@ Naming: the orange is **accent** (`--color-accent`, `eis-button--accent`, `eis-c
 | `--lg` | `--spacing-md` (32px) | 1.5 × `--spacing-xs` | `--font-size-300` | A status that leads a section or a page head. |
 
 - Text in sentence case (`Overdue`, not `OVERDUE`).
-- Never wrap a chip in `<a>` or `<button>`.
+- Never wrap a chip in `<a>` or `<button>`. To make a chip clickable, put the class on the `<a>` or the `<button>` itself (see "Clickable chip").
 - A chip that shows a value the user picked can hold one remove button, `<button class="eis-chip__remove">`, after its text. The CSS draws the Lucide `x`. Give the button `aria-label` and `title` ("Remove Billing"). Only the button reacts to the pointer. The chip stays without hover. The multi-select writes these chips for you.
 - Give each category one colour, and keep it in all views. Use one tone per set: all mid tone or all pastel. Use the mid tone when the chips must stand out, and the pastel tone in dense lists.
 - Never use a category colour for a state. Overdue is `--accent`, done is `--success`.
 - With more than seven categories, use `--outline` for the rest. Do not repeat a colour in one view.
+
+###### Clickable chip
+
+A chip can take the user to a page (the page of a tag) or open a modal (the details of a status). It still describes. It never does an action: save, delete, send and filter are buttons.
+
+```html
+<a class="eis-chip eis-chip--outline" href="/tag/research/">Research</a>
+<button class="eis-chip eis-chip--outline" type="button" data-eis-modal-open="filters" aria-haspopup="dialog">3 filters</button>
+```
+
+- Put `eis-chip` on the `<a>` or on the `<button>` itself. There is no modifier: the element tells that the chip reacts.
+- Every variant and size works. The chip gets the pointer cursor and no underline.
+- Hover: the line and the text turn `--color-ink`. The neutral chips (default, `--outline`) take `--color-surface-hover`. `--solid`, `--accent` and `--success` take a lighter fill. A category colour, `--pastel` and `--hatch` keep their fill. No glow: the glow belongs to buttons.
+- Pressed: the ink line doubles. Focus: the base focus ring (2px `--color-ink`).
+- Measured on hover: `--color-ink` on `--color-surface-hover` 15.7:1, `--color-ink-inverse` on the lighter solid 9.5:1, `--color-ink` on the lighter accent 6.6:1 and on the lighter success 6.7:1. Category fills do not change (6.9:1 or more).
+- Inside `eis-web-inverse` (a dark section of the web scope) the chip takes the dark roles by itself: light text on `--web-color-inverse-surface-hover` (14.7:1) on hover.
+- A `<button>` chip has `type="button"`. A clickable chip never holds an `eis-chip__remove` button: a control cannot hold another control.
+- A chip in a row that is a link (a row of `eis-web-post-list`) is a `<span>`. The row link covers the row, so a link chip there cannot get the click.
 
 ##### Fields
 
@@ -1300,7 +1320,7 @@ Run this before calling a piece, element or token done. Every box must be true.
 ##### Visual rules
 
 - [ ] Accent used once per piece, ≤ 5% of the area (or one declared accent block). Small state marks (a count badge, an overdue dot) do not count.
-- [ ] Statuses are chips. Actions are buttons. The main action is `eis-button--primary` (one per view, or one per panel that saves on its own). In an app page head it is `eis-button--accent`, the page's one accent. Remove/delete is `eis-button--danger`.
+- [ ] Statuses are chips. Actions are buttons. A chip that is clickable is an `<a>` (goes to a page) or a `<button>` (opens a modal), never an action. The main action is `eis-button--primary` (one per view, or one per panel that saves on its own). In an app page head it is `eis-button--accent`, the page's one accent. Remove/delete is `eis-button--danger`.
 - [ ] Every border and divider is `--color-hairline`, 1px.
 - [ ] Numbers are mono and tabular. Labels use the label style. Running text is in sentence case.
 - [ ] Two surface levels only: canvas and panel. No panel inside a panel.

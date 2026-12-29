@@ -1,12 +1,12 @@
 # eis-ds
 
-> eis-ds is a visual design system in plain HTML and CSS: tokens (colour, type, space, shape), basic elements and scope components. A page links one CSS file and builds with native HTML and `eis-` classes. Light mode only.
+> eis-ds is a visual design system in plain HTML and CSS: tokens (colour, type, space, shape), basic elements and scope components. A page links one CSS file and builds with native HTML and `eis-` classes. Light mode only: the web scope has one local dark section (`eis-web-inverse`), not a dark mode.
 
 This file is for LLMs and agents that build pages with eis-ds. Read the manual before you write HTML or CSS, and apply it literally. For the full manual in one file, read [llms-full.txt](https://diegoeis.github.io/eis-ds/llms-full.txt). To match a pinned release, read the same file from the tag: `https://raw.githubusercontent.com/diegoeis/eis-ds/<tag>/llms-full.txt`.
 
 Load one scope. Do not load a separate font link:
 
-- Web scope (websites, landing pages, documentation): `https://diegoeis.github.io/eis-ds/dist/eis-web.min.css`
+- Web scope (websites, landing pages, blogs, documentation): `https://diegoeis.github.io/eis-ds/dist/eis-web.min.css`
 - App scope (dashboards, tools, system screens): `https://diegoeis.github.io/eis-ds/dist/eis-app.min.css`
 
 Rules that have no exceptions:

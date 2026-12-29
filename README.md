@@ -7,12 +7,12 @@ It is several design systems in one. They share the same base and never conflict
 | Folder | For | Link (compiled, one file) |
 |---|---|---|
 | `src/shared/` | Every project: fonts, tokens, base, elements | Imported by each scope |
-| `src/web/` | Websites, landing pages, documentation | `dist/eis-web.min.css`, optional `src/web/js/lines.js` |
+| `src/web/` | Websites, landing pages, blogs and content pages, documentation | `dist/eis-web.min.css`, optional `src/web/js/lines.js` |
 | `src/app/` | Dashboards, tools, system screens | `dist/eis-app.min.css` |
 
 More scopes (slides, email) will follow the same pattern.
 
-Version 0.8.0, draft. Light mode only.
+Version 0.9.0, draft. Light mode only (the web scope has one local dark section, `eis-web-inverse`).
 
 Site: https://diegoeis.github.io/eis-ds/
 

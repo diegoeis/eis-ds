@@ -2,7 +2,7 @@
 
 A visual design system in plain HTML and CSS. It contains primitives (colour, type, space, shape) and basic elements. Uses: slides, websites, email, illustrations and images.
 
-Version 0.8.0, draft. Only the light mode exists.
+Version 0.9.0, draft. Only the light mode exists. The web scope has one local dark section (`eis-web-inverse`), not a dark mode.
 
 ## Read before you change anything
 1. `README.md` — what the system is and how a project uses it.
@@ -24,7 +24,7 @@ src/                     the design system. Copy shared/ + one scope into a proj
     css/base.css         reset, body type, focus, text helpers
     css/elements.css     basic elements: button, chip, fields, table, panel…
     brand/               favicon.svg and apple-touch-icon.png (180×180), linked by every page
-  web/                   scope: websites, landing pages, docs
+  web/                   scope: websites, landing pages, blogs, docs
     web.css              entry a page links: imports shared, tokens, components
     tokens/  css/tokens.css (GENERATED)  css/components.css  js/lines.js
   app/                   scope: dashboards, tools

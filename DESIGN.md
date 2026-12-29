@@ -441,6 +441,42 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.web-hero}"
     padding: "{spacing.lg} 0 0"
+  web-hero-plain:
+    textColor: "{colors.ink}"
+    typography: "{typography.web-hero}"
+    padding: "{spacing.lg} 0"
+  web-hero-article:
+    textColor: "{colors.ink}"
+    typography: "{typography.lead}"
+    padding: "{spacing.lg} 0"
+  web-bar:
+    backgroundColor: "{colors.ink}"
+    height: "{spacing.md}"
+  web-bar-accent:
+    backgroundColor: "{colors.accent}"
+    height: "{spacing.md}"
+  web-inverse:
+    backgroundColor: "{colors.neutral.900}"
+    textColor: "{colors.neutral.0}"
+  web-prose:
+    textColor: "{colors.ink}"
+    width: 640px
+  web-post:
+    textColor: "{colors.ink}"
+    typography: "{typography.heading}"
+  web-post-list:
+    textColor: "{colors.ink}"
+    padding: "{spacing.md} 0"
+  web-post-list-compact:
+    textColor: "{colors.ink}"
+    padding: "{spacing.sm} 0"
+  web-post-list-compact-hover:
+    backgroundColor: "{colors.surface-hover}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+  web-listhead:
+    textColor: "{colors.ink}"
+    padding: "0 0 {spacing.sm}"
   web-section:
     textColor: "{colors.ink}"
     typography: "{typography.display}"
@@ -849,6 +885,28 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 **`web-hero`** — `eis-web-hero`. Top padding 64px. An index in `{colors.neutral.400}`, then the `<h1>` in `{typography.web-hero}` with a hairline below, a row of facts in mono, a lead in `{typography.heading}`, a sub-paragraph (16px, `{colors.ink-muted}`) and the actions.
 
+**`web-hero-plain`** — `eis-web-hero--plain`. A hero with no line art, for a blog home or a list page. Bottom padding 64px. The title is smaller and tighter than the base hero: `clamp(48px, 7vw, 134px)`, letter spacing three times the tight step. An optional `eis-web-bar` sits at the right of the meta row. The title of any hero can be a link (`h1 a`): ink, no underline, `{colors.accent-ink}` under the pointer.
+
+**`web-hero-article`** — `eis-web-hero--article`. The head of an article or a content page. A top row (`__top`: chips in `__tags` on the left, a back link `__back` on the right), the `<h1>` at `clamp(36px, 6.4vw, 88px)` (`--web-font-size-title`), the `__lead`, then `__meta` (a `<dl>`) under a hairline. No index, no line art. Put it in `eis-web-inverse` for a dark head.
+
+**`web-bar`** — `eis-web-bar`. A thick flat rule, 32px high, in `{colors.ink}`. A graphic mark, not a divider.
+
+**`web-bar-accent`** — `eis-web-bar--accent`. The bar in `{colors.accent}`. It is the one accent block of the page.
+
+**`web-inverse`** — `eis-web-inverse`. A dark section of a web page: the head of an article, a dark band. It swaps the shared colour roles to the web roles `--web-color-inverse-*` (surface `{colors.neutral.900}`, text `{colors.neutral.0}`, muted text `{colors.neutral.400}`, hairline `{colors.neutral.700}`, hover surface `{colors.neutral.800}`). Every element inside works with no dark variant. It is a local section, not a dark mode. Put a header and a hero that touch in one `eis-web-inverse`.
+
+**`web-prose`** — `eis-web-prose`. The running text of an article: the HTML of a CMS (`h2`, `h3`, `p`, lists, code, blockquote, figure, `hr`). 18px text (`--font-size-400`) with the relaxed line height (1.6), at most 640px wide (`--web-size-measure`). Each `h2` has its number above it in label type. Strong text is weight 500.
+
+**`web-post`** — `eis-web-post`. One entry of a list of posts. Parts: `__index`, `__date`, `__title` (a link, `{typography.heading}`), `__excerpt` in `{colors.ink-muted}`, `__meta` with `__tags` and chips.
+
+**`web-post-list`** — `eis-web-post-list` on a `<ol>` or `<ul>`. Rows of posts split by a hairline, on the 12-column grid, padding 32px above and below each row. The title link stretches over the row, so the whole row is one link. Under the pointer the title becomes `{colors.accent-ink}`.
+
+**`web-post-list-compact`** — `eis-web-post-list--compact`. Smaller rows for related posts, padding 16px. The last row has no rule.
+
+**`web-post-list-compact-hover`** — A compact row under the pointer or with focus. Background `{colors.surface-hover}`, rounded `{rounded.sm}`. Muted text in it takes `{colors.ink}`.
+
+**`web-listhead`** — `eis-web-listhead`. The head of a list: a label on the left, a count or a link on the right. Padding 16px below.
+
 **`web-section`** — `eis-web-section`. Padding 64px above and below, a hairline above. A label such as `/01 · What it is` and the `<h2>` in `{typography.display}` use the left five columns. An optional paragraph and the body use the right six columns.
 
 **`web-card`** — `eis-web-card`. A card with a figure. 1px hairline, rounded `{rounded.md}`, no shadow. The body has 16px padding, a title in `{typography.lead}` and text in `{colors.ink-muted}`.
@@ -928,8 +986,8 @@ Every piece MUST work from 360px to wide screens with no horizontal scroll, no c
 
 ## Known Gaps
 
-- Dark mode does not exist. Only the light mode is defined. Pieces use roles for surfaces, ink, lines and the accent so that a mode can redefine the roles later.
-- Popover and menu, tooltip, toast and pagination are not in the system. Use the native element and style it with tokens only.
+- Dark mode does not exist. Only the light mode is defined. Pieces use roles for surfaces, ink, lines and the accent so that a mode can redefine the roles later. The web scope has one local dark section (`{components.web-inverse}`): it redefines the roles inside one block only and is not a dark mode.
+- Popover and menu, tooltip, toast and pagination are not in the system. The search overlay, the full-screen menu, the article cover and the table of contents of a blog are not in the system either. Use the native element and style it with tokens only.
 - Slides and email scopes are planned and not built.
 - The motion tokens of this file have no CSS variable. The CSS writes the durations (0.12s, 0.16s) directly.
 - The half step (4px), the chip padding (10px), the small radii (2px and 3px) and component dimensions (40px controls, 24px chips, 16px checkbox) are raw values in the CSS, not tokens.

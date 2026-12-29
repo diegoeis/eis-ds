@@ -6,7 +6,7 @@
 
 /* lists that are elements: no markers, no indent (a bare list keeps them, shared base.css) */
 .eis-web-docnav ul,.eis-web-header nav ul,.eis-web-footer nav ul,.eis-web-plan ul,.eis-web-numbered,.eis-web-cards,
-.eis-web-principles,.eis-web-steps{list-style:none;padding-inline-start:0}
+.eis-web-principles,.eis-web-steps,.eis-web-post-list,.eis-web-post__tags{list-style:none;padding-inline-start:0}
 
 /* ---------- documentation pages: top bar, page shell, intro, sections, spec tables ---------- */
 .eis-web-page{max-width:var(--web-size-page);margin:0 auto;padding:clamp(var(--spacing-sm),5vw,var(--spacing-lg));display:flex;flex-direction:column;gap:var(--spacing-lg)}
@@ -75,6 +75,108 @@
 .eis-web-hero__sub{grid-column:1 / span 5;font-size:var(--web-font-size-sub);color:var(--color-ink-muted);margin-top:var(--spacing-sm)}
 .eis-web-hero__actions{grid-column:1 / span 6;display:flex;flex-wrap:wrap;gap:var(--spacing-xs);margin-top:var(--spacing-md)}
 .eis-web-lines{display:block;width:100%;height:auto;margin-top:calc(var(--spacing-lg) * -1);pointer-events:none}
+/* hero title as a link (a blog home shows the latest post): ink, no underline, accent ink on hover */
+.eis-web-hero h1 a{text-decoration:none;color:var(--color-ink)}
+.eis-web-hero h1 a:hover{color:var(--color-accent-ink)}
+/* top row: chips (links to category pages) at the left, a back link at the right edge. When the two do not fit,
+   wrap-reverse puts the back link's line on top, still at the right, and the chips under it */
+.eis-web-hero__top{grid-column:1 / -1;display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:var(--spacing-sm)}
+.eis-web-hero__tags{display:flex;flex-wrap:wrap;gap:var(--spacing-xs)}
+.eis-web-hero__back{margin-left:auto;display:inline-flex;align-items:center;gap:var(--spacing-xs);font-family:var(--font-family-mono);font-size:var(--font-size-200);
+  text-transform:uppercase;letter-spacing:var(--font-letter-spacing-wide);text-decoration:none;color:var(--color-ink-muted)}
+.eis-web-hero__back:hover{color:var(--color-accent-ink)}
+/* --plain: a hero with no line art. Its own bottom space, a smaller and tighter title, and an optional eis-web-bar
+   at the right of the meta row (markup order: __index, h1, the bar, __meta) */
+.eis-web-hero--plain{padding-bottom:var(--spacing-lg)}
+.eis-web-hero--plain h1{font-size:clamp(var(--font-size-700),7vw,var(--web-font-size-hero));letter-spacing:calc(var(--font-letter-spacing-tight) * 3)}
+.eis-web-hero--plain .eis-web-bar{grid-column:9 / -1;grid-row:3;align-self:start}
+/* --article: the head of an article or a content page. __top, the title, __lead, then __meta under a hairline.
+   No index, no line art, no rule under the title. Put it in eis-web-inverse for a dark head */
+.eis-web-hero--article{padding-bottom:var(--spacing-lg)}
+.eis-web-hero--article h1{margin-top:var(--spacing-sm);padding-bottom:0;margin-bottom:0;border-bottom:0;
+  font-size:clamp(var(--font-size-600),6.4vw,var(--web-font-size-title));letter-spacing:calc(var(--font-letter-spacing-tight) * 1.4);overflow-wrap:break-word;text-wrap:balance}
+.eis-web-hero--article .eis-web-hero__lead{margin-top:var(--spacing-md)}
+.eis-web-hero--article .eis-web-hero__meta{grid-column:1 / span 8;padding:var(--spacing-md) 0 0;margin-top:var(--spacing-lg);border-top:var(--border-width-100) solid var(--color-hairline)}
+.eis-web-hero--article .eis-web-hero__meta dt{margin-bottom:var(--spacing-xs)}
+.eis-web-hero--article .eis-web-hero__meta dd{color:var(--color-ink-muted)}
+/* bar: a thick flat rule, a graphic mark. --color-accent: the accent bar, the one accent of the page */
+.eis-web-bar{display:block;block-size:var(--spacing-md);background:var(--color-ink)}
+.eis-web-bar--accent{background:var(--color-accent)}
+
+/* ---------- inverse: a dark section of a web page (the head of an article, a dark band). It swaps the shared roles
+   to the web.color.inverse tokens, so every element and component inside works with no dark variant: primary buttons turn
+   light, default buttons dark, chips, links and the focus ring follow. A local section, not a dark mode ---------- */
+.eis-web-inverse{--color-canvas:var(--web-color-inverse-surface-hover);--color-surface-panel:var(--web-color-inverse-surface);--color-surface-raised:var(--web-color-inverse-surface);
+  --color-surface-head:var(--web-color-inverse-surface-hover);--color-surface-selected:var(--web-color-inverse-surface-hover);--color-surface-hover:var(--web-color-inverse-surface-hover);
+  --color-surface-inverse:var(--web-color-inverse-ink);--color-ink-inverse:var(--web-color-inverse-surface);
+  --color-primary:var(--web-color-inverse-ink);--color-on-primary:var(--web-color-inverse-surface);
+  --color-ink:var(--web-color-inverse-ink);--color-ink-muted:var(--web-color-inverse-ink-muted);--color-hairline:var(--web-color-inverse-hairline);--color-accent-ink:var(--color-accent);
+  background:var(--web-color-inverse-surface);color:var(--color-ink)}
+
+/* ---------- prose: the running text of an article (CMS output: h2, h3, p, lists, code, blockquote, figure, hr).
+   Long-reading type: font-size-400, relaxed line height, at most --web-size-measure wide. Each h2 gets its number
+   above it, in label type ---------- */
+.eis-web-prose{font-size:var(--font-size-400);line-height:var(--font-line-height-relaxed);max-inline-size:var(--web-size-measure);min-width:0;counter-reset:eis-web-prose-h2}
+.eis-web-prose > * + *{margin-top:calc(var(--spacing-xs) * 3)}
+.eis-web-prose > h2 + *,.eis-web-prose > h3 + *{margin-top:var(--spacing-sm)}
+.eis-web-prose h2{counter-increment:eis-web-prose-h2;margin-top:var(--spacing-lg);font-weight:var(--font-weight-light);font-size:clamp(var(--font-size-500),3vw,var(--font-size-600));
+  line-height:var(--font-line-height-snug);letter-spacing:var(--font-letter-spacing-tight)}
+.eis-web-prose h2::before{content:counter(eis-web-prose-h2,decimal-leading-zero) " /";display:block;margin-bottom:var(--spacing-xs);
+  font-family:var(--typography-label-font-family);font-size:var(--font-size-200);font-weight:var(--font-weight-medium);letter-spacing:var(--font-letter-spacing-wide);color:var(--color-ink-muted)}
+.eis-web-prose h3{margin-top:var(--spacing-md);font-weight:var(--font-weight-medium);font-size:var(--font-size-400)}
+.eis-web-prose strong{font-weight:var(--font-weight-medium)}
+.eis-web-prose ul,.eis-web-prose ol{display:grid;gap:var(--spacing-xs);padding-inline-start:var(--spacing-md)}
+.eis-web-prose li::marker{color:var(--color-ink-muted)}
+.eis-web-prose :not(pre) > code{font-size:var(--font-size-300);padding:0 calc(var(--spacing-xs) / 2);border-radius:calc(var(--rounded-sm) / 2);background:var(--color-surface-hover);overflow-wrap:anywhere}
+.eis-web-prose pre{background:var(--color-surface-inverse);color:var(--color-ink-inverse);border-radius:var(--rounded-md);padding:var(--spacing-md);overflow-x:auto;
+  font-family:var(--font-family-mono);font-size:var(--font-size-300);line-height:var(--font-line-height-normal)}
+.eis-web-prose pre code{font-size:inherit}
+.eis-web-prose blockquote{padding-left:var(--spacing-md);border-left:var(--border-width-100) solid var(--color-hairline);font-size:var(--font-size-500);
+  font-weight:var(--font-weight-light);line-height:var(--font-line-height-snug)}
+.eis-web-prose figure img{display:block;inline-size:100%;block-size:auto;border-radius:var(--rounded-md);border:var(--border-width-100) solid var(--color-hairline)}
+.eis-web-prose figcaption{margin-top:var(--spacing-xs);font-family:var(--font-family-mono);font-size:var(--font-size-200);color:var(--color-ink-muted)}
+.eis-web-prose hr{margin-block:var(--spacing-lg)}
+
+/* ---------- post: one entry of a list of posts. Parts: __index, __date, __title (a link), __excerpt, __meta
+   (__tags + chips) ---------- */
+.eis-web-post{display:grid;gap:var(--spacing-xs);min-width:0}
+.eis-web-post__index,.eis-web-post__date,.eis-web-post__tags{font-family:var(--font-family-mono);font-size:var(--font-size-200);color:var(--color-ink-muted);font-variant-numeric:tabular-nums}
+.eis-web-post__title{font-weight:var(--font-weight-regular);font-size:var(--font-size-500);line-height:var(--font-line-height-snug);letter-spacing:var(--font-letter-spacing-none);overflow-wrap:break-word}
+.eis-web-post__title a{text-decoration:none;color:var(--color-ink)}
+.eis-web-post__title a:hover{color:var(--color-accent-ink)}
+.eis-web-post__excerpt{color:var(--color-ink-muted);max-width:var(--web-size-measure)}
+.eis-web-post__tags{display:flex;flex-wrap:wrap;gap:0 var(--spacing-xs)}
+.eis-web-post__tags li + li::before{content:"·";margin-right:var(--spacing-xs)}
+.eis-web-post__meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-xs) var(--spacing-sm)}
+/* list of posts: rows split by a hairline, on the 12-column grid. Index | date | title + excerpt | tags and chips.
+   The whole row is the link: the title link stretches over the row (::after), so there is one <a> per row and no
+   nested links. On row hover the title takes the accent ink */
+.eis-web-post-list{border-top:var(--border-width-100) solid var(--color-hairline)}
+.eis-web-post-list > li{position:relative;border-bottom:var(--border-width-100) solid var(--color-hairline);padding-block:var(--spacing-md)}
+.eis-web-post-list .eis-web-post__title a::after{content:"";position:absolute;inset:0}
+.eis-web-post-list > li:hover .eis-web-post__title a{color:var(--color-accent-ink)}
+.eis-web-post-list .eis-web-post{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--spacing-sm);align-items:baseline}
+.eis-web-post-list .eis-web-post__index{grid-column:1;grid-row:1}
+.eis-web-post-list .eis-web-post__date{grid-column:2 / span 2;grid-row:1}
+.eis-web-post-list .eis-web-post__title{grid-column:4 / span 6;grid-row:1;font-weight:var(--font-weight-light);
+  font-size:clamp(var(--font-size-500),2.6vw,var(--font-size-600));letter-spacing:var(--font-letter-spacing-tight)}
+.eis-web-post-list .eis-web-post__excerpt{grid-column:4 / span 5}
+.eis-web-post-list .eis-web-post__meta{grid-column:10 / span 3;grid-row:1 / span 2;align-self:start;flex-direction:column;align-items:flex-end;text-align:right}
+.eis-web-post-list .eis-web-post__tags{flex-direction:column;align-items:flex-end}
+.eis-web-post-list .eis-web-post__tags li + li::before{content:none}
+/* --compact: related posts under an article. Smaller rows. Hover and focus paint the row (::before, --spacing-xs
+   wider at each side, under the text); muted text takes --color-ink on the hover surface (muted fails on it, 4.3:1).
+   The list ends its section, so the last row has no rule */
+.eis-web-post-list--compact > li{isolation:isolate;padding-block:var(--spacing-sm)}
+.eis-web-post-list--compact > li:last-child{border-bottom:0}
+.eis-web-post-list--compact .eis-web-post__title{font-size:var(--font-size-500)}
+.eis-web-post-list--compact > li::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--spacing-xs) * -1);border-radius:var(--rounded-sm)}
+.eis-web-post-list--compact > li:hover{--color-ink-muted:var(--color-ink)}
+.eis-web-post-list--compact > li:hover::before{background:var(--color-surface-hover)}
+.eis-web-post-list--compact .eis-web-post__title a:focus-visible{outline:0}
+.eis-web-post-list--compact > li:has(a:focus-visible)::before{outline:calc(var(--border-width-100) * 2) solid var(--color-ink)}
+/* list head: the label of a list at the left, a count or a link at the right */
+.eis-web-listhead{display:flex;justify-content:space-between;align-items:baseline;gap:var(--spacing-sm);flex-wrap:wrap;padding-bottom:var(--spacing-sm)}
 .eis-web-section{padding-block:var(--spacing-lg);border-top:var(--border-width-100) solid var(--color-hairline)}
 .eis-web-section__head{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--spacing-sm)}
 .eis-web-section__head>*{grid-column:1 / span 5}
@@ -158,6 +260,13 @@
   .eis-web-cta h2,.eis-web-cta__actions{grid-column:1 / -1}
   .eis-web-cta__actions{justify-content:flex-start;margin-top:var(--spacing-md)}
   .eis-web-lines{margin-top:var(--spacing-md)}
+  .eis-web-hero--plain .eis-web-bar{grid-column:1 / span 6;grid-row:auto;margin-block:var(--spacing-xs) var(--spacing-md)}
+  .eis-web-hero--article .eis-web-hero__meta{grid-column:1 / -1}
+  .eis-web-post-list .eis-web-post__date{grid-column:2 / span 3}
+  .eis-web-post-list .eis-web-post__title,.eis-web-post-list .eis-web-post__excerpt{grid-column:2 / -1;grid-row:auto}
+  .eis-web-post-list .eis-web-post__meta{grid-column:2 / -1;grid-row:auto;flex-direction:row;align-items:center;text-align:left}
+  .eis-web-post-list .eis-web-post__tags{flex-direction:row;align-items:baseline}
+  .eis-web-post-list .eis-web-post__tags li + li::before{content:"·"}
 }
 @media (max-width:760px){
   .eis-web-sheet{--eis-web-gap:calc(var(--spacing-sm) + var(--spacing-xs))}
@@ -170,6 +279,11 @@
   .eis-web-footer dl,.eis-web-footer nav{grid-column:1 / -1}
   .eis-web-footer__up{display:none}
   .eis-web-code{padding:var(--spacing-sm)}
+  .eis-web-hero--article .eis-web-hero__lead{font-size:var(--font-size-400)}
+  .eis-web-prose pre{padding:var(--spacing-sm);font-size:var(--font-size-200)}
+  .eis-web-post-list .eis-web-post{grid-template-columns:var(--spacing-lg) minmax(0,1fr)}
+  .eis-web-post-list .eis-web-post__date{grid-column:2}
+  .eis-web-post-list > li{padding-block:var(--spacing-sm)}
 }
 @media (max-width:420px){
   .eis-web-header__cta{display:none}

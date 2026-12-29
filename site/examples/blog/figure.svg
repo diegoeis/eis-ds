@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <!-- eis-ds token colours as literal hex: color.surface.panel #ffffff, color.hairline #cfcfcf, color.neutral.400 #a3a3a3, color.ink #111111 -->
+  <rect width="1280" height="640" fill="#ffffff"/>
+  <g fill="none" stroke="#cfcfcf" stroke-width="1">
+    <path d="M64 96H1216M64 224H1216M64 352H1216M64 480H1216"/>
+  </g>
+  <g fill="#a3a3a3">
+    <rect x="128" y="448" width="96" height="96"/>
+    <rect x="304" y="400" width="96" height="144"/>
+    <rect x="480" y="336" width="96" height="208"/>
+    <rect x="656" y="256" width="96" height="288"/>
+    <rect x="832" y="208" width="96" height="336"/>
+    <rect x="1008" y="176" width="96" height="368"/>
+  </g>
+  <path d="M64 544H1216" stroke="#111111" stroke-width="2"/>
+  <path d="M792 96V576" stroke="#111111" stroke-width="2" stroke-dasharray="8 8"/>
+</svg>

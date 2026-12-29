@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KWLTJ7HD');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The smallest version that still teaches you something — Slow Signal</title>
+<link rel="icon" href="../../../src/shared/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../src/shared/brand/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="../../../llms.txt" title="eis-ds manual for LLMs">
+<meta name="description" content="Example blog post built with eis-ds (web scope): an article hero in a dark section and running text. Fictional journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../src/web/web.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KWLTJ7HD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="eis-web-sheet" id="top">
+  <div class="eis-web-inverse">
+    <header class="eis-web-wrap eis-web-grid eis-web-header">
+      <a class="eis-web-brand" href="list.html">Slow Signal</a>
+      <p class="eis-web-header__meta"><span>Journal</span><span>Notes on building small products</span></p>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="list.html">Writing</a></li>
+          <li><a href="post.html">Latest</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="../../examples.html">Examples</a></li>
+        </ul>
+      </nav>
+      <p class="eis-web-header__cta"><a class="eis-button eis-button--primary" href="#about">Subscribe</a></p>
+    </header>
+    <header class="eis-web-hero eis-web-hero--article">
+      <div class="eis-web-wrap eis-web-grid">
+        <div class="eis-web-hero__top">
+          <div class="eis-web-hero__tags"><a class="eis-chip eis-chip--outline" href="list.html">Product</a><a class="eis-chip eis-chip--outline" href="list.html">Process</a></div>
+          <a class="eis-web-hero__back" href="list.html"><i data-lucide="arrow-left" class="eis-icon"></i>All posts</a>
+        </div>
+        <h1 id="title-h">The smallest version that still teaches you something</h1>
+        <p class="eis-web-hero__lead">A first release is a question, not an answer. How we cut a feature down until it could only fail in useful ways.</p>
+        <dl class="eis-web-hero__meta">
+          <div><dt class="eis-label">Published</dt><dd><time datetime="2026-12-18">18 December 2026</time></dd></div>
+          <div><dt class="eis-label">Reading</dt><dd>5 min</dd></div>
+          <div><dt class="eis-label">Topics</dt><dd>Product · Process</dd></div>
+          <div><dt class="eis-label">Access</dt><dd>Members</dd></div>
+        </dl>
+      </div>
+    </header>
+  </div>
+  <main>
+    <article class="eis-web-section" aria-labelledby="title-h">
+      <div class="eis-web-wrap">
+        <div class="eis-web-prose">
+<p>Every team we know has a feature that took six months and taught them nothing. It shipped, people used it a little, and nobody could say why. The work was not wasted because it was bad. It was wasted because it could not fail in a way that told us something.</p>
+<p>This post is about the opposite habit: cutting a release down until each part of it is a question with an answer we can read.</p>
+<h2 id="a-release-is-a-question">A release is a question</h2>
+<p>Before we write a line of code, we write the question the release must answer. Not the goal, the question. "Do teams that import their old notes come back the next week?" is a question. "Improve onboarding" is not.</p>
+<p>A good question has three parts:</p>
+<ol><li>Who it is about: one kind of customer, named.</li><li>What we expect them to do, in a number we can see.</li><li>When we will look, as a date on the calendar.</li></ol>
+<blockquote>If you cannot say what result would make you stop, you are not running an experiment. You are running a hope.</blockquote>
+<h2 id="cut-until-it-hurts">Cut until it hurts</h2>
+<p>Then we list everything the feature could have and strike out each item that does not change the answer. Settings go first. Then the second path through the flow. Then the empty states for cases we have never seen.</p>
+<h3>What stays</h3>
+<ul><li><strong>The happy path</strong>, end to end, with real data.</li><li><strong>One way to measure it</strong>, wired before the launch, not after.</li><li><strong>One way out</strong>: a flag that turns it off for everybody in a minute.</li></ul>
+<p>The flag is the part teams skip. Ours is one line in the config, so nobody has a reason to skip it:</p>
+<pre><code>features:
+  import-notes:
+    enabled: true
+    audience: teams-created-after-2026-11
+    review: 2027-01-15</code></pre>
+<p>The <code>review</code> date is not a deadline. It is the day we read the number and decide: keep, change or remove.</p>
+<figure><img src="figure.svg" width="1280" height="640" alt="Diagram: six grey bars of growing height on a baseline, with a thin line that marks the point where the question was answered."><figcaption>Fig. 1 · Each bar is one week after the release. The line marks the week we had enough data to decide.</figcaption></figure>
+<h2 id="what-we-learned">What we learned</h2>
+<p>Small releases did not make us faster at first. They made us honest. We stopped arguing about opinions in planning, because the next answer was always two weeks away. The <a href="list.html">post on the metric that lied to us</a> tells the other half of the story.</p>
+<hr>
+<p>Next time: how we write the question when the customer cannot see the feature at all.</p>
+        </div>
+      </div>
+    </article>
+    <section class="eis-web-section" aria-labelledby="rel-h">
+      <div class="eis-web-wrap">
+        <header class="eis-web-listhead"><h2 class="eis-label" id="rel-h">Keep reading</h2><a class="eis-link eis-mono" href="list.html">All posts</a></header>
+        <ol class="eis-web-post-list eis-web-post-list--compact">
+          <li><article class="eis-web-post">
+            <span class="eis-web-post__index">127</span>
+            <time class="eis-web-post__date" datetime="2026-12-04">4 Dec 2026</time>
+            <h3 class="eis-web-post__title"><a href="post.html">Write the changelog before the code</a></h3>
+            <div class="eis-web-post__meta"><ul class="eis-web-post__tags"><li>Writing</li><li>Process</li></ul></div>
+          </article></li>
+          <li><article class="eis-web-post">
+            <span class="eis-web-post__index">126</span>
+            <time class="eis-web-post__date" datetime="2026-11-20">20 Nov 2026</time>
+            <h3 class="eis-web-post__title"><a href="post.html">Why our roadmap has no dates</a></h3>
+            <div class="eis-web-post__meta"><ul class="eis-web-post__tags"><li>Strategy</li></ul></div>
+          </article></li>
+          <li><article class="eis-web-post">
+            <span class="eis-web-post__index">124</span>
+            <time class="eis-web-post__date" datetime="2026-10-23">23 Oct 2026</time>
+            <h3 class="eis-web-post__title"><a href="post.html">Notes from a support week</a></h3>
+            <div class="eis-web-post__meta"><ul class="eis-web-post__tags"><li>Support</li><li>Product</li></ul></div>
+          </article></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="eis-web-wrap eis-web-grid eis-web-footer" id="about">
+    <dl>
+      <dt>J</dt><dd>Slow Signal · fictional journal</dd>
+      <dt>B</dt><dd>Built with eis-ds, web scope</dd>
+      <dt>©</dt><dd>2026 Slow Signal. Example only</dd>
+    </dl>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="list.html">Writing</a></li>
+        <li><a href="post.html">Latest post</a></li>
+        <li><a href="../../examples.html">Back to examples</a></li>
+      </ul>
+    </nav>
+    <a class="eis-web-footer__up" href="#top" aria-label="Back to top"><i data-lucide="arrow-up" class="eis-icon"></i></a>
+  </footer>
+</div>
+<script src="https://unpkg.com/lucide@1.66.0/dist/umd/lucide.min.js"></script>
+<script src="../../../src/shared/js/icons.js"></script>
+</body>
+</html>

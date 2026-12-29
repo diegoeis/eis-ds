@@ -126,7 +126,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="eis-web-doc" id="chips" aria-labelledby="chips-h">
     <header>
       <h2 id="chips-h"><small class="eis-label">02</small>Chips</h2>
-      <p>A chip describes a state. Pill shape and sentence case, so it can't be mistaken for a button. Default cursor and no hover.</p>
+      <p>A chip describes a state, a category or a code. Pill shape and sentence case, so it can't be mistaken for a button. A <code>&lt;span&gt;</code> chip has the default cursor and no hover. A chip can also be a link (<code>&lt;a&gt;</code>) or a <code>&lt;button&gt;</code> that opens a modal. Then it has the pointer, a hover and a focus ring. It never acts: save, delete or send is a button.</p>
     </header>
     <div>
       <div class="eis-panel">
@@ -172,17 +172,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="doc-note"><code>.eis-chip</code> + <code>--outline</code> · <code>--solid</code> · <code>--accent</code> · <code>--success</code> · <code>--hatch</code> · <code>--dot</code>. Sizes: <code>--sm</code> · default · <code>--lg</code>. Hatch marks what no longer counts (cancelled, blocked). Accent is the only chip that marks a state with colour. Category colours tell groups apart: <code>--pink</code> · <code>--terracotta</code> · <code>--yellow</code> · <code>--green</code> · <code>--aqua</code> · <code>--blue</code> · <code>--lilac</code>, and <code>--pastel</code> after one of them for the light tone of the same hue.</p>
       </div>
       <div class="eis-panel">
+        <header class="eis-panel__head"><h3 class="eis-panel__title">Clickable chips</h3></header>
+        <div class="doc-demo">
+          <a class="eis-chip" href="#chips">Accepted</a>
+          <a class="eis-chip eis-chip--outline" href="#chips">Platform</a>
+          <a class="eis-chip eis-chip--solid" href="#chips">Organizer</a>
+          <a class="eis-chip eis-chip--accent" href="#chips">Conflict</a>
+          <a class="eis-chip eis-chip--success" href="#chips">Sent</a>
+          <a class="eis-chip eis-chip--hatch" href="#chips">Cancelled</a>
+        </div>
+        <div class="doc-demo">
+          <a class="eis-chip eis-chip--blue" href="#chips">Platform</a>
+          <a class="eis-chip eis-chip--pink eis-chip--pastel" href="#chips">Design</a>
+          <a class="eis-chip eis-chip--sm eis-chip--outline" href="#chips">Small</a>
+          <a class="eis-chip eis-chip--lg eis-chip--outline" href="#chips">Large</a>
+          <button class="eis-chip eis-chip--outline eis-chip--dot" type="button" data-eis-modal-open="m-note" aria-haspopup="dialog">Read note</button>
+        </div>
+        <div class="doc-demo eis-web-inverse">
+          <a class="eis-chip" href="#chips">Accepted</a>
+          <a class="eis-chip eis-chip--outline" href="#chips">Research</a>
+          <a class="eis-chip eis-chip--outline" href="#chips">Methods</a>
+          <a class="eis-chip eis-chip--solid" href="#chips">Organizer</a>
+        </div>
+        <p class="doc-note"><code>&lt;a class="eis-chip"&gt;</code> goes to a page: a tag page, a filtered list. <code>&lt;button class="eis-chip" type="button"&gt;</code> opens a modal or a menu. No modifier: the element tells that the chip reacts. Hover: ink line and ink text. Pressed: the ink line doubles. Focus: the base ring. The last row sits in <code>eis-web-inverse</code>, the dark section of the web scope.</p>
+      </div>
+      <div class="eis-panel">
         <header class="eis-panel__head"><h3 class="eis-panel__title">Chip vs button</h3></header>
         <div class="doc-compare">
           <div>
             <p class="eis-label">Button · acts</p>
             <p class="doc-row"><button class="eis-button" type="button">Filter</button><button class="eis-button eis-button--primary" type="button">Export</button></p>
-            <p class="eis-mono">Rectangle · 4px radius · UPPERCASE · 40px tall · hover glow</p>
+            <p class="eis-mono">Rectangle · 7px radius · UPPERCASE · 40px tall · hover glow</p>
           </div>
           <div>
             <p class="eis-label">Chip · describes</p>
             <p class="doc-row"><span class="eis-chip">Accepted</span><span class="eis-chip eis-chip--accent">Conflict</span></p>
-            <p class="eis-mono">Pill · full radius · Sentence case · 24px tall · static</p>
+            <p class="eis-mono">Pill · full radius · Sentence case · 24px tall · static, or a link with a hover</p>
           </div>
         </div>
       </div>

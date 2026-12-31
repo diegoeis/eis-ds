@@ -12,7 +12,7 @@ It is several design systems in one. They share the same base and never conflict
 
 More scopes (slides, email) will follow the same pattern.
 
-Version 0.9.0, draft. Light mode only (the web scope has one local dark section, `eis-web-inverse`).
+Version 0.10.0, draft. Light mode only (the web scope has one local dark section, `eis-web-inverse`).
 
 Site: https://diegoeis.github.io/eis-ds/
 

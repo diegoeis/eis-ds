@@ -8,352 +8,1362 @@
    a size (--sm, --lg) changes size only: height, padding, gap, font size. */
 
 /* ---------- lists that are elements: no markers, no indent (a bare list keeps them, base.css) ---------- */
-.eis-list,.eis-breadcrumb ol,.eis-multiselect__chips{list-style:none;padding-inline-start:0}
+.eis-list,
+.eis-breadcrumb ol,
+.eis-multiselect__chips {
+  list-style: none;
+  padding-inline-start: 0;
+}
 
 /* ---------- panel ---------- */
-.eis-panel{background:var(--color-surface-panel);border:var(--border-width-100) solid var(--color-hairline);border-radius:var(--rounded-sm)}
+.eis-panel {
+  background: var(--color-surface-panel);
+  border: var(--border-width-100) solid var(--color-hairline);
+  border-radius: var(--rounded-sm);
+}
+
 /* no overflow:hidden, so a popover (multi-select list, menu) can leave the panel. The parts on the edges take the inner radius */
-.eis-panel > :first-child{border-start-start-radius:calc(var(--rounded-sm) - var(--border-width-100));border-start-end-radius:calc(var(--rounded-sm) - var(--border-width-100))}
-.eis-panel > :last-child{border-end-start-radius:calc(var(--rounded-sm) - var(--border-width-100));border-end-end-radius:calc(var(--rounded-sm) - var(--border-width-100))}
-.eis-panel__head{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-sm);
-  padding:var(--spacing-sm);border-bottom:var(--border-width-100) solid var(--color-hairline);background:var(--color-surface-head);color:var(--color-ink)}
+.eis-panel > :first-child {
+  border-start-start-radius: calc(var(--rounded-sm) - var(--border-width-100));
+  border-start-end-radius: calc(var(--rounded-sm) - var(--border-width-100));
+}
+
+.eis-panel > :last-child {
+  border-end-start-radius: calc(var(--rounded-sm) - var(--border-width-100));
+  border-end-end-radius: calc(var(--rounded-sm) - var(--border-width-100));
+}
+
+.eis-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-bottom: var(--border-width-100) solid var(--color-hairline);
+  background: var(--color-surface-head);
+  color: var(--color-ink);
+}
+
 /* the panel's title: label type, in ink (it names the panel, it is not a muted label) */
 /* mono in the head takes ink: --color-ink-muted fails on --color-surface-head (3.8:1). eis-label is already ink */
-.eis-panel__head .eis-mono{color:var(--color-ink)}
-.eis-panel__head .eis-chip--outline{--fg:var(--color-ink)}
-.eis-panel__title{margin:0;font-family:var(--typography-label-font-family);font-size:var(--typography-label-font-size);font-weight:var(--typography-label-font-weight);
-  letter-spacing:var(--typography-label-letter-spacing);line-height:var(--typography-label-line-height);text-transform:uppercase;color:var(--color-ink)}
-.eis-panel__body{display:flex;flex-direction:column;gap:var(--spacing-sm);min-width:0;padding:var(--spacing-sm)}
-.eis-panel__footer{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-xs);padding:var(--spacing-sm)}
-.eis-panel__body + .eis-panel__footer{padding-top:0} /* body and footer share one gap, no double padding */
+.eis-panel__head .eis-mono {
+  color: var(--color-ink);
+}
+
+.eis-panel__head .eis-chip--outline {
+  --fg: var(--color-ink);
+}
+
+.eis-panel__title {
+  margin: 0;
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  letter-spacing: var(--typography-label-letter-spacing);
+  line-height: var(--typography-label-line-height);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.eis-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  padding: var(--spacing-sm);
+}
+
+.eis-panel__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+}
+
+/* body and footer share one gap, no double padding */
+.eis-panel__body + .eis-panel__footer {
+  padding-top: 0;
+}
+
 /* helper: a child of the body that touches the panel edges (no side padding; none above it
    when first, none below it when last). For a quoted block, a strip, an image */
-.eis-panel__body > .eis-bleed,.eis-panel__section > .eis-bleed{margin-inline:calc(var(--spacing-sm) * -1)}
-.eis-panel__body > .eis-bleed:first-child,.eis-panel__section > .eis-bleed:first-child{margin-top:calc(var(--spacing-sm) * -1)}
-.eis-panel__body > .eis-bleed:last-child,.eis-panel__section > .eis-bleed:last-child{margin-bottom:calc(var(--spacing-sm) * -1)}
+.eis-panel__body > .eis-bleed,
+.eis-panel__section > .eis-bleed {
+  margin-inline: calc(var(--spacing-sm) * -1);
+}
+
+.eis-panel__body > .eis-bleed:first-child,
+.eis-panel__section > .eis-bleed:first-child {
+  margin-top: calc(var(--spacing-sm) * -1);
+}
+
+.eis-panel__body > .eis-bleed:last-child,
+.eis-panel__section > .eis-bleed:last-child {
+  margin-bottom: calc(var(--spacing-sm) * -1);
+}
+
 /* section: one whole part of a body that has two or more parts. Its title (h3.eis-label) and its content
    stack with the body gap. A hairline to the panel edges splits two sections: no <hr> between them */
-.eis-panel__section{display:flex;flex-direction:column;gap:var(--spacing-sm);min-width:0}
-.eis-panel__section + .eis-panel__section{margin-inline:calc(var(--spacing-sm) * -1);padding:var(--spacing-sm) var(--spacing-sm) 0;
-  border-top:var(--border-width-100) solid var(--color-hairline)}
+.eis-panel__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.eis-panel__section + .eis-panel__section {
+  margin-inline: calc(var(--spacing-sm) * -1);
+  padding: var(--spacing-sm) var(--spacing-sm) 0;
+  border-top: var(--border-width-100) solid var(--color-hairline);
+}
+
 /* the title of a section: label type one step up, as the heading of a disclosure, so it reads above the field labels */
-.eis-panel__section > .eis-label:first-child{font-size:var(--font-size-200)}
+.eis-panel__section > .eis-label:first-child {
+  font-size: var(--font-size-200);
+}
 
 /* ---------- button: rectangle, uppercase mono. Acts. ---------- */
-.eis-button{--bg:var(--color-surface-raised);--fg:var(--color-ink);--bd:var(--color-hairline);
-  --bg-hover:var(--color-canvas);--bd-hover:var(--color-ink-muted);--glow:var(--color-ink-muted);
-  display:inline-flex;align-items:center;justify-content:center;gap:var(--spacing-xs);
-  min-height:40px;padding:0 var(--spacing-sm);border:var(--border-width-100) solid var(--bd);border-radius:var(--rounded-sm);
-  background:var(--bg);color:var(--fg);cursor:pointer;text-decoration:none;white-space:nowrap;
-  font-family:var(--typography-button-font-family);font-size:var(--typography-button-font-size);font-weight:var(--typography-button-font-weight);
-  letter-spacing:var(--typography-button-letter-spacing);line-height:var(--typography-button-line-height);text-transform:uppercase;
-  transition:background-color .12s linear,border-color .12s linear,box-shadow .12s linear}
-.eis-button:hover{background:var(--bg-hover);border-color:var(--bd-hover);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 28%,transparent),0 4px 15px color-mix(in srgb,var(--glow) 64%,transparent)}
+.eis-button {
+  --bg: var(--color-surface-raised);
+  --fg: var(--color-ink);
+  --bd: var(--color-hairline);
+  --bg-hover: var(--color-canvas);
+  --bd-hover: var(--color-ink-muted);
+  --glow: var(--color-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  min-height: 40px;
+  padding: 0 var(--spacing-sm);
+  border: var(--border-width-100) solid var(--bd);
+  border-radius: var(--rounded-sm);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: var(--typography-button-font-family);
+  font-size: var(--typography-button-font-size);
+  font-weight: var(--typography-button-font-weight);
+  letter-spacing: var(--typography-button-letter-spacing);
+  line-height: var(--typography-button-line-height);
+  text-transform: uppercase;
+  transition: background-color .12s linear,border-color .12s linear,box-shadow .12s linear;
+}
+
+.eis-button:hover {
+  background: var(--bg-hover);
+  border-color: var(--bd-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--glow) 28%,transparent),0 4px 15px color-mix(in srgb,var(--glow) 64%,transparent);
+}
+
 /* primary = the main action of a view or of a panel (each Save of a settings page). --color-primary: an ink fill */
-.eis-button--primary{--bg:var(--color-primary);--fg:var(--color-on-primary);--bd:var(--color-primary);
-  --bg-hover:color-mix(in srgb,var(--color-primary) 80%,var(--color-surface-panel));--bd-hover:var(--bg-hover);--glow:var(--color-primary)}
+.eis-button--primary {
+  --bg: var(--color-primary);
+  --fg: var(--color-on-primary);
+  --bd: var(--color-primary);
+  --bg-hover: color-mix(in srgb,var(--color-primary) 80%,var(--color-surface-panel));
+  --bd-hover: var(--bg-hover);
+  --glow: var(--color-primary);
+}
+
 /* black = the inverse surface as a button. Same look as primary today, another role */
-.eis-button--black{--bg:var(--color-surface-inverse);--fg:var(--color-ink-inverse);--bd:var(--color-surface-inverse);
-  --bg-hover:color-mix(in srgb,var(--color-surface-inverse) 80%,var(--color-surface-panel));--bd-hover:var(--bg-hover);--glow:var(--color-surface-inverse)}
-.eis-button--accent{--bg:var(--color-accent);--fg:var(--color-on-accent);--bd:var(--color-accent);
-  --bg-hover:color-mix(in srgb,var(--color-accent) 85%,var(--color-surface-panel));--bd-hover:var(--bg-hover);--glow:var(--color-accent)}
-.eis-button--success{--bg:var(--color-success);--fg:var(--color-on-success);--bd:var(--color-success);
-  --bg-hover:color-mix(in srgb,var(--color-success) 85%,var(--color-surface-panel));--bd-hover:var(--bg-hover);--glow:var(--color-success)}
+.eis-button--black {
+  --bg: var(--color-surface-inverse);
+  --fg: var(--color-ink-inverse);
+  --bd: var(--color-surface-inverse);
+  --bg-hover: color-mix(in srgb,var(--color-surface-inverse) 80%,var(--color-surface-panel));
+  --bd-hover: var(--bg-hover);
+  --glow: var(--color-surface-inverse);
+}
+
+.eis-button--accent {
+  --bg: var(--color-accent);
+  --fg: var(--color-on-accent);
+  --bd: var(--color-accent);
+  --bg-hover: color-mix(in srgb,var(--color-accent) 85%,var(--color-surface-panel));
+  --bd-hover: var(--bg-hover);
+  --glow: var(--color-accent);
+}
+
+.eis-button--success {
+  --bg: var(--color-success);
+  --fg: var(--color-on-success);
+  --bd: var(--color-success);
+  --bg-hover: color-mix(in srgb,var(--color-success) 85%,var(--color-surface-panel));
+  --bd-hover: var(--bg-hover);
+  --glow: var(--color-success);
+}
+
 /* danger: a ghost with a red line and red text; on hover it fills red. For Remove, Delete */
-.eis-button--danger{--bg:transparent;--fg:var(--color-danger-ink);--bd:var(--color-danger-ink);
-  --bg-hover:var(--color-danger);--bd-hover:var(--color-danger);--glow:var(--color-danger)}
-.eis-button--danger:hover{color:var(--color-on-danger)}
-.eis-button--ghost{--bg:transparent;--bd:transparent;--bg-hover:var(--color-canvas);--bd-hover:transparent}
-.eis-button--sm{min-height:var(--spacing-md);padding:0 calc(var(--spacing-xs) * 1.5);font-size:var(--font-size-100)}
-.eis-button--lg{min-height:calc(var(--spacing-md) * 1.5);padding:0 var(--spacing-md);font-size:var(--font-size-300)}
-.eis-button--icon{min-width:40px;padding:0}
-.eis-button--icon.eis-button--sm{min-width:var(--spacing-md)}
-.eis-button--icon.eis-button--lg{min-width:calc(var(--spacing-md) * 1.5)}
-.eis-button:disabled{opacity:.4;cursor:not-allowed}
-.eis-button:disabled:hover{background:var(--bg);border-color:var(--bd);box-shadow:none}
-.eis-button--ghost:hover{box-shadow:none}
+.eis-button--danger {
+  --bg: transparent;
+  --fg: var(--color-danger-ink);
+  --bd: var(--color-danger-ink);
+  --bg-hover: var(--color-danger);
+  --bd-hover: var(--color-danger);
+  --glow: var(--color-danger);
+}
+
+.eis-button--danger:hover {
+  color: var(--color-on-danger);
+}
+
+.eis-button--ghost {
+  --bg: transparent;
+  --bd: transparent;
+  --bg-hover: var(--color-canvas);
+  --bd-hover: transparent;
+}
+
+.eis-button--sm {
+  min-height: var(--spacing-md);
+  padding: 0 calc(var(--spacing-xs) * 1.5);
+  font-size: var(--font-size-100);
+}
+
+.eis-button--lg {
+  min-height: calc(var(--spacing-md) * 1.5);
+  padding: 0 var(--spacing-md);
+  font-size: var(--font-size-300);
+}
+
+.eis-button--icon {
+  min-width: 40px;
+  padding: 0;
+}
+
+.eis-button--icon.eis-button--sm {
+  min-width: var(--spacing-md);
+}
+
+.eis-button--icon.eis-button--lg {
+  min-width: calc(var(--spacing-md) * 1.5);
+}
+
+.eis-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.eis-button:disabled:hover {
+  background: var(--bg);
+  border-color: var(--bd);
+  box-shadow: none;
+}
+
+.eis-button--ghost:hover {
+  box-shadow: none;
+}
 
 /* ---------- chip: pill, sentence case. Describes a state, a category or a code. It never acts.
    A <span> chip has the default cursor and no hover. A chip can also be a link (<a>, it goes to a page) or a
    <button> that opens a modal or a menu: see "clickable chip" below. --*-hover are the colours of that state ---------- */
-.eis-chip{--bg:var(--color-canvas);--fg:var(--color-ink-muted);--bd:transparent;
-  --bg-hover:var(--color-surface-hover);--fg-hover:var(--color-ink);--bd-hover:var(--color-ink);
-  display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;
-  border:var(--border-width-100) solid var(--bd);border-radius:var(--rounded-full);background:var(--bg);color:var(--fg);
-  font-family:var(--font-family-mono);font-size:var(--font-size-200);font-weight:var(--font-weight-regular);
-  line-height:var(--font-line-height-tight);white-space:nowrap;cursor:default}
-.eis-chip--sm{min-height:var(--spacing-sm);padding:0 calc(var(--spacing-xs) * .75);gap:calc(var(--spacing-xs) / 2);font-size:var(--font-size-100)}
-.eis-chip--lg{min-height:var(--spacing-md);padding:0 calc(var(--spacing-xs) * 1.5);gap:var(--spacing-xs);font-size:var(--font-size-300)}
-.eis-chip--outline{--bg:transparent;--bd:var(--color-hairline)}
-.eis-chip--solid{--bg:var(--color-surface-inverse);--fg:var(--color-ink-inverse);
-  --bg-hover:color-mix(in srgb,var(--color-surface-inverse) 80%,var(--color-surface-panel));--fg-hover:var(--color-ink-inverse);--bd-hover:var(--bg-hover)}
-.eis-chip--accent{--bg:var(--color-accent);--fg:var(--color-on-accent);--bg-hover:color-mix(in srgb,var(--color-accent) 85%,var(--color-surface-panel));--fg-hover:var(--color-on-accent)}
-.eis-chip--success{--bg:var(--color-success);--fg:var(--color-on-success);--bg-hover:color-mix(in srgb,var(--color-success) 85%,var(--color-surface-panel));--fg-hover:var(--color-on-success)}
+.eis-chip {
+  --bg: var(--color-canvas);
+  --fg: var(--color-ink-muted);
+  --bd: transparent;
+  --bg-hover: var(--color-surface-hover);
+  --fg-hover: var(--color-ink);
+  --bd-hover: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 10px;
+  border: var(--border-width-100) solid var(--bd);
+  border-radius: var(--rounded-full);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-tight);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.eis-chip--sm {
+  min-height: var(--spacing-sm);
+  padding: 0 calc(var(--spacing-xs) * .75);
+  gap: calc(var(--spacing-xs) / 2);
+  font-size: var(--font-size-100);
+}
+
+.eis-chip--lg {
+  min-height: var(--spacing-md);
+  padding: 0 calc(var(--spacing-xs) * 1.5);
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-300);
+}
+
+.eis-chip--outline {
+  --bg: transparent;
+  --bd: var(--color-hairline);
+}
+
+.eis-chip--solid {
+  --bg: var(--color-surface-inverse);
+  --fg: var(--color-ink-inverse);
+  --bg-hover: color-mix(in srgb,var(--color-surface-inverse) 80%,var(--color-surface-panel));
+  --fg-hover: var(--color-ink-inverse);
+  --bd-hover: var(--bg-hover);
+}
+
+.eis-chip--accent {
+  --bg: var(--color-accent);
+  --fg: var(--color-on-accent);
+  --bg-hover: color-mix(in srgb,var(--color-accent) 85%,var(--color-surface-panel));
+  --fg-hover: var(--color-on-accent);
+}
+
+.eis-chip--success {
+  --bg: var(--color-success);
+  --fg: var(--color-on-success);
+  --bg-hover: color-mix(in srgb,var(--color-success) 85%,var(--color-surface-panel));
+  --fg-hover: var(--color-on-success);
+}
+
 /* category colours: tell groups apart, never a state. --pastel mixes the same hue with white */
-.eis-chip--pink{--hue:var(--color-category-pink)}
-.eis-chip--terracotta{--hue:var(--color-category-terracotta)}
-.eis-chip--yellow{--hue:var(--color-category-yellow)}
-.eis-chip--green{--hue:var(--color-category-green)}
-.eis-chip--aqua{--hue:var(--color-category-aqua)}
-.eis-chip--blue{--hue:var(--color-category-blue)}
-.eis-chip--lilac{--hue:var(--color-category-lilac)}
-.eis-chip:is(.eis-chip--pink,.eis-chip--terracotta,.eis-chip--yellow,.eis-chip--green,.eis-chip--aqua,.eis-chip--blue,.eis-chip--lilac){--bg:var(--hue);--fg:var(--color-ink);--bg-hover:var(--bg)}
-.eis-chip.eis-chip--pastel{--bg:color-mix(in srgb,var(--hue) calc(var(--color-pastel) * 100%),var(--color-white))}
-.eis-chip--hatch{--bg:repeating-linear-gradient(135deg,var(--color-surface-panel) 0 3px,var(--color-hairline) 3px 4px);--bd:var(--color-hairline);--bg-hover:var(--bg)}
-.eis-chip--dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.eis-chip--pink {
+  --hue: var(--color-category-pink);
+}
+
+.eis-chip--terracotta {
+  --hue: var(--color-category-terracotta);
+}
+
+.eis-chip--yellow {
+  --hue: var(--color-category-yellow);
+}
+
+.eis-chip--green {
+  --hue: var(--color-category-green);
+}
+
+.eis-chip--aqua {
+  --hue: var(--color-category-aqua);
+}
+
+.eis-chip--blue {
+  --hue: var(--color-category-blue);
+}
+
+.eis-chip--lilac {
+  --hue: var(--color-category-lilac);
+}
+
+.eis-chip:is(.eis-chip--pink,.eis-chip--terracotta,.eis-chip--yellow,.eis-chip--green,.eis-chip--aqua,.eis-chip--blue,.eis-chip--lilac) {
+  --bg: var(--hue);
+  --fg: var(--color-ink);
+  --bg-hover: var(--bg);
+}
+
+.eis-chip.eis-chip--pastel {
+  --bg: color-mix(in srgb,var(--hue) calc(var(--color-pastel) * 100%),var(--color-white));
+}
+
+.eis-chip--hatch {
+  --bg: repeating-linear-gradient(135deg,var(--color-surface-panel) 0 3px,var(--color-hairline) 3px 4px);
+  --bd: var(--color-hairline);
+  --bg-hover: var(--bg);
+}
+
+.eis-chip--dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 /* clickable chip: an <a> that goes to a page (a tag page, a filtered list) or a <button> that opens a modal or a menu.
    It still describes: an action (save, delete, send) is an eis-button. The element says it reacts, so no modifier.
    Hover: the line turns ink and the text ink, on --color-surface-hover for the neutral chips and on a lighter fill for
    the solid, accent and success chips (hue, pastel and hatch keep their fill). Pressed: the ink line doubles.
    Focus: the base ring. Measured in visual-guidance.md (2026-12-29). Inside eis-web-inverse it takes the dark roles */
-:is(a,button).eis-chip{cursor:pointer;text-decoration:none;transition:background-color .12s linear,border-color .12s linear,color .12s linear}
-:is(a,button).eis-chip:hover{background:var(--bg-hover);border-color:var(--bd-hover);color:var(--fg-hover)}
-:is(a,button).eis-chip:active{outline:var(--border-width-100) solid var(--bd-hover);outline-offset:0}
+:is(a,button).eis-chip {
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .12s linear,border-color .12s linear,color .12s linear;
+}
+
+:is(a,button).eis-chip:hover {
+  background: var(--bg-hover);
+  border-color: var(--bd-hover);
+  color: var(--fg-hover);
+}
+
+:is(a,button).eis-chip:active {
+  outline: var(--border-width-100) solid var(--bd-hover);
+  outline-offset: 0;
+}
+
 /* remove: the button inside a chip that takes the value off (multi-select). Lucide x, drawn by the CSS.
    The chip is a <span>, so it stays without hover: only the button reacts. Never put it in a clickable chip */
-.eis-chip__remove{flex:none;display:grid;place-items:center;inline-size:var(--spacing-sm);block-size:var(--spacing-sm);
-  margin-right:calc(var(--spacing-xs) / -2);border:0;border-radius:var(--rounded-full);background:transparent;color:inherit;cursor:pointer}
-.eis-chip__remove::before{content:"";inline-size:calc(var(--spacing-xs) * 1.5);block-size:calc(var(--spacing-xs) * 1.5);
-  background:currentColor;mask:var(--icon-x) center / contain no-repeat}
-.eis-chip__remove:hover{background:var(--color-surface-hover);color:var(--color-ink)}
-.eis-chip__remove:focus-visible{outline-offset:0}
+.eis-chip__remove {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-sm);
+  block-size: var(--spacing-sm);
+  margin-right: calc(var(--spacing-xs) / -2);
+  border: 0;
+  border-radius: var(--rounded-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.eis-chip__remove::before {
+  content: "";
+  inline-size: calc(var(--spacing-xs) * 1.5);
+  block-size: calc(var(--spacing-xs) * 1.5);
+  background: currentColor;
+  mask: var(--icon-x) center / contain no-repeat;
+}
+
+.eis-chip__remove:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-ink);
+}
+
+.eis-chip__remove:focus-visible {
+  outline-offset: 0;
+}
 
 /* ---------- form fields ---------- */
-.eis-field{display:flex;flex-direction:column;gap:var(--spacing-xs);min-width:0}
+.eis-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
 /* a fieldset field (a group of options) has no border. The reset clears its padding and margin, min-width:0 its min-inline-size */
-fieldset.eis-field{border:0}
+fieldset.eis-field {
+  border: 0;
+}
+
 /* a float takes the legend out of its special place, so it becomes a flex item and keeps the same gap as a label */
-fieldset.eis-field > legend{float:left}
-.eis-field > label,.eis-field > legend{font-family:var(--typography-label-font-family);font-size:var(--typography-label-font-size);
-  font-weight:var(--typography-label-font-weight);letter-spacing:var(--typography-label-letter-spacing);text-transform:uppercase;color:var(--color-ink)}
-.eis-field__hint{font-family:var(--font-family-mono);font-size:var(--font-size-200);color:var(--color-ink-muted)}
-.eis-field__error{font-family:var(--font-family-mono);font-size:var(--font-size-200);color:var(--color-accent-ink)}
+fieldset.eis-field > legend {
+  float: left;
+}
+
+.eis-field > label,
+.eis-field > legend {
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  letter-spacing: var(--typography-label-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.eis-field__hint {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
+  color: var(--color-ink-muted);
+}
+
+.eis-field__error {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
+  color: var(--color-accent-ink);
+}
+
 /* an empty hint or error takes no room (scripts fill them on demand) */
-.eis-field__hint:empty,.eis-field__error:empty{display:none}
+.eis-field__hint:empty,
+.eis-field__error:empty {
+  display: none;
+}
 
 /* fields always use body type, even inside a label-styled container (a panel title being edited) */
-.eis-input,.eis-select,.eis-textarea{--bd:var(--color-ink-muted);
-  font-family:var(--typography-body-font-family);font-weight:var(--typography-body-font-weight);letter-spacing:var(--typography-body-letter-spacing);text-transform:none;
-  width:100%;min-height:40px;padding:0 var(--spacing-sm);background:var(--color-surface-panel);
-  border:var(--border-width-100) solid var(--bd);border-radius:var(--rounded-sm);font-size:var(--font-size-300)}
-.eis-textarea{padding:var(--spacing-xs) var(--spacing-sm);min-height:96px;resize:vertical;line-height:var(--font-line-height-normal)}
-.eis-input::placeholder,.eis-textarea::placeholder{color:var(--color-ink-muted)}
-.eis-input:hover,.eis-select:hover,.eis-textarea:hover{--bd:var(--color-ink)}
-.eis-input:focus-visible,.eis-select:focus-visible,.eis-textarea:focus-visible{outline:2px solid var(--color-ink);outline-offset:0;--bd:var(--color-ink)}
-.eis-input[aria-invalid="true"],.eis-textarea[aria-invalid="true"],.eis-select[aria-invalid="true"]{--bd:var(--color-accent-ink)}
-.eis-input:disabled,.eis-select:disabled,.eis-textarea:disabled{opacity:.4;cursor:not-allowed}
-.eis-select{appearance:none;padding-right:var(--spacing-md);cursor:pointer;
-  background:var(--color-surface-panel) var(--icon-chevron-down-ink) no-repeat right var(--spacing-xs) center / var(--spacing-sm)}
+.eis-input,
+.eis-select,
+.eis-textarea {
+  --bd: var(--color-ink-muted);
+  font-family: var(--typography-body-font-family);
+  font-weight: var(--typography-body-font-weight);
+  letter-spacing: var(--typography-body-letter-spacing);
+  text-transform: none;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--spacing-sm);
+  background: var(--color-surface-panel);
+  border: var(--border-width-100) solid var(--bd);
+  border-radius: var(--rounded-sm);
+  font-size: var(--font-size-300);
+}
+
+.eis-textarea {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  min-height: 96px;
+  resize: vertical;
+  line-height: var(--font-line-height-normal);
+}
+
+.eis-input::placeholder,
+.eis-textarea::placeholder {
+  color: var(--color-ink-muted);
+}
+
+.eis-input:hover,
+.eis-select:hover,
+.eis-textarea:hover {
+  --bd: var(--color-ink);
+}
+
+.eis-input:focus-visible,
+.eis-select:focus-visible,
+.eis-textarea:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 0;
+  --bd: var(--color-ink);
+}
+
+.eis-input[aria-invalid="true"],
+.eis-textarea[aria-invalid="true"],
+.eis-select[aria-invalid="true"] {
+  --bd: var(--color-accent-ink);
+}
+
+.eis-input:disabled,
+.eis-select:disabled,
+.eis-textarea:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.eis-select {
+  appearance: none;
+  padding-right: var(--spacing-md);
+  cursor: pointer;
+  background: var(--color-surface-panel) var(--icon-chevron-down-ink) no-repeat right var(--spacing-xs) center / var(--spacing-sm);
+}
 
 /* multi-select: a field that holds many values. Native checkboxes in a <details> list; shared/js/multiselect.js
    shows each checked option as a chip with a remove button. The field grows in height when the chips wrap.
    An optional All option (eis-multiselect__all, data-eis-multiselect-all) checks or unchecks every option */
-.eis-multiselect{--bd:var(--color-ink-muted);position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--spacing-xs) / 2);
-  inline-size:100%;min-height:40px;padding:calc(var(--spacing-xs) / 2) var(--spacing-xs);background:var(--color-surface-panel);
-  border:var(--border-width-100) solid var(--bd);border-radius:var(--rounded-sm);font-size:var(--font-size-300)}
-.eis-multiselect:hover,.eis-multiselect:has([open]){--bd:var(--color-ink)}
-.eis-multiselect:has(summary:focus-visible){outline:2px solid var(--color-ink)}
-fieldset[aria-invalid="true"] > .eis-multiselect{--bd:var(--color-accent-ink)}
-.eis-multiselect__chips{display:contents}
-.eis-multiselect__chips .eis-chip{max-inline-size:100%}
-.eis-multiselect__menu{flex:1 1 var(--spacing-md);min-inline-size:0}
-.eis-multiselect__menu > summary{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-xs);
-  min-height:calc(40px - 2 * var(--border-width-100) - var(--spacing-xs));padding-left:var(--spacing-xs);
-  list-style:none;cursor:pointer;color:var(--color-ink-muted);outline:0}
-.eis-multiselect__menu > summary::-webkit-details-marker{display:none}
-.eis-multiselect__menu > summary::after{content:"";flex:none;margin-left:auto;inline-size:var(--spacing-sm);block-size:var(--spacing-sm);
-  background:var(--color-ink);mask:var(--icon-chevron-down) center / contain no-repeat;transition:rotate .12s linear}
-.eis-multiselect__menu[open] > summary::after{rotate:180deg}
+.eis-multiselect {
+  --bd: var(--color-ink-muted);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing-xs) / 2);
+  inline-size: 100%;
+  min-height: 40px;
+  padding: calc(var(--spacing-xs) / 2) var(--spacing-xs);
+  background: var(--color-surface-panel);
+  border: var(--border-width-100) solid var(--bd);
+  border-radius: var(--rounded-sm);
+  font-size: var(--font-size-300);
+}
+
+.eis-multiselect:hover,
+.eis-multiselect:has([open]) {
+  --bd: var(--color-ink);
+}
+
+.eis-multiselect:has(summary:focus-visible) {
+  outline: 2px solid var(--color-ink);
+}
+
+fieldset[aria-invalid="true"] > .eis-multiselect {
+  --bd: var(--color-accent-ink);
+}
+
+.eis-multiselect__chips {
+  display: contents;
+}
+
+.eis-multiselect__chips .eis-chip {
+  max-inline-size: 100%;
+}
+
+.eis-multiselect__menu {
+  flex: 1 1 var(--spacing-md);
+  min-inline-size: 0;
+}
+
+.eis-multiselect__menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  min-height: calc(40px - 2 * var(--border-width-100) - var(--spacing-xs));
+  padding-left: var(--spacing-xs);
+  list-style: none;
+  cursor: pointer;
+  color: var(--color-ink-muted);
+  outline: 0;
+}
+
+.eis-multiselect__menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.eis-multiselect__menu > summary::after {
+  content: "";
+  flex: none;
+  margin-left: auto;
+  inline-size: var(--spacing-sm);
+  block-size: var(--spacing-sm);
+  background: var(--color-ink);
+  mask: var(--icon-chevron-down) center / contain no-repeat;
+  transition: rotate .12s linear;
+}
+
+.eis-multiselect__menu[open] > summary::after {
+  rotate: 180deg;
+}
+
 /* with a value, the placeholder leaves the view but stays the name of the summary for screen readers */
-.eis-multiselect:has(:checked) .eis-multiselect__placeholder{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.eis-multiselect__options{position:absolute;top:calc(100% + var(--spacing-xs) / 2);left:calc(var(--border-width-100) * -1);right:calc(var(--border-width-100) * -1);
-  z-index:2;display:flex;flex-direction:column;max-height:calc(var(--spacing-xl) * 2);overflow-y:auto;padding:calc(var(--spacing-xs) / 2);
-  background:var(--color-surface-panel);border:var(--border-width-100) solid var(--color-hairline);border-radius:var(--rounded-sm)}
-.eis-multiselect__options .eis-choice{padding:var(--spacing-xs);border-radius:calc(var(--rounded-sm) - var(--spacing-xs) / 2)}
-.eis-multiselect__options .eis-choice:hover{background:var(--color-surface-hover)}
+.eis-multiselect:has(:checked) .eis-multiselect__placeholder {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.eis-multiselect__options {
+  position: absolute;
+  top: calc(100% + var(--spacing-xs) / 2);
+  left: calc(var(--border-width-100) * -1);
+  right: calc(var(--border-width-100) * -1);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--spacing-xl) * 2);
+  overflow-y: auto;
+  padding: calc(var(--spacing-xs) / 2);
+  background: var(--color-surface-panel);
+  border: var(--border-width-100) solid var(--color-hairline);
+  border-radius: var(--rounded-sm);
+}
+
+.eis-multiselect__options .eis-choice {
+  padding: var(--spacing-xs);
+  border-radius: calc(var(--rounded-sm) - var(--spacing-xs) / 2);
+}
+
+.eis-multiselect__options .eis-choice:hover {
+  background: var(--color-surface-hover);
+}
+
 /* All: the first option, checks or unchecks every option; a hairline sets it apart from them */
-.eis-multiselect__options .eis-multiselect__all{margin-bottom:calc(var(--spacing-xs) / 2);border-bottom:var(--border-width-100) solid var(--color-hairline);
-  border-radius:calc(var(--rounded-sm) - var(--spacing-xs) / 2) calc(var(--rounded-sm) - var(--spacing-xs) / 2) 0 0}
+.eis-multiselect__options .eis-multiselect__all {
+  margin-bottom: calc(var(--spacing-xs) / 2);
+  border-bottom: var(--border-width-100) solid var(--color-hairline);
+  border-radius: calc(var(--rounded-sm) - var(--spacing-xs) / 2) calc(var(--rounded-sm) - var(--spacing-xs) / 2) 0 0;
+}
 
 /* form: a <form> of fields in two equal columns, on an eis-panel. A wide field takes the whole row.
    An eis-actions closes the form on a row of its own. One column at ≤640px */
-.eis-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-md) var(--spacing-sm);padding:var(--spacing-md) var(--spacing-sm)}
-.eis-form .eis-field--wide{grid-column:1/-1}
-.eis-form > .eis-actions{grid-column:1/-1}
-@media (max-width:640px){
-  .eis-form{grid-template-columns:minmax(0,1fr)}
+.eis-form {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--spacing-md) var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-sm);
+}
+
+.eis-form .eis-field--wide {
+  grid-column: 1/-1;
+}
+
+.eis-form > .eis-actions {
+  grid-column: 1/-1;
+}
+
+@media (max-width:640px) {
+  .eis-form {
+    grid-template-columns: minmax(0,1fr);
+  }
 }
 
 /* actions: a group of buttons, at the right, under a hairline. Wraps. In a form, on a panel body or alone */
-.eis-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-xs);justify-content:flex-end;
-  padding-top:var(--spacing-sm);border-top:var(--border-width-100) solid var(--color-hairline)}
+.eis-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  justify-content: flex-end;
+  padding-top: var(--spacing-sm);
+  border-top: var(--border-width-100) solid var(--color-hairline);
+}
 
 /* checkbox, radio, switch: native inputs, restyled */
-.eis-checkbox,.eis-radio{appearance:none;flex:none;width:16px;height:16px;margin-top:2px;cursor:pointer;
-  border:var(--border-width-100) solid var(--color-ink-muted);background:var(--color-surface-panel);display:grid;place-content:center}
-.eis-checkbox{border-radius:3px}
-.eis-radio{border-radius:50%}
-.eis-checkbox::after{content:"";width:calc(var(--spacing-xs) * 1.5);height:calc(var(--spacing-xs) * 1.5);background:var(--color-ink-inverse);
-  mask:var(--icon-check) center / contain no-repeat;scale:0}
-.eis-radio::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-ink-inverse);scale:0}
-.eis-checkbox:checked,.eis-radio:checked{background:var(--color-ink);border-color:var(--color-ink)}
-.eis-checkbox:checked::after,.eis-radio:checked::after{scale:1}
+.eis-checkbox,
+.eis-radio {
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  cursor: pointer;
+  border: var(--border-width-100) solid var(--color-ink-muted);
+  background: var(--color-surface-panel);
+  display: grid;
+  place-content: center;
+}
+
+.eis-checkbox {
+  border-radius: 3px;
+}
+
+.eis-radio {
+  border-radius: 50%;
+}
+
+.eis-checkbox::after {
+  content: "";
+  width: calc(var(--spacing-xs) * 1.5);
+  height: calc(var(--spacing-xs) * 1.5);
+  background: var(--color-ink-inverse);
+  mask: var(--icon-check) center / contain no-repeat;
+  scale: 0;
+}
+
+.eis-radio::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-ink-inverse);
+  scale: 0;
+}
+
+.eis-checkbox:checked,
+.eis-radio:checked {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.eis-checkbox:checked::after,
+.eis-radio:checked::after {
+  scale: 1;
+}
+
 /* mixed: some of a group checked (a multi-select's All); set from a script, el.indeterminate = true */
-.eis-checkbox:indeterminate{background:var(--color-ink);border-color:var(--color-ink)}
-.eis-checkbox:indeterminate::after{mask-image:var(--icon-minus);scale:1}
-.eis-checkbox:hover,.eis-radio:hover,.eis-switch:hover,.eis-choice:hover > input{border-color:var(--color-ink);background-color:var(--color-canvas)}
-.eis-checkbox:checked:hover,.eis-radio:checked:hover,.eis-switch:checked:hover,.eis-choice:hover > input:checked{background-color:color-mix(in srgb,var(--color-ink) 80%,var(--color-surface-panel));border-color:color-mix(in srgb,var(--color-ink) 80%,var(--color-surface-panel))}
-.eis-checkbox:disabled,.eis-radio:disabled,.eis-switch:disabled{opacity:.4;cursor:not-allowed;border-color:var(--color-ink-muted);background-color:var(--color-surface-panel)}
-.eis-switch{appearance:none;flex:none;width:32px;height:18px;border-radius:var(--rounded-full);cursor:pointer;position:relative;
-  border:var(--border-width-100) solid var(--color-ink-muted);background:var(--color-surface-panel)}
-.eis-switch::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--color-ink-muted);transition:translate .12s linear}
-.eis-switch:checked{background:var(--color-ink);border-color:var(--color-ink)}
-.eis-switch:checked::after{translate:14px 0;background:var(--color-ink-inverse)}
-.eis-choice{display:flex;align-items:flex-start;gap:var(--spacing-xs);cursor:pointer;line-height:20px}
-.eis-choice:has(input:disabled){color:var(--color-ink-muted);cursor:not-allowed}
+.eis-checkbox:indeterminate {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.eis-checkbox:indeterminate::after {
+  mask-image: var(--icon-minus);
+  scale: 1;
+}
+
+.eis-checkbox:hover,
+.eis-radio:hover,
+.eis-switch:hover,
+.eis-choice:hover > input {
+  border-color: var(--color-ink);
+  background-color: var(--color-canvas);
+}
+
+.eis-checkbox:checked:hover,
+.eis-radio:checked:hover,
+.eis-switch:checked:hover,
+.eis-choice:hover > input:checked {
+  background-color: color-mix(in srgb,var(--color-ink) 80%,var(--color-surface-panel));
+  border-color: color-mix(in srgb,var(--color-ink) 80%,var(--color-surface-panel));
+}
+
+.eis-checkbox:disabled,
+.eis-radio:disabled,
+.eis-switch:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  border-color: var(--color-ink-muted);
+  background-color: var(--color-surface-panel);
+}
+
+.eis-switch {
+  appearance: none;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  border-radius: var(--rounded-full);
+  cursor: pointer;
+  position: relative;
+  border: var(--border-width-100) solid var(--color-ink-muted);
+  background: var(--color-surface-panel);
+}
+
+.eis-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-ink-muted);
+  transition: translate .12s linear;
+}
+
+.eis-switch:checked {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.eis-switch:checked::after {
+  translate: 14px 0;
+  background: var(--color-ink-inverse);
+}
+
+.eis-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  cursor: pointer;
+  line-height: 20px;
+}
+
+.eis-choice:has(input:disabled) {
+  color: var(--color-ink-muted);
+  cursor: not-allowed;
+}
 
 /* tabs = radio group that switches the view of the page. Same radius and height as the other controls,
    so tabs, buttons and fields line up in one toolbar. When the options do not fit the width, they wrap to
    more rows (never a horizontal scroll) and each row fills the width */
-.eis-tabs{display:inline-flex;flex-wrap:wrap;max-width:100%;border:var(--border-width-100) solid var(--color-hairline);border-radius:var(--rounded-sm);
-  background:var(--color-surface-panel);padding:calc(var(--spacing-xs) / 2)}
-.eis-tabs legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.eis-tabs label{position:relative;flex:1 1 auto;cursor:pointer}
-.eis-tabs input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.eis-tabs input + span{display:flex;align-items:center;justify-content:center;padding:0 var(--spacing-sm);
-  min-height:calc(40px - 2 * var(--border-width-100) - var(--spacing-xs));border-radius:calc(var(--rounded-sm) - var(--spacing-xs) / 2);
-  font-family:var(--typography-button-font-family);font-size:var(--typography-button-font-size);font-weight:var(--typography-button-font-weight);
-  letter-spacing:var(--typography-button-letter-spacing);line-height:var(--typography-button-line-height);text-transform:uppercase;color:var(--color-ink-muted)}
+.eis-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  border: var(--border-width-100) solid var(--color-hairline);
+  border-radius: var(--rounded-sm);
+  background: var(--color-surface-panel);
+  padding: calc(var(--spacing-xs) / 2);
+}
+
+.eis-tabs legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.eis-tabs label {
+  position: relative;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.eis-tabs input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.eis-tabs input + span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-sm);
+  min-height: calc(40px - 2 * var(--border-width-100) - var(--spacing-xs));
+  border-radius: calc(var(--rounded-sm) - var(--spacing-xs) / 2);
+  font-family: var(--typography-button-font-family);
+  font-size: var(--typography-button-font-size);
+  font-weight: var(--typography-button-font-weight);
+  letter-spacing: var(--typography-button-letter-spacing);
+  line-height: var(--typography-button-line-height);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
 /* hover: the grey of a nav item under the pointer. The checked option: ink fill, inverse text, as the current nav item */
-.eis-tabs label:hover input:not(:checked) + span{background:var(--color-canvas);color:var(--color-ink)}
-.eis-tabs input:checked + span{background:var(--color-surface-inverse);color:var(--color-ink-inverse)}
-.eis-tabs input:focus-visible + span{outline:2px solid var(--color-ink);outline-offset:2px}
+.eis-tabs label:hover input:not(:checked) + span {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.eis-tabs input:checked + span {
+  background: var(--color-surface-inverse);
+  color: var(--color-ink-inverse);
+}
+
+.eis-tabs input:focus-visible + span {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 /* the number of items behind the option, after its text, in the same ink at lower weight */
-.eis-tabs__count{margin-left:var(--spacing-xs);font-variant-numeric:tabular-nums;opacity:.7}
+.eis-tabs__count {
+  margin-left: var(--spacing-xs);
+  font-variant-numeric: tabular-nums;
+  opacity: .7;
+}
 
 /* ---------- table ---------- */
-.eis-table th,.eis-table td{text-align:left;vertical-align:middle;padding:var(--spacing-sm);border-top:var(--border-width-100) solid var(--color-hairline)}
-.eis-table tbody tr:has(.eis-disclosure) > :is(th,td){vertical-align:top}
-.eis-table :is(th,td) > .eis-disclosure:not(:first-child){margin-top:var(--spacing-sm)}
-.eis-table thead th{border-top:0;padding-block:calc(var(--spacing-xs) * 1.5);background:var(--color-surface-inverse);font-family:var(--typography-label-font-family);font-size:var(--typography-label-font-size);
-  font-weight:var(--typography-label-font-weight);letter-spacing:var(--typography-label-letter-spacing);text-transform:uppercase;color:var(--color-ink-inverse)}
-.eis-table .eis-checkbox,.eis-table .eis-radio{margin-top:0;display:grid}
+.eis-table th,
+.eis-table td {
+  text-align: left;
+  vertical-align: middle;
+  padding: var(--spacing-sm);
+  border-top: var(--border-width-100) solid var(--color-hairline);
+}
+
+.eis-table tbody tr:has(.eis-disclosure) > :is(th,td) {
+  vertical-align: top;
+}
+
+.eis-table :is(th,td) > .eis-disclosure:not(:first-child) {
+  margin-top: var(--spacing-sm);
+}
+
+.eis-table thead th {
+  border-top: 0;
+  padding-block: calc(var(--spacing-xs) * 1.5);
+  background: var(--color-surface-inverse);
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  letter-spacing: var(--typography-label-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-ink-inverse);
+}
+
+.eis-table .eis-checkbox,
+.eis-table .eis-radio {
+  margin-top: 0;
+  display: grid;
+}
+
 /* a selected row: its checkbox is checked, or the row has aria-selected="true" */
-.eis-table tbody tr[aria-selected="true"]{background:var(--color-surface-selected)}
-.eis-table .eis-num{text-align:right;font-family:var(--font-family-mono);font-variant-numeric:tabular-nums}
+.eis-table tbody tr[aria-selected="true"] {
+  background: var(--color-surface-selected);
+}
+
+.eis-table .eis-num {
+  text-align: right;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
 
 /* ---------- navigation bits ---------- */
-.eis-breadcrumb ol{display:flex;flex-wrap:wrap;gap:var(--spacing-xs)}
-.eis-breadcrumb li + li::before{content:"/";margin-right:var(--spacing-xs)}
-.eis-breadcrumb [aria-current]{color:var(--color-accent-ink)}
+.eis-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.eis-breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--spacing-xs);
+}
+
+.eis-breadcrumb [aria-current] {
+  color: var(--color-accent-ink);
+}
 
 /* ---------- disclosure ---------- */
-.eis-disclosure > summary{display:flex;align-items:baseline;gap:var(--spacing-sm);cursor:pointer;list-style:none;padding:var(--spacing-sm)}
-.eis-disclosure > summary::-webkit-details-marker{display:none}
+.eis-disclosure > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  list-style: none;
+  padding: var(--spacing-sm);
+}
+
+.eis-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
 /* the open/closed marker: Lucide plus/minus from icons.css, drawn by the CSS */
-.eis-disclosure > summary::after{content:"";flex:none;inline-size:var(--spacing-sm);block-size:var(--spacing-sm);background:currentColor;mask:var(--icon-plus) center / contain no-repeat;margin-left:auto;align-self:center}
-.eis-disclosure[open] > summary::after{mask-image:var(--icon-minus)}
-.eis-disclosure[open] > summary{background:var(--color-canvas);border-bottom:var(--border-width-100) solid var(--color-hairline)}
+.eis-disclosure > summary::after {
+  content: "";
+  flex: none;
+  inline-size: var(--spacing-sm);
+  block-size: var(--spacing-sm);
+  background: currentColor;
+  mask: var(--icon-plus) center / contain no-repeat;
+  margin-left: auto;
+  align-self: center;
+}
+
+.eis-disclosure[open] > summary::after {
+  mask-image: var(--icon-minus);
+}
+
+.eis-disclosure[open] > summary {
+  background: var(--color-canvas);
+  border-bottom: var(--border-width-100) solid var(--color-hairline);
+}
+
 /* a closed summary under the pointer: --color-surface-hover. --color-ink-muted fails on it (4.3:1), so mono takes --color-ink */
-.eis-disclosure:not([open]) > summary:hover{background:var(--color-surface-hover)}
-.eis-disclosure:not([open]) > summary:hover .eis-mono{color:var(--color-ink)}
+.eis-disclosure:not([open]) > summary:hover {
+  background: var(--color-surface-hover);
+}
+
+.eis-disclosure:not([open]) > summary:hover .eis-mono {
+  color: var(--color-ink);
+}
+
 /* stacked disclosures: one hairline between them */
-.eis-disclosure + .eis-disclosure{border-top:var(--border-width-100) solid var(--color-hairline)}
+.eis-disclosure + .eis-disclosure {
+  border-top: var(--border-width-100) solid var(--color-hairline);
+}
+
 /* the heading of a disclosure: label type, one step up, in ink (it names the group) */
-.eis-disclosure > summary :is(h2,h3,h4){margin:0;font-family:var(--typography-label-font-family);font-size:var(--font-size-200);font-weight:var(--font-weight-medium);
-  letter-spacing:var(--typography-label-letter-spacing);line-height:var(--typography-label-line-height);text-transform:uppercase;color:var(--color-ink)}
+.eis-disclosure > summary :is(h2,h3,h4) {
+  margin: 0;
+  font-family: var(--typography-label-font-family);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--typography-label-letter-spacing);
+  line-height: var(--typography-label-line-height);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
 /* a table right under the summary: the summary line already separates them */
 .eis-disclosure > summary + .eis-table > tbody:first-of-type > tr:first-child,
-.eis-disclosure > summary + .eis-table > tbody:first-of-type > tr:first-child > :is(th,td){border-top:0}
+.eis-disclosure > summary + .eis-table > tbody:first-of-type > tr:first-child > :is(th,td) {
+  border-top: 0;
+}
 
 /* ---------- list: rows split by a hairline. Leading avatar, main text that grows, trailing items ---------- */
-.eis-list > li{display:flex;align-items:center;gap:var(--spacing-sm);padding:var(--spacing-sm);border-top:var(--border-width-100) solid var(--color-hairline)}
-.eis-list > li:first-child{border-top:0}
-.eis-list > li > :is(p,.eis-grow){flex:1;min-width:0;overflow-wrap:anywhere}
-.eis-list > li > p > small{display:block}
-.eis-list > li > :not(p,.eis-grow){flex:none}
+.eis-list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-top: var(--border-width-100) solid var(--color-hairline);
+}
+
+.eis-list > li:first-child {
+  border-top: 0;
+}
+
+.eis-list > li > :is(p,.eis-grow) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eis-list > li > p > small {
+  display: block;
+}
+
+.eis-list > li > :not(p,.eis-grow) {
+  flex: none;
+}
+
 /* a row with a title, a description and a group of options: <div class="eis-grow"> holds h4–h6 + p + fieldset.
    The heading looks like the <p> title, the <p> after it like the <small> description. The fieldset puts its
    options in a row that wraps, and hides its legend (the heading already names the row) */
-.eis-list > li > .eis-grow > :is(h4,h5,h6){font-family:var(--typography-body-font-family);font-size:var(--typography-body-font-size);
-  font-weight:var(--typography-body-font-weight);line-height:var(--typography-body-line-height)}
-.eis-list > li > .eis-grow > :is(h4,h5,h6) + p{font-family:var(--typography-mono-font-family);font-size:var(--typography-mono-font-size);color:var(--color-ink-muted)}
-.eis-list > li > .eis-grow > :is(h4,h5,h6) ~ fieldset{display:flex;flex-wrap:wrap;gap:var(--spacing-xs) var(--spacing-md);
-  margin-top:var(--spacing-xs);border:0;min-inline-size:0}
-.eis-list > li > .eis-grow > :is(h4,h5,h6) ~ fieldset > legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.eis-list > li > .eis-grow > :is(h4,h5,h6) {
+  font-family: var(--typography-body-font-family);
+  font-size: var(--typography-body-font-size);
+  font-weight: var(--typography-body-font-weight);
+  line-height: var(--typography-body-line-height);
+}
+
+.eis-list > li > .eis-grow > :is(h4,h5,h6) + p {
+  font-family: var(--typography-mono-font-family);
+  font-size: var(--typography-mono-font-size);
+  color: var(--color-ink-muted);
+}
+
+.eis-list > li > .eis-grow > :is(h4,h5,h6) ~ fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin-top: var(--spacing-xs);
+  border: 0;
+  min-inline-size: 0;
+}
+
+.eis-list > li > .eis-grow > :is(h4,h5,h6) ~ fieldset > legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* ---------- hr: a hairline between two parts of the same block that have no title (parts with a title: eis-panel__section) ---------- */
-hr{border:0;border-top:var(--border-width-100) solid var(--color-hairline);margin:0;inline-size:100%}
-.eis-panel__body > hr{margin-inline:calc(var(--spacing-sm) * -1);inline-size:auto}
+hr {
+  border: 0;
+  border-top: var(--border-width-100) solid var(--color-hairline);
+  margin: 0;
+  inline-size: 100%;
+}
+
+.eis-panel__body > hr {
+  margin-inline: calc(var(--spacing-sm) * -1);
+  inline-size: auto;
+}
 
 /* ---------- metrics: a <dl> of numbers. One column per cell, a hairline between cells.
    Each cell: <div><dt>label</dt><dd>value</dd><dd>context</dd></div>.
    eis-metrics__cell--accent on a cell puts an accent dot before its label.
    Two or four cells go in two columns at ≤760px (four make 2 × 2). Other counts stack at ≤640px ---------- */
-.eis-metrics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.eis-metrics > div{display:flex;flex-direction:column;padding:var(--spacing-sm);min-height:calc(var(--spacing-lg) * 2)}
-.eis-metrics > div + div{border-left:var(--border-width-100) solid var(--color-hairline)}
-.eis-metrics dt{margin-bottom:auto;padding-bottom:var(--spacing-md)}
-.eis-metrics dd:first-of-type{font-family:var(--typography-metric-font-family);font-size:var(--typography-metric-font-size);font-weight:var(--typography-metric-font-weight);
-  letter-spacing:var(--typography-metric-letter-spacing);line-height:var(--typography-metric-line-height)}
-.eis-metrics dd + dd{font-family:var(--typography-mono-font-family);font-size:var(--typography-mono-font-size);font-weight:var(--typography-mono-font-weight);
-  letter-spacing:var(--typography-mono-letter-spacing);line-height:var(--typography-mono-line-height);color:var(--color-ink-muted);margin-top:var(--spacing-xs)}
-.eis-metrics .eis-metrics__cell--accent dt{display:flex;align-items:center;gap:var(--spacing-xs)}
-.eis-metrics .eis-metrics__cell--accent dt::before{content:"";flex:none;width:var(--spacing-xs);height:var(--spacing-xs);border-radius:50%;background:var(--color-accent)}
-@media (max-width:760px){
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div{min-height:0}
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(3){border-left:0}
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(n+3){border-top:var(--border-width-100) solid var(--color-hairline)}
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dt{padding-bottom:var(--spacing-sm)}
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type{font-size:var(--font-size-600)}
+.eis-metrics {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
 }
-@media (max-width:640px){
-  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)){grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
-  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div{min-height:0}
-  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div + div{border-left:0;border-top:var(--border-width-100) solid var(--color-hairline)}
-  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type{font-size:var(--font-size-600)}
+
+.eis-metrics > div {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-sm);
+  min-height: calc(var(--spacing-lg) * 2);
+}
+
+.eis-metrics > div + div {
+  border-left: var(--border-width-100) solid var(--color-hairline);
+}
+
+.eis-metrics dt {
+  margin-bottom: auto;
+  padding-bottom: var(--spacing-md);
+}
+
+.eis-metrics dd:first-of-type {
+  font-family: var(--typography-metric-font-family);
+  font-size: var(--typography-metric-font-size);
+  font-weight: var(--typography-metric-font-weight);
+  letter-spacing: var(--typography-metric-letter-spacing);
+  line-height: var(--typography-metric-line-height);
+}
+
+.eis-metrics dd + dd {
+  font-family: var(--typography-mono-font-family);
+  font-size: var(--typography-mono-font-size);
+  font-weight: var(--typography-mono-font-weight);
+  letter-spacing: var(--typography-mono-letter-spacing);
+  line-height: var(--typography-mono-line-height);
+  color: var(--color-ink-muted);
+  margin-top: var(--spacing-xs);
+}
+
+.eis-metrics .eis-metrics__cell--accent dt {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.eis-metrics .eis-metrics__cell--accent dt::before {
+  content: "";
+  flex: none;
+  width: var(--spacing-xs);
+  height: var(--spacing-xs);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+@media (max-width:760px) {
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div {
+    min-height: 0;
+  }
+
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(n+3) {
+    border-top: var(--border-width-100) solid var(--color-hairline);
+  }
+
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dt {
+    padding-bottom: var(--spacing-sm);
+  }
+
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type {
+    font-size: var(--font-size-600);
+  }
+}
+
+@media (max-width:640px) {
+  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div {
+    min-height: 0;
+  }
+
+  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div + div {
+    border-left: 0;
+    border-top: var(--border-width-100) solid var(--color-hairline);
+  }
+
+  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type {
+    font-size: var(--font-size-600);
+  }
 }
 
 /* ---------- avatar ---------- */
-.eis-avatar{width:28px;height:28px;flex:none;border-radius:50%;border:var(--border-width-100) solid var(--color-hairline);display:grid;place-items:center;
-  font-family:var(--typography-label-font-family);font-size:var(--typography-label-font-size);font-weight:var(--typography-label-font-weight);color:var(--color-ink-muted)}
+.eis-avatar {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  border: var(--border-width-100) solid var(--color-hairline);
+  display: grid;
+  place-items: center;
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  color: var(--color-ink-muted);
+}
 
 /* ---------- modal: a native <dialog> opened with showModal() (shared/js/modal.js). The browser gives the top layer,
    the focus trap and Esc. Parts: head (title + close), body (scrolls when tall), optional footer (actions at the right).
    The backdrop dims the page and blurs it a little. No shadow: the line and the backdrop set the modal apart ---------- */
-.eis-modal{flex-direction:column;inline-size:min(var(--width-500),calc(100% - var(--spacing-sm) * 2));max-inline-size:none;
-  max-block-size:calc(100% - var(--spacing-sm) * 2);margin:auto;padding:0;overflow:hidden;color:var(--color-ink);background:var(--color-surface-panel);
-  border:var(--border-width-100) solid var(--color-hairline);border-radius:var(--rounded-lg)}
-.eis-modal[open]{display:flex}
-.eis-modal--lg{inline-size:min(calc(var(--width-500) * 1.5),calc(100% - var(--spacing-sm) * 2))}
-.eis-modal::backdrop{background:color-mix(in srgb,var(--color-surface-inverse) 24%,transparent);
-  -webkit-backdrop-filter:blur(calc(var(--spacing-xs) / 2));backdrop-filter:blur(calc(var(--spacing-xs) / 2))}
+.eis-modal {
+  flex-direction: column;
+  inline-size: min(var(--width-500),calc(100% - var(--spacing-sm) * 2));
+  max-inline-size: none;
+  max-block-size: calc(100% - var(--spacing-sm) * 2);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-ink);
+  background: var(--color-surface-panel);
+  border: var(--border-width-100) solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+}
+
+.eis-modal[open] {
+  display: flex;
+}
+
+.eis-modal--lg {
+  inline-size: min(calc(var(--width-500) * 1.5),calc(100% - var(--spacing-sm) * 2));
+}
+
+.eis-modal::backdrop {
+  background: color-mix(in srgb,var(--color-surface-inverse) 24%,transparent);
+  -webkit-backdrop-filter: blur(calc(var(--spacing-xs) / 2));
+  backdrop-filter: blur(calc(var(--spacing-xs) / 2));
+}
+
 /* the page under an open modal does not scroll */
-html:has(.eis-modal[open]){overflow:hidden}
-.eis-modal__head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-sm);
-  padding:var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-sm);border-bottom:var(--border-width-100) solid var(--color-hairline);background:var(--color-surface-head)}
-.eis-modal__title{margin:0;min-inline-size:0;font-family:var(--typography-label-font-family);font-size:var(--typography-label-font-size);font-weight:var(--typography-label-font-weight);
-  letter-spacing:var(--typography-label-letter-spacing);line-height:var(--typography-label-line-height);text-transform:uppercase;color:var(--color-ink)}
+html:has(.eis-modal[open]) {
+  overflow: hidden;
+}
+
+.eis-modal__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-sm);
+  border-bottom: var(--border-width-100) solid var(--color-hairline);
+  background: var(--color-surface-head);
+}
+
+.eis-modal__title {
+  margin: 0;
+  min-inline-size: 0;
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  letter-spacing: var(--typography-label-letter-spacing);
+  line-height: var(--typography-label-line-height);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
 /* close: a square ghost button with the Lucide x, drawn by the CSS */
-.eis-modal__close{flex:none;display:grid;place-items:center;inline-size:var(--spacing-md);block-size:var(--spacing-md);
-  border:0;border-radius:var(--rounded-sm);background:transparent;color:var(--color-ink);cursor:pointer}
-.eis-modal__close::before{content:"";inline-size:var(--spacing-sm);block-size:var(--spacing-sm);background:currentColor;mask:var(--icon-x) center / contain no-repeat}
-.eis-modal__close:hover{background:var(--color-surface-hover)}
-.eis-modal__body{flex:1 1 auto;display:flex;flex-direction:column;gap:var(--spacing-sm);min-block-size:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--spacing-sm)}
-.eis-modal__footer{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--spacing-xs);
-  padding:var(--spacing-sm);border-top:var(--border-width-100) solid var(--color-hairline)}
+.eis-modal__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-md);
+  block-size: var(--spacing-md);
+  border: 0;
+  border-radius: var(--rounded-sm);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.eis-modal__close::before {
+  content: "";
+  inline-size: var(--spacing-sm);
+  block-size: var(--spacing-sm);
+  background: currentColor;
+  mask: var(--icon-x) center / contain no-repeat;
+}
+
+.eis-modal__close:hover {
+  background: var(--color-surface-hover);
+}
+
+.eis-modal__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--spacing-sm);
+}
+
+.eis-modal__footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  border-top: var(--border-width-100) solid var(--color-hairline);
+}
+
 /* open: the modal and the backdrop fade in, the modal rises a little. No motion when the user asks for less */
-@media (prefers-reduced-motion:no-preference){
-  .eis-modal[open]{transition:opacity .16s ease,translate .16s ease}
-  .eis-modal[open]::backdrop{transition:opacity .16s ease}
-  @starting-style{
-    .eis-modal[open]{opacity:0;translate:0 var(--spacing-xs)}
-    .eis-modal[open]::backdrop{opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+  .eis-modal[open] {
+    transition: opacity .16s ease,translate .16s ease;
+  }
+
+  .eis-modal[open]::backdrop {
+    transition: opacity .16s ease;
+  }
+
+  @starting-style {
+    .eis-modal[open] {
+      opacity: 0;
+      translate: 0 var(--spacing-xs);
+    }
+
+    .eis-modal[open]::backdrop {
+      opacity: 0;
+    }
   }
 }
 
 /* ---------- icon: a Lucide SVG (shared/js/icons.js), drawn in the text colour ---------- */
-.eis-icon{display:inline-block;flex:none;inline-size:var(--spacing-sm);block-size:var(--spacing-sm);vertical-align:middle;
-  stroke:currentColor;stroke-width:2;fill:none}
+.eis-icon {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--spacing-sm);
+  block-size: var(--spacing-sm);
+  vertical-align: middle;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}

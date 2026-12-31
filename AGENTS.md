@@ -46,6 +46,7 @@ docs/
 scripts/build-tokens.py  validates the tokens of every scope, generates each tokens.css and shared/css/helpers.css
 scripts/check-css.py     checks that scopes never use each other's classes or variables, and that pages use no eis-* class missing from src/ and follow the panel structure
 scripts/build-icons.py   writes src/shared/css/icons.css from pinned lucide-static (--check: fail if stale). Needs the network
+scripts/format-css.py    writes the hand-written CSS of src/ in the readable format (--check: fail if a file of src/, generated or not, is not in it)
 scripts/build-css.py     bundles each scope entry into dist/eis-<scope>.min.css (--check: fail if stale)
 scripts/build-llms.py    copies the manual rules into llms.txt and generates llms-full.txt (--check: fail if stale)
 scripts/check-design.py  checks that DESIGN.md agrees with the tokens and the CSS: names, values, references, components, sections
@@ -59,7 +60,7 @@ A project needs `src/shared/` and one scope. `site/` and `docs/` document the sy
 1. Token: edit the `.tokens.json` file of `shared` or of one scope. Run `python3 scripts/build-tokens.py`. If it fails, do not use the result.
    A token of the groups `color`, `spacing`, `rounded` and `typography` has the same name in `DESIGN.md` (`docs/tokens.md` §3b). Make the same change in `DESIGN.md`, then run `python3 scripts/check-design.py`. Do the same when you add or change an element that `DESIGN.md` describes.
 2. Element: change it in `src/shared/css/elements.css`, show it on `elements.html` and document it in `docs/manual/elements.md`. Scope component: change it in `src/<scope>/css/components.css` and list it in `docs/manual/layout.md` §7. Then run `python3 scripts/check-css.py`.
-   After every change in `src/` (tokens or CSS), run `python3 scripts/build-css.py` and commit `dist/` with the change. Never edit `dist/` by hand.
+   After every change in `src/` (tokens or CSS), run `python3 scripts/format-css.py`, then `python3 scripts/build-css.py`, and commit `dist/` with the change. Never edit `dist/` by hand.
    Before a release tag, set the new version in `index.html` (hero index, brand, footer), in the `site/` pages, in `README.md` and in this file. Then run `python3 scripts/build-css.py --check`, `python3 scripts/build-llms.py --check` and `python3 scripts/build-icons.py --check`. The tag must contain an up-to-date `dist/`, `llms-full.txt` and `icons.css`.
    Icon the CSS draws for an element (disclosure marker, done check, sidebar arrow): add its Lucide name to `ICONS` in `scripts/build-icons.py`, run it, then `build-css.py`. Content icons use `<i data-lucide>` (`docs/manual/elements.md`, "Icons").
 3. New example: put it in `site/examples/<kind>/`. Add a card on `examples.html` with a 1440×900 PNG screenshot next to the page (`<name>.png`), never a live iframe.
@@ -86,6 +87,8 @@ These principles apply to a project that uses eis-ds and to work in this reposit
 - Every class of the system starts with `eis-`. Scope classes start with `eis-<scope>-` and live only in that scope. Scopes never use each other.
 - An `eis-*` class MUST exist in `src/**/*.css`. A class that lives only in the `<style>` of a page in `site/` or `index.html` (a documentation frame: swatch, specimen, demo row) starts with `doc-`. If two pages need it, or it is a real element, move it into `src/`. `scripts/check-css.py` fails on an `eis-*` class that is not in `src/`.
 - No raw values in CSS. All values come from the tokens.
+- The CSS in `src/` is for people: one selector per line in a selector list, `{` on the line of the last selector, one declaration per line with an indent of 2 spaces, `}` on its own line, one blank line between blocks. The content of an at-rule (`@media`) has one more indent. Comments stay in place. `scripts/format-css.py` writes this format and changes whitespace only. A generator writes it too: change the generator, never the generated file.
+- The CSS in `dist/` is for browsers: `scripts/build-css.py` minifies `src/`. Python standard library only: no npm, no external formatter.
 - A piece does not restyle a basic element. If it needs a change, change the element in the system.
 - A variant changes colour only. A size (`--sm`, `--lg`) changes size only, from the spacing and type tokens.
 - Examples use fictional data only.

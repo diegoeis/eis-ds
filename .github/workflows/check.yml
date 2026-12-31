@@ -27,6 +27,9 @@ jobs:
           git diff --exit-code -- 'src/*/css/tokens.css' src/shared/css/helpers.css || {
             echo "::error::tokens.css or helpers.css is not up to date. Run: python3 scripts/build-tokens.py"; exit 1; }
 
+      - name: The CSS in src/ is in the readable format
+        run: python3 scripts/format-css.py --check
+
       - name: Scopes stay isolated and pages use only eis-* classes from src/
         run: python3 scripts/check-css.py
 

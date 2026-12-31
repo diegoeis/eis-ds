@@ -8,8 +8,25 @@ Every basic element: when to use it, the HTML to copy, variants, and what is for
 - Every class starts with `eis-`. Naming: block `eis-panel`, part `eis-panel__head`, variant `eis-chip--accent`, state `eis-is-accent`.
 - A **variant changes colour only** (through the local `--bg`, `--fg`, `--bd`, `--glow`). Never size, padding, radius, structure or behaviour.
 - A **size** (`--sm`, `--lg`) changes size only: height, padding, gap and font size, all from the spacing and type tokens. Never colour. Combine one size with any variant. No size class = medium.
+- A **modifier** (a variant or a size) can stand alone. It takes the style of its block and adds the change. See "Modifiers" below.
 - A piece MUST NOT restyle an element from `elements.css`. If it needs something different, change the element in the system (and on `elements.html`).
 - Every control is keyboard-reachable and has a visible focus (`:focus-visible`, 2px `--color-ink` outline — already global).
+
+### Modifiers
+
+A modifier of a block (`eis-chip--outline`, `eis-button--primary`, `eis-modal--lg`, `eis-web-hero--article`) can stand alone. It takes the style of the block and adds its change. These two chips are the same:
+
+```html
+<span class="eis-chip eis-chip--outline">Draft</span>
+<span class="eis-chip--outline">Draft</span>
+```
+
+- Both forms are correct. Use the short form or the full form. Combine modifiers in the same way: `eis-button--ghost eis-button--sm` is a small ghost button.
+- Only the modifiers of a block do this. A part (`eis-chip__remove`, `eis-panel__body`) and a modifier of a part (`eis-metrics__cell--accent`) never take the style of the block.
+- Exception: `eis-app-agenda--personal` and `eis-app-agenda--now` go on a row (`<li>`) of the agenda, not on the list. Alone, they do not make an agenda.
+- Separate the classes with spaces. A tab or a line break between two classes can stop a modifier from taking the style of its block.
+- In the CSS of your project, select a block that has modifiers with `:is(.eis-x, [class^="eis-x--"], [class*=" eis-x--"])`, not with `.eis-x`. `.eis-x` does not find a modifier that stands alone. Example: `.my-card :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) { margin: 0; }`. Write `.eis-x--y` to select one modifier.
+- In eis-ds, every selector of a block that has modifiers uses this pattern. `scripts/check-css.py` fails on a selector with `.eis-x` alone.
 
 ---
 

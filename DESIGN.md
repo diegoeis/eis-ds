@@ -738,7 +738,7 @@ Motion is almost absent. A control changes colour in a tenth of a second. Only t
 
 ## Components
 
-Each component below is a class of the system. Use the class with native HTML. Do not restyle it in page CSS. A variant changes colour only. A size (`--sm`, `--lg`) changes size only. The HTML to copy is in `@docs/manual/elements.md` (shared elements) and `@docs/manual/layout.md` (web and app components).
+Each component below is a class of the system. Use the class with native HTML. Do not restyle it in page CSS. A variant changes colour only. A size (`--sm`, `--lg`) changes size only. A modifier can stand alone: `class="eis-chip--outline"` is the same as `class="eis-chip eis-chip--outline"`, and both are correct. The modifier takes the style of its block and adds its change. A part (`eis-chip__remove`) never takes the style of its block. To select a block in project CSS, write `:is(.eis-x, [class^="eis-x--"], [class*=" eis-x--"])`: `.eis-x` does not find a modifier that stands alone. Separate classes with spaces. The HTML to copy is in `@docs/manual/elements.md` (shared elements) and `@docs/manual/layout.md` (web and app components).
 
 ### Buttons
 

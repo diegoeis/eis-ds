@@ -44,7 +44,7 @@ docs/
   tokens.md              token format
   visual-guidance/       reference only: direction, Pinterest links, decisions
 scripts/build-tokens.py  validates the tokens of every scope, generates each tokens.css and shared/css/helpers.css
-scripts/check-css.py     checks that scopes never use each other's classes or variables, and that pages use no eis-* class missing from src/ and follow the panel structure
+scripts/check-css.py     checks that scopes never use each other's classes or variables, and that pages use no eis-* class missing from src/ and follow the panel structure, and that a block with modifiers is selected with the modifier pattern
 scripts/build-icons.py   writes src/shared/css/icons.css from pinned lucide-static (--check: fail if stale). Needs the network
 scripts/format-css.py    writes the hand-written CSS of src/ in the readable format (--check: fail if a file of src/, generated or not, is not in it)
 scripts/build-css.py     bundles each scope entry into dist/eis-<scope>.min.css (--check: fail if stale)

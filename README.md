@@ -77,7 +77,7 @@ Tokens are the source of truth, in `src/<scope>/tokens/*.tokens.json`. Never edi
 
 ```sh
 python3 scripts/build-tokens.py   # validate the tokens of every scope and write each tokens.css
-python3 scripts/check-css.py      # check that scopes never use each other's classes or variables, and that pages use no eis-* class missing from src/
+python3 scripts/check-css.py      # check that scopes never use each other's classes or variables, that pages use no eis-* class missing from src/, and that a block with modifiers is selected with the modifier pattern
 python3 scripts/format-css.py     # write the CSS of src/ in the readable format (one declaration per line). Run it after every CSS change
 python3 scripts/build-css.py      # write dist/eis-<scope>.min.css. Run it after every CSS change and commit dist/
 python3 scripts/build-llms.py     # copy the manual rules into llms.txt and write llms-full.txt. Run it after every change in docs/manual/ or llms.txt

@@ -26,6 +26,8 @@
     if (dialog && dialog.open) dialog.close();
     return dialog;
   }
+  // the modal class, or one of its modifiers used alone (<dialog class="eis-modal--lg">): elements.md, "Modifiers"
+  var MODAL = ':is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])';
   var down = null;
   document.addEventListener("pointerdown", function (e) { down = e.target; });
   document.addEventListener("click", function (e) {
@@ -35,7 +37,7 @@
     var closer = t.closest && t.closest("[data-eis-modal-close]");
     if (closer) { close(closer.closest("dialog")); return; }
     // the dialog box has no padding: a click whose target is the dialog itself lands on the backdrop
-    if (t.tagName === "DIALOG" && t.open && t.classList.contains("eis-modal") && down === t) close(t);
+    if (t.tagName === "DIALOG" && t.open && t.matches(MODAL) && down === t) close(t);
   });
   window.EisModal = { open: open, close: close };
 })();

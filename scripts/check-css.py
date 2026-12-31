@@ -7,10 +7,16 @@ Scopes are the folders in src/ that have a tokens/<scope>.resolver.json, plus sh
 - <scope>/css/components.css: every selector starts with .eis-<scope>-, and it uses no
   selector or variable from another scope. So a scope cannot restyle bare HTML, a shared
   element or another scope.
+- All of src/: a modifier can be used alone (eis-chip--outline is eis-chip plus the
+  variation). So every selector of a block that has modifiers takes the block in the
+  modifier pattern :is(.eis-x, [class^="eis-x--"], [class*=" eis-x--"]), never .eis-x alone.
+  The pattern counts as .eis-x for the other checks. ROW_MODIFIERS lists the blocks whose
+  modifiers go on a row of the block, not on the block: they keep .eis-x.
 - index.html and site/**/*.html: every eis-* class in a class attribute or in a page
   <style> selector exists in src/**/*.css. A page frame class uses the doc- prefix.
   Script blocks are skipped, so class strings that JS builds are not checked.
-- The same pages: every .eis-panel holds only its parts (head first, body, footer last)
+- The same pages: a modifier used alone counts as its block (eis-button--primary is an
+  eis-button). Every .eis-panel holds only its parts (head first, body, footer last)
   or a panel part (PANEL_CONTENT). No eis-panel__body inside another one. A panel that is
   a list (ul/ol, eis-list), an eis-form or a doc- frame holds rows or fields instead.
 
@@ -32,18 +38,71 @@ def scopes() -> list[str]:
                   if p.name != "shared" and (p / "tokens" / f"{p.name}.resolver.json").exists())
 
 
+# A modifier used alone takes the style of its block (docs/manual/elements.md, "Modifiers").
+# The selector of the block: :is(.eis-x, [class^="eis-x--"], [class*=" eis-x--"]). It can also
+# sit in a longer :is() list: :is(label, .eis-x, [class^="eis-x--"], [class*=" eis-x--"]).
+INHERIT = re.compile(r'\.(eis-[\w-]+), \[class\^="\1--"\], \[class\*=" \1--"\]')
+# Blocks whose modifiers go on a row of the block (<li class="eis-app-agenda--now">), not on the
+# block itself. A modifier of these alone is not the block, so their selectors keep .eis-x.
+ROW_MODIFIERS = {"eis-app-agenda"}
+
+
+def collapse_inherit(css: str) -> str:
+    """Write each modifier pattern as its block class, for the checks that read class names."""
+    css = INHERIT.sub(r".\1", css)
+    return re.sub(r":is\((\.eis-[\w-]+)\)", r"\1", css)
+
+
+def modified_blocks() -> set[str]:
+    """The blocks that have a modifier (.eis-x--y) in src/**/*.css, less ROW_MODIFIERS."""
+    found = set()
+    for path in SRC.rglob("*.css"):
+        css = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
+        found |= {c for c in re.findall(r"\.(eis-[\w-]+?)--[\w-]+", css) if "__" not in c}
+    return found - ROW_MODIFIERS
+
+
+def check_inherit(css: str, blocks: set[str]) -> list[str]:
+    """A block with modifiers is always selected with the modifier pattern, never with .eis-x alone."""
+    bad = []
+    rest = INHERIT.sub("", css)
+    for m in sorted(set(re.findall(r'\[class[\^*]="\s?(eis-[\w-]+?)--"\]', rest))):
+        bad.append(f"modifier pattern not complete for {m}: write "
+                   f':is(.{m}, [class^="{m}--"], [class*=" {m}--"])')
+    for b in sorted(blocks):
+        if re.search(rf"\.{re.escape(b)}(?![\w-])", rest):
+            bad.append(f".{b} alone: a modifier used alone loses this style. Write "
+                       f':is(.{b}, [class^="{b}--"], [class*=" {b}--"])')
+    return bad
+
+
+def split_top(sel: str) -> list[str]:
+    """Split a selector list at the commas outside parentheses and brackets."""
+    out, buf, depth = [], "", 0
+    for c in sel:
+        depth += c in "(["
+        depth -= c in ")]"
+        if c == "," and depth == 0:
+            out.append(buf.strip())
+            buf = ""
+        else:
+            buf += c
+    return out + [buf.strip()]
+
+
 def selectors(css: str) -> list[str]:
     found = []
     for raw in re.findall(r"([^{}]+)\{", css):
         sel = raw.strip()
         if not sel.startswith("@"):
-            found += [s.strip() for s in sel.split(",")]
+            found += split_top(sel)
     return found
 
 
-def check(path: Path, own: str | None, all_scopes: list[str]) -> list[str]:
+def check(path: Path, own: str | None, all_scopes: list[str], blocks: set[str]) -> list[str]:
     css = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
-    bad = []
+    bad = check_inherit(css, blocks)
+    css = collapse_inherit(css)
     for s in (x for x in all_scopes if x != own):
         if re.search(rf"\.eis-{s}-", css):
             bad.append(f"uses classes of scope '{s}' (.eis-{s}-)")
@@ -113,6 +172,7 @@ class PanelCheck(HTMLParser):
         if self.skip:
             return
         cls = set((dict(attrs).get("class") or "").split())
+        cls |= {c.split("--")[0] for c in cls if "--" in c and "__" not in c}  # a modifier alone is its block
         if self.stack:
             ptag, pcls = self.stack[-1]
             self.kids[-1].append(cls)
@@ -176,8 +236,9 @@ def main() -> int:
     failed = False
     files = [(p, None) for p in sorted((SRC / "shared" / "css").glob("*.css")) if p.name != "tokens.css"]
     files += [(SRC / s / "css" / "components.css", s) for s in names if (SRC / s / "css" / "components.css").exists()]
+    blocks = modified_blocks()
     for path, own in files:
-        failed |= report(path.relative_to(ROOT), check(path, own, names))
+        failed |= report(path.relative_to(ROOT), check(path, own, names, blocks))
     defined = defined_classes()
     for path in [ROOT / "index.html", *sorted((ROOT / "site").rglob("*.html"))]:
         failed |= report(path.relative_to(ROOT), check_page(path, defined) + check_panels(path))

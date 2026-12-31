@@ -13,7 +13,7 @@
 .eis-web-cards,
 .eis-web-principles,
 .eis-web-steps,
-.eis-web-post-list,
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]),
 .eis-web-post__tags {
   list-style: none;
   padding-inline-start: 0;
@@ -325,7 +325,7 @@
   justify-self: end;
 }
 
-.eis-web-hero {
+:is(.eis-web-hero, [class^="eis-web-hero--"], [class*=" eis-web-hero--"]) {
   padding-top: var(--spacing-lg);
   position: relative;
 }
@@ -339,7 +339,7 @@
   letter-spacing: var(--font-letter-spacing-tight);
 }
 
-.eis-web-hero h1 {
+:is(.eis-web-hero, [class^="eis-web-hero--"], [class*=" eis-web-hero--"]) h1 {
   grid-column: 1 / span 12;
   font-weight: var(--font-weight-light);
   font-size: clamp(var(--font-size-700),9vw,var(--web-font-size-hero));
@@ -393,12 +393,12 @@
 }
 
 /* hero title as a link (a blog home shows the latest post): ink, no underline, accent ink on hover */
-.eis-web-hero h1 a {
+:is(.eis-web-hero, [class^="eis-web-hero--"], [class*=" eis-web-hero--"]) h1 a {
   text-decoration: none;
   color: var(--color-ink);
 }
 
-.eis-web-hero h1 a:hover {
+:is(.eis-web-hero, [class^="eis-web-hero--"], [class*=" eis-web-hero--"]) h1 a:hover {
   color: var(--color-accent-ink);
 }
 
@@ -675,43 +675,43 @@
 /* list of posts: rows split by a hairline, on the 12-column grid. Index | date | title + excerpt | tags and chips.
    The whole row is the link: the title link stretches over the row (::after), so there is one <a> per row and no
    nested links. On row hover the title takes the accent ink */
-.eis-web-post-list {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) {
   border-top: var(--border-width-100) solid var(--color-hairline);
 }
 
-.eis-web-post-list > li {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) > li {
   position: relative;
   border-bottom: var(--border-width-100) solid var(--color-hairline);
   padding-block: var(--spacing-md);
 }
 
-.eis-web-post-list .eis-web-post__title a::after {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__title a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.eis-web-post-list > li:hover .eis-web-post__title a {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) > li:hover .eis-web-post__title a {
   color: var(--color-accent-ink);
 }
 
-.eis-web-post-list .eis-web-post {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post {
   grid-template-columns: repeat(12,minmax(0,1fr));
   column-gap: var(--spacing-sm);
   align-items: baseline;
 }
 
-.eis-web-post-list .eis-web-post__index {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__index {
   grid-column: 1;
   grid-row: 1;
 }
 
-.eis-web-post-list .eis-web-post__date {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__date {
   grid-column: 2 / span 2;
   grid-row: 1;
 }
 
-.eis-web-post-list .eis-web-post__title {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__title {
   grid-column: 4 / span 6;
   grid-row: 1;
   font-weight: var(--font-weight-light);
@@ -719,11 +719,11 @@
   letter-spacing: var(--font-letter-spacing-tight);
 }
 
-.eis-web-post-list .eis-web-post__excerpt {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__excerpt {
   grid-column: 4 / span 5;
 }
 
-.eis-web-post-list .eis-web-post__meta {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__meta {
   grid-column: 10 / span 3;
   grid-row: 1 / span 2;
   align-self: start;
@@ -732,12 +732,12 @@
   text-align: right;
 }
 
-.eis-web-post-list .eis-web-post__tags {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__tags {
   flex-direction: column;
   align-items: flex-end;
 }
 
-.eis-web-post-list .eis-web-post__tags li + li::before {
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__tags li + li::before {
   content: none;
 }
 
@@ -932,7 +932,7 @@
   color: var(--color-ink-muted);
 }
 
-.eis-web-card__body>.eis-chip {
+.eis-web-card__body>:is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
   justify-self: start;
   margin-top: var(--spacing-xs);
 }
@@ -1262,7 +1262,7 @@
     grid-column: span 6;
   }
 
-  .eis-web-hero h1,
+  :is(.eis-web-hero, [class^="eis-web-hero--"], [class*=" eis-web-hero--"]) h1,
   .eis-web-hero__meta,
   .eis-web-hero__lead,
   .eis-web-hero__sub,
@@ -1309,17 +1309,17 @@
     grid-column: 1 / -1;
   }
 
-  .eis-web-post-list .eis-web-post__date {
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__date {
     grid-column: 2 / span 3;
   }
 
-  .eis-web-post-list .eis-web-post__title,
-  .eis-web-post-list .eis-web-post__excerpt {
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__title,
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__excerpt {
     grid-column: 2 / -1;
     grid-row: auto;
   }
 
-  .eis-web-post-list .eis-web-post__meta {
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__meta {
     grid-column: 2 / -1;
     grid-row: auto;
     flex-direction: row;
@@ -1327,12 +1327,12 @@
     text-align: left;
   }
 
-  .eis-web-post-list .eis-web-post__tags {
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__tags {
     flex-direction: row;
     align-items: baseline;
   }
 
-  .eis-web-post-list .eis-web-post__tags li + li::before {
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__tags li + li::before {
     content: "·";
   }
 }
@@ -1396,15 +1396,15 @@
     font-size: var(--font-size-200);
   }
 
-  .eis-web-post-list .eis-web-post {
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post {
     grid-template-columns: var(--spacing-lg) minmax(0,1fr);
   }
 
-  .eis-web-post-list .eis-web-post__date {
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__date {
     grid-column: 2;
   }
 
-  .eis-web-post-list > li {
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) > li {
     padding-block: var(--spacing-sm);
   }
 }
@@ -1414,7 +1414,7 @@
     display: none;
   }
 
-  .eis-web-hero__actions .eis-button {
+  .eis-web-hero__actions :is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]) {
     flex: 1 1 100%;
     justify-content: center;
   }

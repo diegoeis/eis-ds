@@ -411,7 +411,7 @@
   flex-wrap: wrap;
 }
 
-.eis-app-grid {
+:is(.eis-app-grid, [class^="eis-app-grid--"], [class*=" eis-app-grid--"]) {
   display: grid;
   gap: var(--spacing-sm);
 }
@@ -576,7 +576,7 @@
 }
 
 .eis-app-task-table.eis-table label,
-.eis-app-task-title {
+:is(.eis-app-task-title, [class^="eis-app-task-title--"], [class*=" eis-app-task-title--"]) {
   display: block;
   line-height: 20px;
 }
@@ -586,20 +586,20 @@
 }
 
 /* chips sit in the title line, before the text (a space) or at its end (a no-break space). Inline, not inline-flex: an atomic chip wraps alone, an inline one wraps with the last word */
-.eis-app-task-table.eis-table label .eis-chip,
-.eis-app-task-title .eis-chip {
+.eis-app-task-table.eis-table label :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]),
+:is(.eis-app-task-title, [class^="eis-app-task-title--"], [class*=" eis-app-task-title--"]) :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
   display: inline;
   vertical-align: baseline;
 }
 
 /* a struck title (done, cancelled) keeps its chips atomic: the line-through never crosses an atomic box */
-.eis-app-task-title--cancelled .eis-chip,
-.eis-app-task-table.eis-table tr:has(.eis-checkbox:checked) :is(label,.eis-app-task-title) .eis-chip {
+.eis-app-task-title--cancelled :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]),
+.eis-app-task-table.eis-table tr:has(.eis-checkbox:checked) :is(label, .eis-app-task-title, [class^="eis-app-task-title--"], [class*=" eis-app-task-title--"]) :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
   display: inline-flex;
   vertical-align: text-bottom;
 }
 
-.eis-app-task-table.eis-table tr:has(.eis-checkbox:checked) :is(label,.eis-app-task-title) {
+.eis-app-task-table.eis-table tr:has(.eis-checkbox:checked) :is(label, .eis-app-task-title, [class^="eis-app-task-title--"], [class*=" eis-app-task-title--"]) {
   color: var(--color-ink-muted);
   text-decoration: line-through;
 }
@@ -788,7 +788,7 @@
   gap: var(--spacing-xs) var(--spacing-sm);
 }
 
-.eis-app-topics .eis-chip {
+.eis-app-topics :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
   justify-self: start;
   grid-column: 2;
 }
@@ -947,14 +947,14 @@
 }
 
 /* title edited in place: the field takes the title's room on the same line, after the number */
-.eis-app-message__head > .eis-panel__title:has(> .eis-field) {
+.eis-app-message__head > .eis-panel__title:has(> :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"])) {
   flex: 1;
   display: flex;
   align-items: center;
   gap: var(--spacing-xs);
 }
 
-.eis-app-message__head > .eis-panel__title > .eis-field {
+.eis-app-message__head > .eis-panel__title > :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
   flex: 1;
 }
 
@@ -1096,7 +1096,7 @@
   display: inline-flex;
 }
 
-.eis-app-message .eis-panel__footer {
+:is(.eis-app-message, [class^="eis-app-message--"], [class*=" eis-app-message--"]) .eis-panel__footer {
   position: relative;
 }
 
@@ -1135,7 +1135,7 @@
 
 /* ---------- settings forms ---------- */
 /* row: fields side by side, as many as fit; text: a short explanation; inline: a field and its buttons on one line */
-.eis-app-form-row {
+:is(.eis-app-form-row, [class^="eis-app-form-row--"], [class*=" eis-app-form-row--"]) {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm);
@@ -1152,13 +1152,13 @@
    else the row's default (--app-size-form-field; in a filter bar --app-size-filter-field, -filter-search).
    Fields share the free room and grow with it, up to --width-400. A field wraps only when it no longer fits;
    a wrapped field starts at the left. eis-width-fit: the field keeps the content's width and does not grow */
-.eis-app-add-bar > .eis-field,
-.eis-app-form-row:not(.eis-app-form-row--2) > * {
+.eis-app-add-bar > :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]),
+:is(.eis-app-form-row, [class^="eis-app-form-row--"], [class*=" eis-app-form-row--"]):not(.eis-app-form-row--2) > * {
   flex: 1 1 var(--basis,var(--app-size-form-field));
   min-inline-size: min(var(--basis,var(--app-size-form-field)),100%);
 }
 
-.eis-app-filters__fields > .eis-field {
+.eis-app-filters__fields > :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
   flex: 1 1 var(--basis,var(--app-size-filter-field));
   min-inline-size: min(var(--basis,var(--app-size-filter-field)),100%);
   inline-size: var(--basis,var(--app-size-filter-field));
@@ -1171,7 +1171,7 @@
 }
 
 .eis-app-add-bar > .eis-width-fit,
-.eis-app-form-row > .eis-width-fit,
+:is(.eis-app-form-row, [class^="eis-app-form-row--"], [class*=" eis-app-form-row--"]) > .eis-width-fit,
 .eis-app-filters__fields > .eis-width-fit {
   flex: 0 0 auto;
   min-inline-size: auto;
@@ -1179,14 +1179,14 @@
 
 /* a field grows up to --width-400 (or up to its base, when the base is wider), so one field never stretches
    across the whole row. eis-grow: the main field of the row grows with a larger weight and has no limit */
-.eis-app-add-bar > .eis-field,
-.eis-app-form-row:not(.eis-app-form-row--2) > .eis-field,
-.eis-app-filters__fields > .eis-field {
+.eis-app-add-bar > :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]),
+:is(.eis-app-form-row, [class^="eis-app-form-row--"], [class*=" eis-app-form-row--"]):not(.eis-app-form-row--2) > :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]),
+.eis-app-filters__fields > :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
   max-inline-size: min(max(var(--basis,var(--width-400)),var(--width-400)),100%);
 }
 
 .eis-app-add-bar > .eis-grow,
-.eis-app-form-row:not(.eis-app-form-row--2) > .eis-grow,
+:is(.eis-app-form-row, [class^="eis-app-form-row--"], [class*=" eis-app-form-row--"]):not(.eis-app-form-row--2) > .eis-grow,
 .eis-app-filters__fields > .eis-grow {
   flex-grow: 3;
   max-inline-size: 100%;
@@ -1442,12 +1442,12 @@
     text-align: center;
   }
 
-  .eis-app-toolbar .eis-button {
+  .eis-app-toolbar :is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]) {
     flex: 1;
   }
 
   .eis-app-filters__fields,
-  .eis-app-filters__fields > .eis-field {
+  .eis-app-filters__fields > :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
     inline-size: 100%;
   }
 

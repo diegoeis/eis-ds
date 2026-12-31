@@ -124,7 +124,7 @@
 }
 
 /* ---------- button: rectangle, uppercase mono. Acts. ---------- */
-.eis-button {
+:is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]) {
   --bg: var(--color-surface-raised);
   --fg: var(--color-ink);
   --bd: var(--color-hairline);
@@ -153,7 +153,7 @@
   transition: background-color .12s linear,border-color .12s linear,box-shadow .12s linear;
 }
 
-.eis-button:hover {
+:is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]):hover {
   background: var(--bg-hover);
   border-color: var(--bd-hover);
   box-shadow: 0 0 0 3px color-mix(in srgb,var(--glow) 28%,transparent),0 4px 15px color-mix(in srgb,var(--glow) 64%,transparent);
@@ -243,12 +243,12 @@
   min-width: calc(var(--spacing-md) * 1.5);
 }
 
-.eis-button:disabled {
+:is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]):disabled {
   opacity: .4;
   cursor: not-allowed;
 }
 
-.eis-button:disabled:hover {
+:is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]):disabled:hover {
   background: var(--bg);
   border-color: var(--bd);
   box-shadow: none;
@@ -261,7 +261,7 @@
 /* ---------- chip: pill, sentence case. Describes a state, a category or a code. It never acts.
    A <span> chip has the default cursor and no hover. A chip can also be a link (<a>, it goes to a page) or a
    <button> that opens a modal or a menu: see "clickable chip" below. --*-hover are the colours of that state ---------- */
-.eis-chip {
+:is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
   --bg: var(--color-canvas);
   --fg: var(--color-ink-muted);
   --bd: transparent;
@@ -355,13 +355,13 @@
   --hue: var(--color-category-lilac);
 }
 
-.eis-chip:is(.eis-chip--pink,.eis-chip--terracotta,.eis-chip--yellow,.eis-chip--green,.eis-chip--aqua,.eis-chip--blue,.eis-chip--lilac) {
+:is(.eis-chip--pink,.eis-chip--terracotta,.eis-chip--yellow,.eis-chip--green,.eis-chip--aqua,.eis-chip--blue,.eis-chip--lilac) {
   --bg: var(--hue);
   --fg: var(--color-ink);
   --bg-hover: var(--bg);
 }
 
-.eis-chip.eis-chip--pastel {
+.eis-chip--pastel {
   --bg: color-mix(in srgb,var(--hue) calc(var(--color-pastel) * 100%),var(--color-white));
 }
 
@@ -384,19 +384,19 @@
    Hover: the line turns ink and the text ink, on --color-surface-hover for the neutral chips and on a lighter fill for
    the solid, accent and success chips (hue, pastel and hatch keep their fill). Pressed: the ink line doubles.
    Focus: the base ring. Measured in visual-guidance.md (2026-12-29). Inside eis-web-inverse it takes the dark roles */
-:is(a,button).eis-chip {
+:is(a,button):is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
   cursor: pointer;
   text-decoration: none;
   transition: background-color .12s linear,border-color .12s linear,color .12s linear;
 }
 
-:is(a,button).eis-chip:hover {
+:is(a,button):is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]):hover {
   background: var(--bg-hover);
   border-color: var(--bd-hover);
   color: var(--fg-hover);
 }
 
-:is(a,button).eis-chip:active {
+:is(a,button):is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]):active {
   outline: var(--border-width-100) solid var(--bd-hover);
   outline-offset: 0;
 }
@@ -435,7 +435,7 @@
 }
 
 /* ---------- form fields ---------- */
-.eis-field {
+:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
@@ -443,17 +443,17 @@
 }
 
 /* a fieldset field (a group of options) has no border. The reset clears its padding and margin, min-width:0 its min-inline-size */
-fieldset.eis-field {
+fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
   border: 0;
 }
 
 /* a float takes the legend out of its special place, so it becomes a flex item and keeps the same gap as a label */
-fieldset.eis-field > legend {
+fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend {
   float: left;
 }
 
-.eis-field > label,
-.eis-field > legend {
+:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > label,
+:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend {
   font-family: var(--typography-label-font-family);
   font-size: var(--typography-label-font-size);
   font-weight: var(--typography-label-font-weight);
@@ -580,7 +580,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   display: contents;
 }
 
-.eis-multiselect__chips .eis-chip {
+.eis-multiselect__chips :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
   max-inline-size: 100%;
 }
 
@@ -1231,7 +1231,7 @@ hr {
 /* ---------- modal: a native <dialog> opened with showModal() (shared/js/modal.js). The browser gives the top layer,
    the focus trap and Esc. Parts: head (title + close), body (scrolls when tall), optional footer (actions at the right).
    The backdrop dims the page and blurs it a little. No shadow: the line and the backdrop set the modal apart ---------- */
-.eis-modal {
+:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"]) {
   flex-direction: column;
   inline-size: min(var(--width-500),calc(100% - var(--spacing-sm) * 2));
   max-inline-size: none;
@@ -1245,7 +1245,7 @@ hr {
   border-radius: var(--rounded-lg);
 }
 
-.eis-modal[open] {
+:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {
   display: flex;
 }
 
@@ -1253,14 +1253,14 @@ hr {
   inline-size: min(calc(var(--width-500) * 1.5),calc(100% - var(--spacing-sm) * 2));
 }
 
-.eis-modal::backdrop {
+:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])::backdrop {
   background: color-mix(in srgb,var(--color-surface-inverse) 24%,transparent);
   -webkit-backdrop-filter: blur(calc(var(--spacing-xs) / 2));
   backdrop-filter: blur(calc(var(--spacing-xs) / 2));
 }
 
 /* the page under an open modal does not scroll */
-html:has(.eis-modal[open]) {
+html:has(:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]) {
   overflow: hidden;
 }
 
@@ -1336,21 +1336,21 @@ html:has(.eis-modal[open]) {
 
 /* open: the modal and the backdrop fade in, the modal rises a little. No motion when the user asks for less */
 @media (prefers-reduced-motion:no-preference) {
-  .eis-modal[open] {
+  :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {
     transition: opacity .16s ease,translate .16s ease;
   }
 
-  .eis-modal[open]::backdrop {
+  :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]::backdrop {
     transition: opacity .16s ease;
   }
 
   @starting-style {
-    .eis-modal[open] {
+    :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {
       opacity: 0;
       translate: 0 var(--spacing-xs);
     }
 
-    .eis-modal[open]::backdrop {
+    :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]::backdrop {
       opacity: 0;
     }
   }

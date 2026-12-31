@@ -435,7 +435,9 @@
 }
 
 /* ---------- form fields ---------- */
-:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
+/* a fieldset with no class is a field: it takes every rule of eis-field */
+:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]),
+fieldset:not([class]) {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
@@ -443,17 +445,21 @@
 }
 
 /* a fieldset field (a group of options) has no border. The reset clears its padding and margin, min-width:0 its min-inline-size */
+fieldset:not([class]),
 fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
   border: 0;
 }
 
 /* a float takes the legend out of its special place, so it becomes a flex item and keeps the same gap as a label */
+fieldset:not([class]) > legend,
 fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend {
   float: left;
 }
 
 :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > label,
-:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend {
+:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend,
+fieldset:not([class]) > label,
+fieldset:not([class]) > legend {
   font-family: var(--typography-label-font-family);
   font-size: var(--typography-label-font-size);
   font-weight: var(--typography-label-font-weight);
@@ -462,15 +468,17 @@ fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legen
   color: var(--color-ink);
 }
 
-.eis-field__hint {
+.eis-field__hint,
+.eis-field__error {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-200);
+}
+
+.eis-field__hint {
   color: var(--color-ink-muted);
 }
 
 .eis-field__error {
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-200);
   color: var(--color-accent-ink);
 }
 
@@ -1078,6 +1086,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
 
 .eis-list > li > .eis-grow > :is(h4,h5,h6) ~ fieldset {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: var(--spacing-xs) var(--spacing-md);
   margin-top: var(--spacing-xs);

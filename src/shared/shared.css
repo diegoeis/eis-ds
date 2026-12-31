@@ -1,5 +1,5 @@
 /* eis-ds · shared/shared.css
-   One entry point for everything shared: fonts, tokens, base and elements.
+   One entry point for everything shared: fonts, tokens, base, elements and helpers.
    A scope entry (web/web.css, app/app.css) imports this file, so a page links only
    the scope entry. Link this file directly only for a page without a scope. */
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap");
@@ -7,3 +7,4 @@
 @import url("css/icons.css");
 @import url("css/base.css");
 @import url("css/elements.css");
+@import url("css/helpers.css");

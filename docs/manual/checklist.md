@@ -12,6 +12,7 @@ Run this before calling a piece, element or token done. Every box must be true.
 - [ ] Does not restyle any element from `elements.css`.
 - [ ] Every class of the system starts with `eis-`. Every `eis-*` class on the page exists in eis-ds. Classes of your own page CSS use your own prefix (`doc-` on the pages of this repository).
 - [ ] Variants change colour only.
+- [ ] A change of one aspect of a component (margin, padding, background, border) uses a helper class (elements.md, "Labels and helpers"). Every helper is on the component in the HTML.
 - [ ] No shadows (except the built-in button hover glow), no gradients, no glow, no background grid.
 
 ## HTML

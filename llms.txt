@@ -9,6 +9,13 @@ Load one scope. Do not load a separate font link:
 - Web scope (websites, landing pages, blogs, documentation): `https://diegoeis.github.io/eis-ds/dist/eis-web.min.css`
 - App scope (dashboards, tools, system screens): `https://diegoeis.github.io/eis-ds/dist/eis-app.min.css`
 
+Use and customize:
+
+1. Start with a component that exists. Use it as it is when it fits.
+2. A component can be extended and customized: helper classes for one aspect (spacing, background, border), modifiers, or project CSS for more.
+3. A project that uses eis-ds customizes components or adds new ones in its own code. It does not change the eis-ds code.
+4. A change to eis-ds itself starts only from an explicit request of the user.
+
 Rules that have no exceptions:
 
 - Use only the shared classes and the classes of your scope (`eis-web-*` or `eis-app-*`). Never mix scopes.

@@ -178,7 +178,7 @@ Each token becomes a native CSS custom property. Conversion rules:
 
 Modes in CSS: the default mode goes in `:root`, the others in `[data-mode="<name>"]`, redefining **only** semantic variables.
 
-Conversion is done by `scripts/build-tokens.py` (Python, stdlib only), which also runs the §10 checklist before writing `src/<scope>/css/tokens.css` for every scope. `letterSpacing` stays in `px` because the spec does not accept `em`. The value is calculated for the size at which the style is used (e.g.: `0.88px` = 0.08em at 11px).
+Conversion is done by `scripts/build-tokens.py` (Python, stdlib only), which also runs the §10 checklist before writing `src/<scope>/css/tokens.css` for every scope. From the shared tokens it also writes `src/shared/css/helpers.css`: the helper classes for margin and padding (`spacing`), background (the colour roles and `color.category`) and border (`border.width` and the line roles). See `docs/manual/elements.md`, "Labels and helpers". `letterSpacing` stays in `px` because the spec does not accept `em`. The value is calculated for the size at which the style is used (e.g.: `0.88px` = 0.08em at 11px).
 
 ## 9. Outside CSS
 

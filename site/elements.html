@@ -66,7 +66,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </header>
 
   <nav class="eis-web-toc" aria-label="Sections">
-    <a href="#buttons">Buttons</a><a href="#chips">Chips</a><a href="#fields">Fields</a><a href="#choices">Choices</a><a href="#table">Table</a><a href="#panel">Panel</a><a href="#nav">Navigation</a><a href="#lists">Lists</a><a href="#divider">Divider</a><a href="#modal">Modal</a>
+    <a href="#buttons">Buttons</a><a href="#chips">Chips</a><a href="#fields">Fields</a><a href="#choices">Choices</a><a href="#table">Table</a><a href="#panel">Panel</a><a href="#nav">Navigation</a><a href="#lists">Lists</a><a href="#divider">Divider</a><a href="#modal">Modal</a><a href="#helpers">Helpers</a>
   </nav>
 
   <!-- BUTTONS -->
@@ -547,9 +547,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </dialog>
   </section>
 
+  <!-- HELPERS -->
+  <section class="eis-web-doc" id="helpers" aria-labelledby="helpers-h">
+    <header>
+      <h2 id="helpers-h"><small class="eis-label">11</small>Helpers</h2>
+      <p>A helper class changes one aspect of a component with one token: margin (<code>eis-m-*</code>), padding (<code>eis-p-*</code>), background (<code>eis-bg-*</code>) or border (<code>eis-border</code>, <code>eis-border-&lt;width&gt;</code>, <code>eis-border-&lt;colour&gt;</code>, <code>eis-border-0</code>). Put it on the component in the HTML. It wins over the component. To change the component as a whole, use a modifier or the CSS of your project.</p>
+    </header>
+    <div>
+      <section class="eis-panel">
+        <header class="eis-panel__head"><h3 class="eis-panel__title">Default panel</h3></header>
+        <div class="eis-panel__body"><p class="eis-mono">eis-panel</p></div>
+      </section>
+      <section class="eis-panel eis-border-0 eis-bg-canvas">
+        <header class="eis-panel__head"><h3 class="eis-panel__title">With helpers</h3></header>
+        <div class="eis-panel__body eis-p-md"><p class="eis-mono">eis-panel eis-border-0 eis-bg-canvas · body eis-p-md</p></div>
+      </section>
+    </div>
+  </section>
+
   <footer class="eis-web-docfoot eis-mono">
     <span>eis-ds · elements · v0.9.0</span>
-    <span>src/shared/shared.css: tokens · base · elements</span>
+    <span>src/shared/shared.css: tokens · base · elements · helpers</span>
   </footer>
 </main>
 <script src="https://unpkg.com/lucide@1.66.0/dist/umd/lucide.min.js"></script>

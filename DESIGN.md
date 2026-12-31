@@ -557,6 +557,15 @@ A token of this file and a CSS variable of the system have the same name. Use th
 - The two web text styles are scope tokens. `{typography.web-hero}` is `--web-font-size-hero` and `{typography.web-cta}` is `--web-font-size-cta`.
 - The full rules, with HTML to copy, are in `@docs/manual/tokens-usage.md`, `@docs/manual/elements.md`, `@docs/manual/layout.md` and `@docs/manual/checklist.md`.
 
+### Use and Customize
+
+1. Start with a component that exists. Use it as it is when it fits.
+2. A component can be extended and customized: helper classes for one aspect (spacing, background, border), modifiers, or project CSS for more.
+3. A project that uses eis-ds customizes components or adds new ones in its own code. It does not change the eis-ds code.
+4. A change to eis-ds itself starts only from an explicit request of the user.
+
+Helper classes change one aspect of a component with one token value, in the HTML: `eis-m-*` and `eis-p-*` (margin and padding: `0` and the spacing steps, on all sides, `x`, `y`, `t`, `r`, `b`, `l`), `eis-bg-*` (the fill roles, the category colours, `none`) and `eis-border` with `eis-border-<width>`, `eis-border-<colour>` and `eis-border-0`. Example: `<div class="eis-panel eis-border-0 eis-bg-canvas">`. They use `!important`, so they win over the component. The list is in `@docs/manual/elements.md`, "Labels and helpers".
+
 ## Colors
 
 The palette is cool neutrals and one orange. Backgrounds, text, lines and the accent MUST use a role. The neutral ramp and the category hues are for data and for groups only.

@@ -396,7 +396,7 @@ Every app page starts with `eis-app-page-head`. It sets one standard top for all
 - `__meta` is optional. It is a full-width row above the title: the first child sits on the left (the page context, e.g. today's date), the last child on the right (a detail, e.g. the source file or the last update). One child only: it stays on the left.
 - The `<h1>` is required. The toolbar is optional and sits on the right of the title.
 - The main action of the page (New task, New topic) is `eis-button--accent`, with its Lucide icon. It is the accent of the page: use no other accent button on it. Main actions inside panels (each Save) stay `eis-button--primary`.
-- Don't put a breadcrumb and a meta row in the same head. Don't build a page head with helper classes or page CSS: use this component.
+- Don't put a breadcrumb and a meta row in the same head.
 
 ### Add a scope
 

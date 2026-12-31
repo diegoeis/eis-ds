@@ -9,6 +9,13 @@ Load one scope. Do not load a separate font link:
 - Web scope (websites, landing pages, blogs, documentation): `https://diegoeis.github.io/eis-ds/dist/eis-web.min.css`
 - App scope (dashboards, tools, system screens): `https://diegoeis.github.io/eis-ds/dist/eis-app.min.css`
 
+Use and customize:
+
+1. Start with a component that exists. Use it as it is when it fits.
+2. A component can be extended and customized: helper classes for one aspect (spacing, background, border), modifiers, or project CSS for more.
+3. A project that uses eis-ds customizes components or adds new ones in its own code. It does not change the eis-ds code.
+4. A change to eis-ds itself starts only from an explicit request of the user.
+
 Rules that have no exceptions:
 
 - Use only the shared classes and the classes of your scope (`eis-web-*` or `eis-app-*`). Never mix scopes.
@@ -318,7 +325,7 @@ Every basic element: when to use it, the HTML to copy, variants, and what is for
 
 **General rules for all elements**
 
-- MUST use the native HTML element that carries the meaning. A `div` or `span` never pretends to be a button, checkbox, table, list or form.
+- MUST use the native HTML element that carries the meaning. Example: a `div` or `span` never pretends to be a button, checkbox, table, list or form.
 - Every class starts with `eis-`. Naming: block `eis-panel`, part `eis-panel__head`, variant `eis-chip--accent`, state `eis-is-accent`.
 - A **variant changes colour only** (through the local `--bg`, `--fg`, `--bd`, `--glow`). Never size, padding, radius, structure or behaviour.
 - A **size** (`--sm`, `--lg`) changes size only: height, padding, gap and font size, all from the spacing and type tokens. Never colour. Combine one size with any variant. No size class = medium.
@@ -956,6 +963,44 @@ Load at the end of `<body>`, Lucide first:
 - `.eis-width-fit`, `.eis-width-100` … `.eis-width-500` — the width of a field, a button or a block: as wide as its content, or the `--width-*` step (128, 192, 256, 360, 480px). Never wider than the container. In a flex row (`eis-app-inline`) the item keeps its width and the others take the rest. In a row of fields (`eis-app-add-bar`, `eis-app-form-row`, `eis-app-filters__fields`) the step is the base and the minimum width of the field: it grows into the free room and wraps when it no longer fits (layout.md §7, "Rows of fields"). `eis-width-fit` in a row of fields keeps the content's width and does not grow. A short select before the field it controls is `<div class="eis-field eis-width-fit">`. Don't write a width in page CSS for this.
 - `.eis-grow` — the item takes the free room of its flex row first (it grows three times as fast as the others). In a row of fields it marks the main field: it has no `--width-400` limit, while the other fields stop growing at `--width-400`. Put it on one item per row. With a width helper, the helper sets its base.
 
+###### Spacing, background and border helpers
+
+A helper class changes one aspect of a component: its margin, its padding, its background or its border. Put the helper on the component in the HTML, next to the classes of the component. Each class has one value, and each value is a token. Every scope has them (`src/shared/css/helpers.css`).
+
+```html
+<section class="eis-panel eis-border-0 eis-bg-canvas">
+  <div class="eis-panel__body eis-p-md">…</div>
+</section>
+```
+
+- A helper changes one aspect. To change the component as a whole, use a modifier of the component or the CSS of your project.
+- A helper wins over the component: it uses `!important`. Two helpers for the same property on one element: the one later in `helpers.css` wins. Do not put two of them on one element.
+- `scripts/build-tokens.py` writes `helpers.css` from the tokens. A new spacing, colour or border-width token gets its helpers on the next build. Never edit the file by hand.
+
+**Margin and padding.** `eis-m-<step>` sets the margin, `eis-p-<step>` the padding. The step is `0` or a spacing token: `xs` (8px), `sm` (16px), `md` (32px), `lg` (64px), `xl` (128px), `xxl` (256px), `xxxl` (512px). Add a side after `m` or `p`:
+
+| Class | Property | Sides |
+|---|---|---|
+| `eis-m-sm`, `eis-p-sm` | `margin`, `padding` | all four |
+| `eis-mx-sm`, `eis-px-sm` | `margin-inline`, `padding-inline` | left and right |
+| `eis-my-sm`, `eis-py-sm` | `margin-block`, `padding-block` | top and bottom |
+| `eis-mt-sm`, `eis-pt-sm` | `margin-block-start`, `padding-block-start` | top |
+| `eis-mr-sm`, `eis-pr-sm` | `margin-inline-end`, `padding-inline-end` | right |
+| `eis-mb-sm`, `eis-pb-sm` | `margin-block-end`, `padding-block-end` | bottom |
+| `eis-ml-sm`, `eis-pl-sm` | `margin-inline-start`, `padding-inline-start` | left |
+
+The properties are logical: in a right-to-left page, `r` and `l` change sides. Pick the step by its job (tokens-usage.md §3). Use `xl` to `xxxl` only in the page layout, never inside a component.
+
+**Background.** `eis-bg-<role>` sets the background colour to a fill role: `canvas`, `surface-panel`, `surface-raised`, `surface-head`, `surface-selected`, `surface-hover`, `surface-inverse`, `primary`, `accent`, `success`, `danger`. `eis-bg-category-<hue>` sets a category colour: `pink`, `terracotta`, `yellow`, `green`, `aqua`, `blue`, `lilac`. `eis-bg-none` removes the background (`transparent`). Text roles (`ink`, `on-*`) and the hairline have no background helper. The rules of each colour still apply: put the paired text colour on it (tokens-usage.md §1, "Pairing quick-reference") and keep the accent budget.
+
+**Border.** `eis-border` draws a solid line on the four sides: `--border-width-100` in `--color-hairline`. Add a class to change it:
+
+- `eis-border-<width>` sets the width to a `--border-width-*` token: `eis-border-100` (1px, the only weight today).
+- `eis-border-<colour>` sets the colour to a line role: `hairline`, `ink`, `ink-muted`, `ink-inverse`, `accent`, `accent-ink`, `success`, `success-ink`, `danger`, `danger-ink`. It also changes the line that the component draws itself (`<div class="eis-panel eis-border-ink">`).
+- `eis-border-0` removes every border of the element. It does not remove the lines of its parts (the line under `eis-panel__head`).
+
+Every border is still `--color-hairline` by default. Use another colour only for a reason you can state.
+
 ##### Not yet in the system
 
 Popover/menu, tooltip, tabs, toast, pagination. Until they exist, use the native element (`popover` attribute, `title`) and style it only with tokens. Propose the element for the system. Do not design it inside a piece.
@@ -1364,7 +1409,7 @@ Every app page starts with `eis-app-page-head`. It sets one standard top for all
 - `__meta` is optional. It is a full-width row above the title: the first child sits on the left (the page context, e.g. today's date), the last child on the right (a detail, e.g. the source file or the last update). One child only: it stays on the left.
 - The `<h1>` is required. The toolbar is optional and sits on the right of the title.
 - The main action of the page (New task, New topic) is `eis-button--accent`, with its Lucide icon. It is the accent of the page: use no other accent button on it. Main actions inside panels (each Save) stay `eis-button--primary`.
-- Don't put a breadcrumb and a meta row in the same head. Don't build a page head with helper classes or page CSS: use this component.
+- Don't put a breadcrumb and a meta row in the same head.
 
 ###### Add a scope
 
@@ -1396,6 +1441,7 @@ Run this before calling a piece, element or token done. Every box must be true.
 - [ ] Does not restyle any element from `elements.css`.
 - [ ] Every class of the system starts with `eis-`. Every `eis-*` class on the page exists in eis-ds. Classes of your own page CSS use your own prefix (`doc-` on the pages of this repository).
 - [ ] Variants change colour only.
+- [ ] A change of one aspect of a component (margin, padding, background, border) uses a helper class (elements.md, "Labels and helpers"). Every helper is on the component in the HTML.
 - [ ] No shadows (except the built-in button hover glow), no gradients, no glow, no background grid.
 
 ##### HTML

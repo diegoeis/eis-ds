@@ -4,28 +4,16 @@ name: eis-ds
 description: A minimal retrofuturist design system in plain HTML and CSS. It looks like an equipment manual that someone made too beautiful. Cool neutral surfaces, one 1px hairline for every border, a thin Geist sans voice for text and a Geist Mono voice for labels, numbers, buttons and data. Ink is the primary action colour. One orange accent marks the single thing that matters and covers 5% of the area or less. No shadows at rest, no gradients, no bold weight. Two scopes share one base and never mix. The web scope makes websites and documentation. The app scope makes dashboards and tools. Light mode only.
 
 colors:
-  primary: "#111111"
-  on-primary: "#f7f7f7"
-  accent: "#f35919"
-  accent-ink: "#b5400c"
-  on-accent: "#111111"
-  success: "#2a9d5c"
-  success-ink: "#16753f"
-  on-success: "#111111"
-  danger: "#e5484d"
-  danger-ink: "#b42318"
-  on-danger: "#111111"
   canvas: "#f7f7f7"
   surface-panel: "#ffffff"
-  surface-raised: "#ffffff"
   surface-head: "#dddddd"
   surface-selected: "#f0f0f0"
   surface-hover: "#eaeaea"
-  surface-inverse: "#111111"
   hairline: "#cfcfcf"
   ink: "#111111"
   ink-muted: "#6d6d6d"
   ink-inverse: "#f7f7f7"
+  accent-ink: "#b5400c"
   neutral:
     "0": "#f7f7f7"
     "50": "#f0f0f0"
@@ -46,6 +34,15 @@ colors:
     aqua: "#7fcfd0"
     blue: "#9db4ff"
     lilac: "#c3a6f2"
+  orange:
+    "500": "#f35919"
+    "700": "#b5400c"
+  green:
+    "500": "#2a9d5c"
+    "700": "#16753f"
+  red:
+    "500": "#e5484d"
+    "700": "#b42318"
 
 typography:
   display:
@@ -137,49 +134,49 @@ motion:
 
 components:
   button:
-    backgroundColor: "{colors.surface-raised}"
+    backgroundColor: "{colors.surface-panel}"
     textColor: "{colors.ink}"
     typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: "0 {spacing.sm}"
     height: 40px
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ink-inverse}"
     typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: "0 {spacing.sm}"
     height: 40px
   button-black:
-    backgroundColor: "{colors.surface-inverse}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.ink-inverse}"
     typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: "0 {spacing.sm}"
     height: 40px
   button-accent:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
+    backgroundColor: "{colors.orange.500}"
+    textColor: "{colors.neutral.900}"
     typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: "0 {spacing.sm}"
     height: 40px
   button-success:
-    backgroundColor: "{colors.success}"
-    textColor: "{colors.on-success}"
+    backgroundColor: "{colors.green.500}"
+    textColor: "{colors.neutral.900}"
     typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: "0 {spacing.sm}"
     height: 40px
   button-danger:
-    textColor: "{colors.danger-ink}"
+    textColor: "{colors.red.700}"
     typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: "0 {spacing.sm}"
     height: 40px
   button-danger-hover:
-    backgroundColor: "{colors.danger}"
-    textColor: "{colors.on-danger}"
+    backgroundColor: "{colors.red.500}"
+    textColor: "{colors.neutral.900}"
   button-ghost:
     textColor: "{colors.ink}"
     typography: "{typography.button}"
@@ -222,18 +219,18 @@ components:
     typography: "{typography.mono}"
     rounded: "{rounded.full}"
   chip-solid:
-    backgroundColor: "{colors.surface-inverse}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.ink-inverse}"
     typography: "{typography.mono}"
     rounded: "{rounded.full}"
   chip-accent:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
+    backgroundColor: "{colors.orange.500}"
+    textColor: "{colors.neutral.900}"
     typography: "{typography.mono}"
     rounded: "{rounded.full}"
   chip-success:
-    backgroundColor: "{colors.success}"
-    textColor: "{colors.on-success}"
+    backgroundColor: "{colors.green.500}"
+    textColor: "{colors.neutral.900}"
     typography: "{typography.mono}"
     rounded: "{rounded.full}"
   chip-category:
@@ -312,14 +309,14 @@ components:
     padding: "0 {spacing.sm}"
     height: 30px
   tabs-option-checked:
-    backgroundColor: "{colors.surface-inverse}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.ink-inverse}"
     typography: "{typography.button}"
     rounded: 3px
     padding: "0 {spacing.sm}"
     height: 30px
   table-head:
-    backgroundColor: "{colors.surface-inverse}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.ink-inverse}"
     typography: "{typography.label}"
     padding: "12px {spacing.sm}"
@@ -409,11 +406,11 @@ components:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
   app-nav-item-current:
-    backgroundColor: "{colors.surface-inverse}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.ink-inverse}"
   app-nav-count-accent:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
+    backgroundColor: "{colors.orange.500}"
+    textColor: "{colors.neutral.900}"
     typography: "{typography.mono}"
     rounded: 2px
     padding: "2px {spacing.xs}"
@@ -486,11 +483,11 @@ components:
     textColor: "{colors.ink}"
     padding: "{spacing.sm}"
   web-card-figure-accent:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
+    backgroundColor: "{colors.orange.500}"
+    textColor: "{colors.neutral.900}"
     padding: "{spacing.sm}"
   web-code:
-    backgroundColor: "{colors.surface-inverse}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.ink-inverse}"
     typography: "{typography.mono}"
     rounded: "{rounded.md}"
@@ -500,7 +497,7 @@ components:
     typography: "{typography.web-cta}"
     padding: "{spacing.lg} 0"
   web-docnav-item-current:
-    backgroundColor: "{colors.surface-inverse}"
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.ink-inverse}"
     rounded: "{rounded.sm}"
     padding: "{spacing.xs} {spacing.sm}"
@@ -520,7 +517,7 @@ The system is for people who build interfaces fast, alone or with a coding agent
 
 The page is a cool neutral canvas (`{colors.canvas}` — #f7f7f7). Content sits in white panels (`{colors.surface-panel}` — #ffffff). One 1px line (`{colors.hairline}` — #cfcfcf) draws every border and every divider. There are two surface levels and no third one.
 
-Type has two voices. **Geist** speaks text, in thin weights. **Geist Mono** speaks for the instrument: labels, numbers, dates, codes, buttons. Colour is almost absent. Ink (`{colors.primary}` — #111111) fills the main action. One orange accent (`{colors.accent}` — #f35919) marks the one thing that matters.
+Type has two voices. **Geist** speaks text, in thin weights. **Geist Mono** speaks for the instrument: labels, numbers, dates, codes, buttons. Colour is almost absent. Ink (`{colors.ink}` — #111111) fills the main action. One orange accent (`{colors.orange.500}` — #f35919) marks the one thing that matters.
 
 The system is plain HTML and CSS, with no framework. It has a shared base and two scopes that never mix. The **web** scope (classes `eis-web-*`) makes websites, landing pages and documentation. The **app** scope (classes `eis-app-*`) makes dashboards and tools. Every class starts with `eis-`.
 
@@ -530,8 +527,8 @@ The system is plain HTML and CSS, with no framework. It has a shared base and tw
 - No shadows at rest. The only shadow is the glow of a button under the pointer.
 - Two type voices: Geist for text, Geist Mono for labels, numbers, buttons and metadata. Weights 300, 400 and 500. No bold.
 - Uppercase is for `{typography.label}` and `{typography.button}` only, with 0.88px tracking.
-- Ink is the primary action colour. The primary button is `{colors.primary}` with `{colors.on-primary}` text.
-- One accent per piece (`{colors.accent}`), on 5% of the visible area or less. Text on the accent is `{colors.on-accent}`, never white.
+- Ink is the primary action colour. The primary button is `{colors.ink}` with `{colors.ink-inverse}` text.
+- One accent per piece (`{colors.orange.500}`), on 5% of the visible area or less. Text on the accent is `{colors.neutral.900}`, never white.
 - Small radii: `{rounded.sm}` (7px) for controls and panels, `{rounded.full}` for chips and switches.
 - A doubling space scale: 8, 16, 32, 64, 128, 256, 512px. Each step has one job.
 - Numbers that line up are mono with tabular figures. Counts have a leading zero: `06`, `01`.
@@ -565,45 +562,38 @@ Helper classes change one aspect of a component with one token value, in the HTM
 
 ## Colors
 
-The palette is cool neutrals and one orange. Backgrounds, text, lines and the accent MUST use a role. The neutral ramp and the category hues are for data and for groups only.
-
-### Brand & Accent
-- **Primary** (`{colors.primary}` — #111111): Fill of the main action of a view or of a panel: the primary button. It is ink, not the accent.
-- **On Primary** (`{colors.on-primary}` — #f7f7f7): Text and icons on a primary fill. 17.6:1.
-- **Accent** (`{colors.accent}` — #f35919): Fills and marks for the one thing that matters: overdue, conflict, urgent, record. Never text on a light surface (3.1:1, fails). Never decoration.
-- **Accent Ink** (`{colors.accent-ink}` — #b5400c): The accent as text: an overdue date, an error message, the current breadcrumb item, a link under the pointer. 4.7:1 on canvas. Never a fill.
-- **On Accent** (`{colors.on-accent}` — #111111): Text and icons on an accent fill. 5.6:1. White on the accent fails.
+The palette is cool neutrals and one orange. A colour role exists only when its value changes in some context: the dark section of the web scope (`eis-web-inverse`) swaps every role below. Backgrounds, text and lines MUST use a role when a role exists. A colour that has the same value in every context (the accent, the status colours, the text on them) is a palette token, used directly. The neutral ramp and the category hues are for data and for groups only.
 
 ### Surface
 - **Canvas** (`{colors.canvas}` — #f7f7f7): Page background. Also the hover background of ghost controls and navigation items, and the background of an open disclosure summary. Never a panel background.
-- **Panel** (`{colors.surface-panel}` — #ffffff): Panels, the app sidebar, inputs and tables. The second and last surface level.
-- **Raised** (`{colors.surface-raised}` — #ffffff): Background of a default button. Same value as the panel today, with another role. A future mode can give them different values.
+- **Panel** (`{colors.surface-panel}` — #ffffff): Panels, the app sidebar, inputs, tables and the background of a default button. The second and last surface level.
 - **Head** (`{colors.surface-head}` — #dddddd): Head strip of a panel and of a modal. Text on it is `{colors.ink}`. `{colors.ink-muted}` fails on it (3.8:1).
 - **Selected** (`{colors.surface-selected}` — #f0f0f0): Background of a selected table row.
 - **Hover** (`{colors.surface-hover}` — #eaeaea): Background of a closed disclosure summary under the pointer. `{colors.ink-muted}` fails on it (4.3:1).
-- **Inverse** (`{colors.surface-inverse}` — #111111): The dark surface: the current navigation item, the checked tab, the table head, the solid chip, the code block. Not for large areas.
 
 ### Hairlines
 - **Hairline** (`{colors.hairline}` — #cfcfcf): Every border, divider and hairline: panels, table rows, separators, chip outlines. Do not use ink or a darker grey for the border of a shape, a panel or a card.
 - The outline of an interactive control (input, checkbox, radio, switch) is `{colors.ink-muted}`, not the hairline. It becomes `{colors.ink}` under the pointer and on focus.
 
-### Text
-- **Ink** (`{colors.ink}` — #111111): Primary text, headings, numbers, labels, checked controls and the focus outline.
+### Text and the dark fill
+- **Ink** (`{colors.ink}` — #111111): Primary text, headings, numbers, labels, checked controls and the focus outline. It is also the dark fill: the primary button (the main action of a view or of a panel: ink, not the accent), the current navigation item, the checked tab, the table head, the solid chip, the code block. Not for large areas.
 - **Ink Muted** (`{colors.ink-muted}` — #6d6d6d): Secondary text, metadata and placeholders. 5.2:1 on panel, 4.8:1 on canvas, 4.5:1 on selected.
-- **Ink Inverse** (`{colors.ink-inverse}` — #f7f7f7): Text on `{colors.surface-inverse}`. Never on the accent.
+- **Ink Inverse** (`{colors.ink-inverse}` — #f7f7f7): Text and icons on an ink fill. 17.6:1. Never on the accent.
+- **Accent Ink** (`{colors.accent-ink}` — #b5400c): The accent as text: an overdue date, an error message, the current breadcrumb item, a link under the pointer. 4.7:1 on canvas. Never a fill. In the dark section it becomes `{colors.orange.500}`.
 
-### Semantic
-- **Success** (`{colors.success}` — #2a9d5c): Fill for a positive state: done, saved, sent. Never text on a light surface (2.9:1, fails).
-- **Success Ink** (`{colors.success-ink}` — #16753f): Success as text: "Saved", "Sent". 4.8:1 on canvas.
-- **On Success** (`{colors.on-success}` — #111111): Text on a success fill. 5.5:1.
-- **Danger** (`{colors.danger}` — #e5484d): Fill of a danger button under the pointer. Never decoration.
-- **Danger Ink** (`{colors.danger-ink}` — #b42318): Danger as text and the line of a danger button. 6.6:1 on white.
-- **On Danger** (`{colors.on-danger}` — #111111): Text on a danger fill. 4.8:1.
+### Accent and status
+These colours have the same value in every context, so they have no role. Use the palette token.
+- **Accent** (`{colors.orange.500}` — #f35919): Fills and marks for the one thing that matters: overdue, conflict, urgent, record. Never text on a light surface (3.1:1, fails). Never decoration.
+- **Success** (`{colors.green.500}` — #2a9d5c): Fill for a positive state: done, saved, sent. Never text on a light surface (2.9:1, fails).
+- **Success Ink** (`{colors.green.700}` — #16753f): Success as text: "Saved", "Sent". 4.8:1 on canvas.
+- **Danger** (`{colors.red.500}` — #e5484d): Fill of a danger button under the pointer. Never decoration.
+- **Danger Ink** (`{colors.red.700}` — #b42318): Danger as text and the line of a danger button. 6.6:1 on white.
+- Text and icons on the accent, success and danger fills are `{colors.neutral.900}`: 5.6:1, 5.5:1 and 4.8:1. White fails on all three.
 - There is no warning colour and no information colour. The accent marks a problem.
 
 ### Neutral
 - **Neutral ramp** (`{colors.neutral.0}` #f7f7f7, `{colors.neutral.50}` #f0f0f0, `{colors.neutral.100}` #eaeaea, `{colors.neutral.200}` #dddddd, `{colors.neutral.300}` #cfcfcf, `{colors.neutral.400}` #a3a3a3, `{colors.neutral.500}` #858585, `{colors.neutral.600}` #6d6d6d, `{colors.neutral.700}` #3a3a3a, `{colors.neutral.800}` #232323, `{colors.neutral.900}` #111111): The grey palette behind the roles. Use a role when a role exists.
-- Use the ramp directly for ordinal data only: age, volume, intensity. It goes from light to dark, low to high: `200`, `300`, `400`, `500`, `600`, `900`. `{colors.accent}` marks the exception. With fewer than six buckets, skip steps so that neighbours differ more.
+- Use the ramp directly for ordinal data only: age, volume, intensity. It goes from light to dark, low to high: `200`, `300`, `400`, `500`, `600`, `900`. `{colors.orange.500}` marks the exception. With fewer than six buckets, skip steps so that neighbours differ more.
 - `{colors.neutral.700}` and `{colors.neutral.800}` are not for data. They are the hairline and the hover surface of the dark section of the web scope (`eis-web-inverse`).
 - `{colors.neutral.500}` also colours icons and other non-text graphics, and the section labels of the app sidebar. Never body text.
 - There are no hues for data.
@@ -686,8 +676,8 @@ The system is flat. It has no shadow tiers. A surface differs from the surface b
 | Canvas | `{colors.canvas}`, no border | The page |
 | Panel | `{colors.surface-panel}` with a 1px `{colors.hairline}` border, no shadow | Panels, sidebar, tables, inputs, the web sheet |
 | Head strip | `{colors.surface-head}` with a hairline below | Head of a panel and of a modal |
-| Inverse | `{colors.surface-inverse}`, no shadow | Current navigation item, table head, code block |
-| Modal | `{colors.surface-panel}`, hairline border, on a backdrop of `{colors.surface-inverse}` at 24% with a 4px blur | The modal only |
+| Inverse | `{colors.ink}`, no shadow | Current navigation item, table head, code block |
+| Modal | `{colors.surface-panel}`, hairline border, on a backdrop of `{colors.ink}` at 24% with a 4px blur | The modal only |
 
 - **One shadow only:** a button under the pointer has a glow in its own colour (a 3px ring at 28% and a `0 4px 15px` blur at 64%). No element has a shadow at rest. The ghost button has no glow.
 - **Focus:** a 2px `{colors.ink}` outline with a 2px offset. On a field the offset is 0.
@@ -695,7 +685,7 @@ The system is flat. It has no shadow tiers. A surface differs from the surface b
 - Do not stack a panel inside a panel to get a third level. Use a line.
 
 ### Decorative Depth
-- **Line art:** the web hero can end with a band of short horizontal lines in `{colors.accent}`, drawn by `src/web/js/lines.js`. It is the declared accent block of the page. Use it once.
+- **Line art:** the web hero can end with a band of short horizontal lines in `{colors.orange.500}`, drawn by `src/web/js/lines.js`. It is the declared accent block of the page. Use it once.
 - **Hatch:** thin diagonal lines in `{colors.hairline}` on `{colors.surface-panel}` mark what does not count: a personal block in an agenda, a cancelled item (`eis-chip--hatch`).
 
 ## Shapes
@@ -739,19 +729,19 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 ### Buttons
 
-**`button`** — The default button, class `eis-button`. A rectangle with an uppercase mono label. Background `{colors.surface-raised}`, text `{colors.ink}`, 1px `{colors.hairline}` border, type `{typography.button}`, minimum height 40px, padding 0 × 16px, rounded `{rounded.sm}`, 8px gap between icon and label. Under the pointer: background `{colors.canvas}`, border `{colors.ink-muted}` and a glow. Disabled: opacity 0.4.
+**`button`** — The default button, class `eis-button`. A rectangle with an uppercase mono label. Background `{colors.surface-panel}`, text `{colors.ink}`, 1px `{colors.hairline}` border, type `{typography.button}`, minimum height 40px, padding 0 × 16px, rounded `{rounded.sm}`, 8px gap between icon and label. Under the pointer: background `{colors.canvas}`, border `{colors.ink-muted}` and a glow. Disabled: opacity 0.4.
 
-**`button-primary`** — `eis-button--primary`. The main action of a view, or of a panel that saves on its own. Background `{colors.primary}`, text `{colors.on-primary}`. One per view or one per panel.
+**`button-primary`** — `eis-button--primary`. The main action of a view, or of a panel that saves on its own. Background `{colors.ink}`, text `{colors.ink-inverse}`. One per view or one per panel.
 
-**`button-black`** — `eis-button--black`. The inverse surface as a button: a pressed choice, a dark button that is not the main action. Background `{colors.surface-inverse}`, text `{colors.ink-inverse}`.
+**`button-black`** — `eis-button--black`. The inverse surface as a button: a pressed choice, a dark button that is not the main action. Background `{colors.ink}`, text `{colors.ink-inverse}`.
 
-**`button-accent`** — `eis-button--accent`. Only when the action is the accent: record, go live, publish. In the app scope it is the main action of the page head, for example "New task", with its icon. Background `{colors.accent}`, text `{colors.on-accent}`. One per page.
+**`button-accent`** — `eis-button--accent`. Only when the action is the accent: record, go live, publish. In the app scope it is the main action of the page head, for example "New task", with its icon. Background `{colors.orange.500}`, text `{colors.neutral.900}`. One per page.
 
-**`button-success`** — `eis-button--success`. Save, when the page asks for a positive action in green. Background `{colors.success}`, text `{colors.on-success}`.
+**`button-success`** — `eis-button--success`. Save, when the page asks for a positive action in green. Background `{colors.green.500}`, text `{colors.neutral.900}`.
 
-**`button-danger`** — `eis-button--danger`. For Remove and Delete only. No fill, with a `{colors.danger-ink}` line and text.
+**`button-danger`** — `eis-button--danger`. For Remove and Delete only. No fill, with a `{colors.red.700}` line and text.
 
-**`button-danger-hover`** — Under the pointer the danger button fills with `{colors.danger}` and the text becomes `{colors.on-danger}`.
+**`button-danger-hover`** — Under the pointer the danger button fills with `{colors.red.500}` and the text becomes `{colors.neutral.900}`.
 
 **`button-ghost`** — `eis-button--ghost`. A quiet action, for example Cancel. No fill, no border, text `{colors.ink}`. Under the pointer: background `{colors.canvas}`, no glow.
 
@@ -771,11 +761,11 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 **`chip-outline`** — `eis-chip--outline`. No fill, with a 1px `{colors.hairline}` border.
 
-**`chip-solid`** — `eis-chip--solid`. Background `{colors.surface-inverse}`, text `{colors.ink-inverse}`.
+**`chip-solid`** — `eis-chip--solid`. Background `{colors.ink}`, text `{colors.ink-inverse}`.
 
-**`chip-accent`** — `eis-chip--accent`. The exception: overdue, conflict, urgent. Background `{colors.accent}`, text `{colors.on-accent}`. It is the only chip that marks a state with colour.
+**`chip-accent`** — `eis-chip--accent`. The exception: overdue, conflict, urgent. Background `{colors.orange.500}`, text `{colors.neutral.900}`. It is the only chip that marks a state with colour.
 
-**`chip-success`** — `eis-chip--success`. A positive state: done, sent, saved. Background `{colors.success}`, text `{colors.on-success}`.
+**`chip-success`** — `eis-chip--success`. A positive state: done, sent, saved. Background `{colors.green.500}`, text `{colors.neutral.900}`.
 
 **`chip-category`** — `eis-chip--pink`, `--terracotta`, `--yellow`, `--green`, `--aqua`, `--blue`, `--lilac`. A category hue as the fill, with `{colors.ink}` text. It tells groups apart and is never a state. Add `eis-chip--pastel` for the light tone.
 
@@ -811,11 +801,11 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 **`tabs-option`** — One option. Type `{typography.button}` in `{colors.ink-muted}`, padding 0 × 16px, 30px high, rounded 3px. Under the pointer: background `{colors.canvas}`, text `{colors.ink}`.
 
-**`tabs-option-checked`** — The checked option. Background `{colors.surface-inverse}`, text `{colors.ink-inverse}`, the same as the current navigation item.
+**`tabs-option-checked`** — The checked option. Background `{colors.ink}`, text `{colors.ink-inverse}`, the same as the current navigation item.
 
 ### Tables
 
-**`table-head`** — Head cells of a native `<table class="eis-table">`. Background `{colors.surface-inverse}`, text `{colors.ink-inverse}`, type `{typography.label}`, padding 12 × 16px.
+**`table-head`** — Head cells of a native `<table class="eis-table">`. Background `{colors.ink}`, text `{colors.ink-inverse}`, type `{typography.label}`, padding 12 × 16px.
 
 **`table-cell`** — Body cells. Padding 16px, a 1px `{colors.hairline}` line above each row, type `{typography.body}`. No zebra stripes and no vertical lines. A number cell (`eis-num`) is right-aligned in mono with tabular figures. Below 760px a table reflows to cards or scrolls inside a wrapper.
 
@@ -841,7 +831,7 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 **`modal-head`** — `eis-modal__head`. Background `{colors.surface-head}`, the title in `{typography.label}` and a 32px square close button.
 
-**`metrics-cell`** — One cell of `eis-metrics`, a `<dl>` of numbers. Padding 16px, minimum height 128px, a hairline between cells. The label is `{typography.label}`, the value is `{typography.metric}`, the context is `{typography.mono}` in `{colors.ink-muted}`. An accent cell has an 8px `{colors.accent}` dot before its label. Prefer two to four cells.
+**`metrics-cell`** — One cell of `eis-metrics`, a `<dl>` of numbers. Padding 16px, minimum height 128px, a hairline between cells. The label is `{typography.label}`, the value is `{typography.metric}`, the context is `{typography.mono}` in `{colors.ink-muted}`. An accent cell has an 8px `{colors.orange.500}` dot before its label. Prefer two to four cells.
 
 **`list-row`** — One row of `eis-list`. Padding 16px, 16px gap, a hairline above. An optional avatar first, main text that grows, then trailing items.
 
@@ -867,9 +857,9 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 **`app-nav-item-hover`** — Under the pointer the background is `{colors.canvas}`.
 
-**`app-nav-item-current`** — The link with `aria-current="page"`. Background `{colors.surface-inverse}`, text `{colors.ink-inverse}`.
+**`app-nav-item-current`** — The link with `aria-current="page"`. Background `{colors.ink}`, text `{colors.ink-inverse}`.
 
-**`app-nav-count-accent`** — `eis-app-nav__count--accent`. A count that marks a problem. Background `{colors.accent}`, text `{colors.on-accent}`, padding 2 × 8px, rounded 2px. It is a small state mark and does not use the accent budget.
+**`app-nav-count-accent`** — `eis-app-nav__count--accent`. A count that marks a problem. Background `{colors.orange.500}`, text `{colors.neutral.900}`, padding 2 × 8px, rounded 2px. It is a small state mark and does not use the accent budget.
 
 **`app-topbar`** — `eis-app-topbar`, below 1024px only. A bar fixed at the top on `{colors.surface-panel}` with a hairline below. A ghost icon button (menu) on the left opens the sidebar as a drawer. The page name is on the right in mono 14px, weight 600.
 
@@ -877,7 +867,7 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 **`app-page-head`** — `eis-app-page-head`. The standard top of every app page. An optional meta row (context on the left, detail on the right), then the `<h1>` in `{typography.display}`, then an optional toolbar on the right of the title.
 
-**`app-cells`** — `eis-app-cells`. A matrix of equal square cells for ordinal data, 14 columns with a 4px gap. Each cell is rounded 2px and takes a step of the neutral ramp, from `{colors.neutral.200}` to `{colors.neutral.900}`. `{colors.accent}` marks the exception.
+**`app-cells`** — `eis-app-cells`. A matrix of equal square cells for ordinal data, 14 columns with a 4px gap. Each cell is rounded 2px and takes a step of the neutral ramp, from `{colors.neutral.200}` to `{colors.neutral.900}`. `{colors.orange.500}` marks the exception.
 
 ### Web Scope
 
@@ -909,13 +899,13 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 **`web-card-figure`** — The figure of a card. Ratio 4:3 on `{colors.canvas}` with a hairline below and 16px padding. `eis-web-card__figure` puts one short code at the bottom left in large mono type.
 
-**`web-card-figure-accent`** — `eis-web-card__figure--accent`. The figure filled with `{colors.accent}`, with `{colors.on-accent}` content. Use it on one card only.
+**`web-card-figure-accent`** — `eis-web-card__figure--accent`. The figure filled with `{colors.orange.500}`, with `{colors.neutral.900}` content. Use it on one card only.
 
-**`web-code`** — `eis-web-code`. A code block. Background `{colors.surface-inverse}`, text `{colors.ink-inverse}`, type `{typography.mono}`, padding 32px, rounded `{rounded.md}`. It scrolls inside itself.
+**`web-code`** — `eis-web-code`. A code block. Background `{colors.ink}`, text `{colors.ink-inverse}`, type `{typography.mono}`, padding 32px, rounded `{rounded.md}`. It scrolls inside itself.
 
 **`web-cta`** — `eis-web-cta`. The closing call to action. Padding 64px above and below, a hairline above, the title in `{typography.web-cta}` on the left and the actions on the right.
 
-**`web-docnav-item-current`** — The current link of the documentation top bar (`eis-web-docnav`). Background `{colors.surface-inverse}`, text `{colors.ink-inverse}`, padding 8 × 16px, rounded `{rounded.sm}`.
+**`web-docnav-item-current`** — The current link of the documentation top bar (`eis-web-docnav`). Background `{colors.ink}`, text `{colors.ink-inverse}`, padding 8 × 16px, rounded `{rounded.sm}`.
 
 **`web-footer`** — `eis-web-footer`. Padding 32px above and below, a hairline above, on the 12-column grid.
 
@@ -926,7 +916,7 @@ Each component below is a class of the system. Use the class with native HTML. D
 - Do use a CSS variable for every colour, space, radius and text style in your own CSS.
 - Do use a role for a background, a text, a line and the accent.
 - Do use the accent once per piece, on 5% of the area or less. Small state marks (a count badge, an overdue dot) do not count.
-- Do put `{colors.on-accent}`, `{colors.on-success}` and `{colors.on-danger}` text on the coloured fills.
+- Do put `{colors.neutral.900}` text on the accent, success and danger fills.
 - Do use semantic HTML and native controls: `table`, `button`, `a`, `input`, `select`, `details`, `fieldset`.
 - Do make numbers mono and tabular. Do write text in sentence case.
 - Do make every piece work from 360px to wide screens. Look at it at 375px, 768px and 1440px.

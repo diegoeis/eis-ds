@@ -105,7 +105,7 @@
 }
 
 .eis-app-nav a[aria-current="page"] {
-  --bg: var(--color-surface-inverse);
+  --bg: var(--color-ink);
   --fg: var(--color-ink-inverse);
 }
 
@@ -193,8 +193,8 @@
 
 .eis-app-nav__count--accent {
   opacity: 1;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-orange-500);
+  color: var(--color-neutral-900);
   padding: 2px var(--spacing-xs);
   border-radius: 2px;
   font-weight: var(--font-weight-medium);
@@ -494,7 +494,7 @@
 }
 
 .eis-app-cells [data-age="overdue"] {
-  background: var(--color-accent);
+  background: var(--color-orange-500);
 }
 
 .eis-app-legend {
@@ -618,15 +618,15 @@
 
 /* priority of a task, on a small chip (eis-chip eis-chip--sm eis-app-priority--high): five levels, strongest first */
 .eis-app-priority--highest {
-  --bg: var(--color-danger);
-  --bd: var(--color-danger);
-  --fg: var(--color-on-danger);
+  --bg: var(--color-red-500);
+  --bd: var(--color-red-500);
+  --fg: var(--color-neutral-900);
 }
 
 .eis-app-priority--high {
-  --bg: var(--color-accent);
-  --bd: var(--color-accent);
-  --fg: var(--color-on-accent);
+  --bg: var(--color-orange-500);
+  --bd: var(--color-orange-500);
+  --fg: var(--color-neutral-900);
 }
 
 .eis-app-priority--medium {
@@ -820,7 +820,7 @@
 }
 
 .eis-app-pips .eis-is-accent {
-  background: var(--color-accent);
+  background: var(--color-orange-500);
 }
 
 .eis-app-done li {
@@ -864,7 +864,7 @@
   z-index: 1;
   padding: var(--spacing-sm);
   background: var(--color-surface-panel);
-  border: var(--border-width-100) solid var(--color-accent);
+  border: var(--border-width-100) solid var(--color-orange-500);
   border-radius: var(--rounded-sm);
   font-family: var(--font-family-mono);
   font-size: var(--font-size-200);
@@ -885,11 +885,11 @@
 }
 
 .eis-app-flash[data-state="ok"] {
-  color: var(--color-success-ink);
+  color: var(--color-green-700);
 }
 
 .eis-app-flash[data-state="error"] {
-  color: var(--color-danger-ink);
+  color: var(--color-red-700);
 }
 
 .eis-app-flash[data-fade] {
@@ -1009,7 +1009,7 @@
   margin-left: auto;
 }
 
-/* notes: a short collapsible list (sources, missing facts). --color-accent for what needs the user */
+/* notes: a short collapsible list (sources, missing facts). --color-orange-500 for what needs the user */
 .eis-app-message__notes summary {
   display: inline-flex;
   align-items: center;
@@ -1086,7 +1086,7 @@
 }
 
 .eis-app-message--marked {
-  outline: var(--border-width-100) solid var(--color-accent);
+  outline: var(--border-width-100) solid var(--color-orange-500);
 }
 
 /* menu: a button that opens a small row of choices (role="menu", items menuitemradio).
@@ -1130,7 +1130,7 @@
 }
 
 .eis-app-menu__list [aria-checked="true"] {
-  background: var(--color-accent);
+  background: var(--color-orange-500);
 }
 
 /* ---------- settings forms ---------- */
@@ -1294,7 +1294,7 @@
     position: fixed;
     inset: 0;
     z-index: 20;
-    background: color-mix(in srgb,var(--color-surface-inverse) 40%,transparent);
+    background: color-mix(in srgb,var(--color-ink) 40%,transparent);
     opacity: 0;
     visibility: hidden;
     transition: opacity .2s ease,visibility 0s linear .2s;

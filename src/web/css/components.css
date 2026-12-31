@@ -242,7 +242,7 @@
 }
 
 .eis-web-docnav ul a[aria-current="page"] {
-  background: var(--color-surface-inverse);
+  background: var(--color-ink);
   color: var(--color-ink-inverse);
 }
 
@@ -488,18 +488,14 @@
 .eis-web-inverse {
   --color-canvas: var(--color-neutral-800);
   --color-surface-panel: var(--color-neutral-900);
-  --color-surface-raised: var(--color-neutral-900);
   --color-surface-head: var(--color-neutral-800);
   --color-surface-selected: var(--color-neutral-800);
   --color-surface-hover: var(--color-neutral-800);
-  --color-surface-inverse: var(--color-neutral-0);
   --color-ink-inverse: var(--color-neutral-900);
-  --color-primary: var(--color-neutral-0);
-  --color-on-primary: var(--color-neutral-900);
   --color-ink: var(--color-neutral-0);
   --color-ink-muted: var(--color-neutral-400);
   --color-hairline: var(--color-neutral-700);
-  --color-accent-ink: var(--color-accent);
+  --color-accent-ink: var(--color-orange-500);
   background: var(--color-neutral-900);
   color: var(--color-ink);
 }
@@ -574,7 +570,7 @@
 }
 
 .eis-web-prose pre {
-  background: var(--color-surface-inverse);
+  background: var(--color-ink);
   color: var(--color-ink-inverse);
   border-radius: var(--rounded-md);
   padding: var(--spacing-md);
@@ -911,8 +907,8 @@
 }
 
 .eis-web-card .eis-web-card__figure--accent {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-orange-500);
+  color: var(--color-neutral-900);
 }
 
 .eis-web-card__body {
@@ -1127,7 +1123,7 @@
 
 .eis-web-code {
   margin-top: var(--spacing-md);
-  background: var(--color-surface-inverse);
+  background: var(--color-ink);
   color: var(--color-ink-inverse);
   border-radius: var(--rounded-md);
   padding: var(--spacing-md);
@@ -1142,7 +1138,7 @@
 }
 
 .eis-web-code .s {
-  color: var(--color-accent);
+  color: var(--color-orange-500);
 }
 
 .eis-web-cta {

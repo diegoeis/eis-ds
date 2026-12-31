@@ -8,7 +8,7 @@
     "surface": {
       "panel": {
         "$value": "{color.white}",
-        "$description": "Content surface: panels, the sidebar, fields, tables. White. The second and last surface level. Same value as color.surface.raised today, with another role."
+        "$description": "Content surface: panels, the sidebar, fields, tables, and the background of a default button. White. The second and last surface level."
       },
       "head": {
         "$value": "{color.neutral.200}",
@@ -21,14 +21,6 @@
       "hover": {
         "$value": "{color.neutral.100}",
         "$description": "Background of a closed disclosure summary under the pointer. Text on it is --color-ink (15.7:1); --color-ink-muted fails there (4.3:1), so muted helpers in the summary take --color-ink on hover. Not a page surface."
-      },
-      "raised": {
-        "$value": "{color.white}",
-        "$description": "Background of a default button: a control raised above the canvas. Same value as color.surface.panel today, with another role (a control, not a content area). Not for page areas."
-      },
-      "inverse": {
-        "$value": "{color.neutral.900}",
-        "$description": "The dark surface: active nav item, checked tab, table head, solid tag, black button. The primary button uses color.primary."
       }
     },
     "hairline": {
@@ -38,7 +30,7 @@
     "ink": {
       "$root": {
         "$value": "{color.neutral.900}",
-        "$description": "Primary text."
+        "$description": "Primary text. Also the dark fill: the primary button, the active nav item, the checked tab, the table head, the solid tag, the black button."
       },
       "muted": {
         "$value": "{color.neutral.600}",
@@ -46,58 +38,14 @@
       },
       "inverse": {
         "$value": "{color.neutral.0}",
-        "$description": "Text on color.surface.inverse."
+        "$description": "Text and icons on an ink fill (the primary button, the dark surfaces)."
       }
     },
-    "primary": {
-      "$value": "{color.neutral.900}",
-      "$description": "Fill of the main action of a view or of a panel: the primary button. Ink, not the accent."
-    },
-    "on-primary": {
-      "$value": "{color.neutral.0}",
-      "$description": "Text and icons placed on a primary fill."
-    },
     "accent": {
-      "$root": {
-        "$value": "{color.orange.500}",
-        "$description": "Fills and marks for the one thing that matters: overdue, conflict, urgent."
-      },
       "ink": {
         "$value": "{color.orange.700}",
         "$description": "Accent as text: overdue dates, current breadcrumb."
       }
-    },
-    "on-accent": {
-      "$value": "{color.neutral.900}",
-      "$description": "Text placed on a accent fill."
-    },
-    "success": {
-      "$root": {
-        "$value": "{color.green.500}",
-        "$description": "Fill for a positive state: done, saved, sent. Use sparingly; it never competes with the accent."
-      },
-      "ink": {
-        "$value": "{color.green.700}",
-        "$description": "Success as text: 'Saved', 'Sent'."
-      }
-    },
-    "on-success": {
-      "$value": "{color.neutral.900}",
-      "$description": "Text placed on a success fill."
-    },
-    "danger": {
-      "$root": {
-        "$value": "{color.red.500}",
-        "$description": "Fill for a destructive action on hover (eis-button--danger). Never decoration."
-      },
-      "ink": {
-        "$value": "{color.red.700}",
-        "$description": "Danger as text and as the border of a danger button."
-      }
-    },
-    "on-danger": {
-      "$value": "{color.neutral.900}",
-      "$description": "Text placed on a danger fill."
     }
   }
 }

@@ -41,8 +41,8 @@ GROUPS = ("colors", "typography", "rounded", "spacing", "motion", "components")
 COMPONENT_PROPS = {"backgroundColor", "textColor", "typography", "rounded", "padding", "size", "height", "width"}
 # Text styles of a scope: DESIGN.md name -> (scope, token that holds the font size).
 SCOPE_TYPE = {"web-hero": ("web", "web.font-size.hero"), "web-cta": ("web", "web.font-size.cta")}
-# Palette groups that DESIGN.md does not list: the roles cover them.
-PRIVATE = ("white", "orange.", "green.", "red.", "pastel")
+# Palette tokens that DESIGN.md does not list: a role covers them (white is surface-panel).
+PRIVATE = ("white", "pastel")
 
 errors: list[str] = []
 

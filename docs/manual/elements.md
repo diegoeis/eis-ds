@@ -100,7 +100,7 @@ Example: a subscribe block of the project, built on the eis-ds panel.
 
 A status MUST be a chip. A chip MAY be a link or open a modal. A chip MUST NOT do an action: an action is a button.
 
-Naming: the orange is **accent** (`--color-accent`, `eis-button--accent`, `eis-chip--accent`), the market name for the brand highlight colour. The main action is **primary** (`--color-primary`, `eis-button--primary`, an ink fill). `eis-button--black` is the same ink fill as a colour, for a dark button that is not the main action (a pressed choice). A remove or delete action is **danger** (`eis-button--danger`). Plain `eis-button` is the default (white).
+Naming: the orange is **accent** (`--color-orange-500`, `eis-button--accent`, `eis-chip--accent`), the market name for the brand highlight colour. The main action is **primary** (`--color-ink`, `eis-button--primary`, an ink fill). `eis-button--black` is the same ink fill as a colour, for a dark button that is not the main action (a pressed choice). A remove or delete action is **danger** (`eis-button--danger`). Plain `eis-button` is the default (white).
 
 ---
 
@@ -118,8 +118,8 @@ Naming: the orange is **accent** (`--color-accent`, `eis-button--accent`, `eis-c
 |---|---|---|
 | `--primary` | The main action of a view, or of a panel that saves on its own (each Save on a settings page). | Use for a secondary action. |
 | `--black` | Ink fill as a colour: a pressed choice, a dark button that is not the main action. | Use for the main action (use `--primary`). |
-| `--danger` | Remove, delete: an action that loses data. A ghost with a red line and red text (`--color-danger-ink`); on hover it fills `--color-danger` with dark text. | Use for anything that does not remove or break. |
-| *(default)* | Secondary actions. White background (`--color-surface-raised`), line border. | — |
+| `--danger` | Remove, delete: an action that loses data. A ghost with a red line and red text (`--color-red-700`); on hover it fills `--color-red-500` with dark text. | Use for anything that does not remove or break. |
+| *(default)* | Secondary actions. White background (`--color-surface-panel`), line border. | — |
 | `--ghost` | Low-emphasis actions next to others (Skip, Clear). | No glow on hover. |
 | `--accent` | Only when the action **is** the accent: record, go live, publish. In the app scope: the main action of the page head (`eis-app-page-head`), e.g. "New task" (layout.md §7, "Page head"). | Rare: one per page, and it counts toward the accent budget. Never "Save" or "Delete". |
 | `--success` | Save, when the page asks for a positive action in green. | Not together with a `--primary` button for the same action. |
@@ -363,7 +363,7 @@ A checkbox can show a mixed state, some of a group checked: set `indeterminate =
 ```
 
 - It is a radio group (not ARIA tabs). Use it to switch the **view** of the current page, 2–4 options.
-- The checked option has the `--color-surface-inverse` fill and `--color-ink-inverse` text, as the current item of a nav. An option under the pointer has the `--color-canvas` fill.
+- The checked option has the `--color-ink` fill and `--color-ink-inverse` text, as the current item of a nav. An option under the pointer has the `--color-canvas` fill.
 - Height 40px, like the default button, input and select: in a toolbar, put tabs next to a default-size button (not `--sm`), and they line up.
 - When the options do not fit the width (narrow screens), they wrap to more rows and each row fills the width. There is never a horizontal scroll.
 - Radius `--rounded-sm`, like buttons, inputs and selects. The selected item uses the inner radius (`--rounded-sm` minus the padding).
@@ -400,7 +400,7 @@ A checkbox can show a mixed state, some of a group checked: set `indeterminate =
 - Every table has a `<caption>` (visually hidden if the panel already has a title).
 - Cells are vertically centred (`th`, `td`: `vertical-align: middle`). Don't override. A row that holds an `eis-disclosure` (a list that opens) aligns its cells to the top instead, so the row's title stays at the top when the list is open, and a disclosure after other content in the cell (a date, a text) keeps `--spacing-sm` above it. The table sets both: write no class.
 - Numbers: `.eis-num` (mono, tabular, right-aligned), including the header cell.
-- Header row (`thead th`): `--color-surface-inverse` background, `--color-ink-inverse` text, label type, inner padding. A scope may change the inline padding of the header to align it with its cells. It never changes the colours.
+- Header row (`thead th`): `--color-ink` background, `--color-ink-inverse` text, label type, inner padding. A scope may change the inline padding of the header to align it with its cells. It never changes the colours.
 - Rows separated by `--color-hairline`. No zebra stripes, no vertical lines.
 - A selected row gets the `--color-surface-selected` background. A row is selected when it has `aria-selected="true"`; a checked checkbox in the row does not select it (a done task is not a selection). Write no class. Every text role passes on it, `--color-ink-muted` included.
 - On narrow screens a table MAY reflow into cards with CSS (`display:block/grid` on `tr`), keeping the HTML a table. If it can't reflow, wrap it in a horizontally scrollable container — the page itself MUST NOT scroll sideways.
@@ -538,7 +538,7 @@ Load the script at the end of `<body>`:
 - A form in a modal: make the `<form>` the body (`<form class="eis-modal__body" method="dialog">`). The submit button in the footer points to the form with `form="<form id>"`. With `method="dialog"`, a submit closes the modal and puts the `value` of the button in `dialog.returnValue`. A page that sends the data itself listens to `submit` and calls `preventDefault()`.
 - `autofocus` on the first field puts the focus there when the modal opens. Without it, the focus goes to the close button.
 - The modal is `--width-500` wide (480px) and never wider than the window minus `--spacing-sm` on each side. `eis-modal--lg` makes it 1.5 × `--width-500` (720px).
-- Look: `--color-surface-panel`, a 1px `--color-hairline`, `--rounded-lg`, no shadow. The head takes `--color-surface-head`, as the head of a panel. The backdrop is `--color-surface-inverse` at 24% and blurs the page by half of `--spacing-xs`.
+- Look: `--color-surface-panel`, a 1px `--color-hairline`, `--rounded-lg`, no shadow. The head takes `--color-surface-head`, as the head of a panel. The backdrop is `--color-ink` at 24% and blurs the page by half of `--spacing-xs`.
 - The modal fades in and rises by `--spacing-xs` when it opens. With `prefers-reduced-motion: reduce` it opens with no motion.
 - While a modal is open, the page under it does not scroll.
 
@@ -573,7 +573,7 @@ Load the script at the end of `<body>`:
 - Breadcrumb is `<nav>` + `<ol>`. The current item has `aria-current="page"` and shows in `--color-accent-ink`.
 - Every `<a>` is underlined and turns `--color-accent-ink` on hover. This is the base style: you get it with no class. Never remove the underline from a link in text.
 - `.eis-link` makes a link in running text quieter: `--color-ink` text with a `--color-hairline` underline. On hover the text and the underline turn `--color-accent-ink`.
-- Use `--color-accent-ink`, not `--color-accent`, for link text: `--color-accent` fails contrast as text (3.1:1 on `--color-surface-panel`).
+- Use `--color-accent-ink`, not `--color-orange-500`, for link text: `--color-orange-500` fails contrast as text (3.1:1 on `--color-surface-panel`).
 - Exceptions, set by the component: `.eis-button` links look like buttons, and navigation menus (`.eis-app-nav`, the web header and doc nav) have no underline because the whole item is the target.
 
 ## Lists and avatar
@@ -719,12 +719,12 @@ A helper class changes one aspect of a component: its margin, its padding, its b
 
 The properties are logical: in a right-to-left page, `r` and `l` change sides. Pick the step by its job (tokens-usage.md §3). Use `xl` to `xxxl` only in the page layout, never inside a component.
 
-**Background.** `eis-bg-<role>` sets the background colour to a fill role: `canvas`, `surface-panel`, `surface-raised`, `surface-head`, `surface-selected`, `surface-hover`, `surface-inverse`, `primary`, `accent`, `success`, `danger`. `eis-bg-category-<hue>` sets a category colour: `pink`, `terracotta`, `yellow`, `green`, `aqua`, `blue`, `lilac`. `eis-bg-none` removes the background (`transparent`). Text roles (`ink`, `on-*`) and the hairline have no background helper. The rules of each colour still apply: put the paired text colour on it (tokens-usage.md §1, "Pairing quick-reference") and keep the accent budget.
+**Background.** `eis-bg-<colour>` sets the background colour to a fill: the roles `canvas`, `surface-panel`, `surface-head`, `surface-selected`, `surface-hover` and `ink` (the dark fill), and the accent and status fills `orange-500`, `green-500`, `red-500`. `eis-bg-category-<hue>` sets a category colour: `pink`, `terracotta`, `yellow`, `green`, `aqua`, `blue`, `lilac`. `eis-bg-none` removes the background (`transparent`). The other text roles (`ink-muted`, `ink-inverse`, `accent-ink`) and the hairline have no background helper. The rules of each colour still apply: put the paired text colour on it (tokens-usage.md §1, "Pairing quick-reference") and keep the accent budget.
 
 **Border.** `eis-border` draws a solid line on the four sides: `--border-width-100` in `--color-hairline`. Add a class to change it:
 
 - `eis-border-<width>` sets the width to a `--border-width-*` token: `eis-border-100` (1px, the only weight today).
-- `eis-border-<colour>` sets the colour to a line role: `hairline`, `ink`, `ink-muted`, `ink-inverse`, `accent`, `accent-ink`, `success`, `success-ink`, `danger`, `danger-ink`. It also changes the line that the component draws itself (`<div class="eis-panel eis-border-ink">`).
+- `eis-border-<colour>` sets the colour to a line role (`hairline`, `ink`, `ink-muted`, `ink-inverse`, `accent-ink`) or to an accent or status colour (`orange-500`, `orange-700`, `green-500`, `green-700`, `red-500`, `red-700`). It also changes the line that the component draws itself (`<div class="eis-panel eis-border-ink">`).
 - `eis-border-0` removes every border of the element. It does not remove the lines of its parts (the line under `eis-panel__head`).
 
 Every border is still `--color-hairline` by default. Use another colour only for a reason you can state.

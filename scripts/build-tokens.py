@@ -232,12 +232,14 @@ def build_helpers(tokens: dict) -> str:
         return [var_name(n)[len(var_name(prefix[:-1])) + 1:] for n in tokens if n.startswith(prefix)]
 
     roles = [var_name(n)[len("--color-"):] for n, t in tokens.items() if n.startswith("color.") and is_role(t)]
-    # text and line roles: a role with the segment "ink", an "on-" role, the hairline
-    text_or_line = [r for r in roles if "ink" in r.split("-") or r.startswith("on-") or r == "hairline"]
-    fills = [r for r in roles if r not in text_or_line]
-    statuses = [r for r in fills if not (r == "canvas" or r == "primary" or r.startswith("surface-"))]
+    # text and line roles: a role with the segment "ink", the hairline. Ink is also the dark fill
+    text_or_line = [r for r in roles if "ink" in r.split("-") or r == "hairline"]
+    fills = [r for r in roles if r not in text_or_line] + ["ink"]
+    # the accent and status colours have no role (same value in every context): their primitives.
+    # Step 500 is the fill, every step is a line colour
+    status = [f"{hue}-{step}" for hue in ("orange", "green", "red") for step in group(f"color.{hue}.")]
     categories = ["category-" + c for c in group("color.category.")]
-    lines_ = ["hairline"] + [r for r in roles if "ink" in r.split("-")] + statuses
+    lines_ = ["hairline"] + [r for r in roles if "ink" in r.split("-")] + status
     spacing = group("spacing.")
     widths = group("border.width.")
 
@@ -250,8 +252,8 @@ def build_helpers(tokens: dict) -> str:
         for side, suffix in SIDES:
             for step, value in [("0", "0")] + [(s, f"var(--spacing-{s})") for s in spacing]:
                 out.append(rule(f".eis-{short}{side}-{step}", f"{prop}{suffix}: {value} !important"))
-    out.append("/* background: the fill roles, the category colours, none */")
-    for name in fills + categories:
+    out.append("/* background: the fill roles (ink is the dark fill), the accent and status fills, the category colours, none */")
+    for name in fills + [c for c in status if c.endswith("-500")] + categories:
         out.append(rule(f".eis-bg-{name}", f"background-color: var(--color-{name}) !important"))
     out.append(rule(".eis-bg-none", "background: transparent !important"))
     out.append("/* border: eis-border draws a solid line on the four sides (--border-width-100, --color-hairline).\n"

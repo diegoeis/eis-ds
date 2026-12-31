@@ -86,9 +86,7 @@
   letter-spacing: var(--font-letter-spacing-wide);
 }
 
-.eis-web-toc a:hover {
-  border-color: var(--color-ink-muted);
-}
+.eis-web-toc a:hover {border-color: var(--color-ink-muted);}
 
 .eis-web-doc {
   display: grid;
@@ -115,9 +113,7 @@
   margin-bottom: var(--spacing-xs);
 }
 
-.eis-web-doc > header p {
-  color: var(--color-ink-muted);
-}
+.eis-web-doc > header p {color: var(--color-ink-muted);}
 
 .eis-web-doc > div {
   display: flex;
@@ -139,9 +135,7 @@
   padding-block: var(--spacing-xs);
 }
 
-.eis-web-spec td code {
-  color: var(--color-ink);
-}
+.eis-web-spec td code {color: var(--color-ink);}
 
 .eis-web-spec .eis-web-pass {
   color: var(--color-ink);
@@ -165,13 +159,9 @@
   font-weight: var(--font-weight-medium);
 }
 
-.eis-web-scroll {
-  overflow-x: auto;
-}
+.eis-web-scroll {overflow-x: auto;}
 
-.eis-web-scroll > table {
-  min-width: 560px;
-}
+.eis-web-scroll > table {min-width: 560px;}
 
 .eis-web-docfoot {
   border-top: var(--border-width-100) solid var(--color-hairline);
@@ -184,13 +174,9 @@
 
 @media (max-width:960px) {
   .eis-web-intro,
-  .eis-web-doc {
-    grid-template-columns: minmax(0,1fr);
-  }
+  .eis-web-doc {grid-template-columns: minmax(0,1fr);}
 
-  .eis-web-doc {
-    gap: var(--spacing-sm);
-  }
+  .eis-web-doc {gap: var(--spacing-sm);}
 }
 
 .eis-web-docnav {
@@ -218,9 +204,7 @@
 }
 
 @media (max-width:420px) {
-  .eis-web-docnav ul a {
-    padding: var(--spacing-xs);
-  }
+  .eis-web-docnav ul a {padding: var(--spacing-xs);}
 }
 
 .eis-web-docnav ul a {
@@ -257,9 +241,7 @@
   overflow: hidden;
 }
 
-.eis-web-wrap {
-  padding-inline: clamp(var(--spacing-sm),4vw,var(--spacing-lg));
-}
+.eis-web-wrap {padding-inline: clamp(var(--spacing-sm),4vw,var(--spacing-lg));}
 
 .eis-web-grid {
   display: grid;
@@ -293,13 +275,9 @@
   gap: calc(var(--spacing-xs)/2);
 }
 
-.eis-web-header__meta span:first-child {
-  color: var(--color-ink-muted);
-}
+.eis-web-header__meta span:first-child {color: var(--color-ink-muted);}
 
-.eis-web-header nav {
-  grid-column: span 4;
-}
+.eis-web-header nav {grid-column: span 4;}
 
 .eis-web-header nav ul {
   list-style: none;
@@ -316,9 +294,7 @@
   text-decoration: none;
 }
 
-.eis-web-header nav a:hover {
-  color: var(--color-accent-ink);
-}
+.eis-web-header nav a:hover {color: var(--color-accent-ink);}
 
 .eis-web-header__cta {
   grid-column: span 2;
@@ -398,9 +374,7 @@
   color: var(--color-ink);
 }
 
-:is(.eis-web-hero, [class^="eis-web-hero--"], [class*=" eis-web-hero--"]) h1 a:hover {
-  color: var(--color-accent-ink);
-}
+:is(.eis-web-hero, [class^="eis-web-hero--"], [class*=" eis-web-hero--"]) h1 a:hover {color: var(--color-accent-ink);}
 
 /* top row: chips (links to category pages) at the left, a back link at the right edge. When the two do not fit,
    wrap-reverse puts the back link's line on top, still at the right, and the chips under it */
@@ -432,14 +406,10 @@
   color: var(--color-ink-muted);
 }
 
-.eis-web-hero__back:hover {
-  color: var(--color-accent-ink);
-}
+.eis-web-hero__back:hover {color: var(--color-accent-ink);}
 
 /* --plain: a hero with no line art. Its own bottom space and a smaller and tighter title */
-.eis-web-hero--plain {
-  padding-bottom: var(--spacing-lg);
-}
+.eis-web-hero--plain {padding-bottom: var(--spacing-lg);}
 
 .eis-web-hero--plain h1 {
   font-size: clamp(var(--font-size-700),7vw,var(--web-font-size-hero));
@@ -448,9 +418,7 @@
 
 /* --article: the head of an article or a content page. __top, the title, __lead, then __meta under a hairline.
    No index, no line art, no rule under the title. Put it in eis-web-inverse for a dark head */
-.eis-web-hero--article {
-  padding-bottom: var(--spacing-lg);
-}
+.eis-web-hero--article {padding-bottom: var(--spacing-lg);}
 
 .eis-web-hero--article h1 {
   margin-top: var(--spacing-sm);
@@ -463,9 +431,7 @@
   text-wrap: balance;
 }
 
-.eis-web-hero--article .eis-web-hero__lead {
-  margin-top: var(--spacing-md);
-}
+.eis-web-hero--article .eis-web-hero__lead {margin-top: var(--spacing-md);}
 
 .eis-web-hero--article .eis-web-hero__meta {
   grid-column: 1 / span 8;
@@ -474,13 +440,9 @@
   border-top: var(--border-width-100) solid var(--color-hairline);
 }
 
-.eis-web-hero--article .eis-web-hero__meta dt {
-  margin-bottom: var(--spacing-xs);
-}
+.eis-web-hero--article .eis-web-hero__meta dt {margin-bottom: var(--spacing-xs);}
 
-.eis-web-hero--article .eis-web-hero__meta dd {
-  color: var(--color-ink-muted);
-}
+.eis-web-hero--article .eis-web-hero__meta dd {color: var(--color-ink-muted);}
 
 /* ---------- inverse: a dark section of a web page (the head of an article, a dark band). It swaps the shared roles
    to neutral primitives, so every element and component inside works with no dark variant: primary buttons turn
@@ -515,14 +477,10 @@
   counter-reset: eis-web-prose-h2;
 }
 
-.eis-web-prose > * + * {
-  margin-top: calc(var(--spacing-xs) * 3);
-}
+.eis-web-prose > * + * {margin-top: calc(var(--spacing-xs) * 3);}
 
 .eis-web-prose > h2 + *,
-.eis-web-prose > h3 + * {
-  margin-top: var(--spacing-sm);
-}
+.eis-web-prose > h3 + * {margin-top: var(--spacing-sm);}
 
 .eis-web-prose h2 {
   counter-increment: eis-web-prose-h2;
@@ -550,9 +508,7 @@
   font-size: var(--font-size-400);
 }
 
-.eis-web-prose strong {
-  font-weight: var(--font-weight-medium);
-}
+.eis-web-prose strong {font-weight: var(--font-weight-medium);}
 
 .eis-web-prose ul,
 .eis-web-prose ol {
@@ -561,9 +517,7 @@
   padding-inline-start: var(--spacing-md);
 }
 
-.eis-web-prose li::marker {
-  color: var(--color-ink-muted);
-}
+.eis-web-prose li::marker {color: var(--color-ink-muted);}
 
 .eis-web-prose :not(pre) > code {
   font-size: var(--font-size-300);
@@ -584,9 +538,7 @@
   line-height: var(--font-line-height-normal);
 }
 
-.eis-web-prose pre code {
-  font-size: inherit;
-}
+.eis-web-prose pre code {font-size: inherit;}
 
 .eis-web-prose blockquote {
   padding-left: var(--spacing-md);
@@ -611,9 +563,7 @@
   color: var(--color-ink-muted);
 }
 
-.eis-web-prose hr {
-  margin-block: var(--spacing-lg);
-}
+.eis-web-prose hr {margin-block: var(--spacing-lg);}
 
 /* ---------- post: one entry of a list of posts. Parts: __index, __date, __title (a link), __excerpt, __meta
    (__tags + chips) ---------- */
@@ -645,9 +595,7 @@
   color: var(--color-ink);
 }
 
-.eis-web-post__title a:hover {
-  color: var(--color-accent-ink);
-}
+.eis-web-post__title a:hover {color: var(--color-accent-ink);}
 
 .eis-web-post__excerpt {
   color: var(--color-ink-muted);
@@ -675,9 +623,7 @@
 /* list of posts: rows split by a hairline, on the 12-column grid. Index | date | title + excerpt | tags and chips.
    The whole row is the link: the title link stretches over the row (::after), so there is one <a> per row and no
    nested links. On row hover the title takes the accent ink */
-:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) {
-  border-top: var(--border-width-100) solid var(--color-hairline);
-}
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) {border-top: var(--border-width-100) solid var(--color-hairline);}
 
 :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) > li {
   position: relative;
@@ -691,9 +637,7 @@
   inset: 0;
 }
 
-:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) > li:hover .eis-web-post__title a {
-  color: var(--color-accent-ink);
-}
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) > li:hover .eis-web-post__title a {color: var(--color-accent-ink);}
 
 :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post {
   grid-template-columns: repeat(12,minmax(0,1fr));
@@ -719,9 +663,7 @@
   letter-spacing: var(--font-letter-spacing-tight);
 }
 
-:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__excerpt {
-  grid-column: 4 / span 5;
-}
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__excerpt {grid-column: 4 / span 5;}
 
 :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__meta {
   grid-column: 10 / span 3;
@@ -737,9 +679,7 @@
   align-items: flex-end;
 }
 
-:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__tags li + li::before {
-  content: none;
-}
+:is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__tags li + li::before {content: none;}
 
 /* --compact: related posts under an article. Smaller rows. Hover and focus paint the row (::before, --spacing-xs
    wider at each side, under the text); muted text takes --color-ink on the hover surface (muted fails on it, 4.3:1).
@@ -749,13 +689,9 @@
   padding-block: var(--spacing-sm);
 }
 
-.eis-web-post-list--compact > li:last-child {
-  border-bottom: 0;
-}
+.eis-web-post-list--compact > li:last-child {border-bottom: 0;}
 
-.eis-web-post-list--compact .eis-web-post__title {
-  font-size: var(--font-size-500);
-}
+.eis-web-post-list--compact .eis-web-post__title {font-size: var(--font-size-500);}
 
 .eis-web-post-list--compact > li::before {
   content: "";
@@ -765,21 +701,13 @@
   border-radius: var(--rounded-sm);
 }
 
-.eis-web-post-list--compact > li:hover {
-  --color-ink-muted: var(--color-ink);
-}
+.eis-web-post-list--compact > li:hover {--color-ink-muted: var(--color-ink);}
 
-.eis-web-post-list--compact > li:hover::before {
-  background: var(--color-surface-hover);
-}
+.eis-web-post-list--compact > li:hover::before {background: var(--color-surface-hover);}
 
-.eis-web-post-list--compact .eis-web-post__title a:focus-visible {
-  outline: 0;
-}
+.eis-web-post-list--compact .eis-web-post__title a:focus-visible {outline: 0;}
 
-.eis-web-post-list--compact > li:has(a:focus-visible)::before {
-  outline: calc(var(--border-width-100) * 2) solid var(--color-ink);
-}
+.eis-web-post-list--compact > li:has(a:focus-visible)::before {outline: calc(var(--border-width-100) * 2) solid var(--color-ink);}
 
 /* list head: the label of a list at the left, a count or a link at the right */
 .eis-web-listhead {
@@ -803,9 +731,7 @@
   column-gap: var(--spacing-sm);
 }
 
-.eis-web-section__head>* {
-  grid-column: 1 / span 5;
-}
+.eis-web-section__head>* {grid-column: 1 / span 5;}
 
 .eis-web-section__head:not(:has(>p)) {
   grid-column: 1 / span 5;
@@ -831,13 +757,9 @@
   color: var(--color-ink-muted);
 }
 
-.eis-web-section__body {
-  grid-column: 7 / span 6;
-}
+.eis-web-section__body {grid-column: 7 / span 6;}
 
-.eis-web-section__head:has(>p) + .eis-web-section__body {
-  margin-top: var(--spacing-md);
-}
+.eis-web-section__head:has(>p) + .eis-web-section__body {margin-top: var(--spacing-md);}
 
 .eis-web-numbered {
   list-style: none;
@@ -846,9 +768,7 @@
   column-gap: var(--spacing-md);
 }
 
-.eis-web-section__head ~ .eis-web-numbered {
-  margin-top: var(--spacing-md);
-}
+.eis-web-section__head ~ .eis-web-numbered {margin-top: var(--spacing-md);}
 
 .eis-web-numbered li {
   display: grid;
@@ -899,9 +819,7 @@
   display: grid;
 }
 
-.eis-web-card__figure {
-  place-items: end start;
-}
+.eis-web-card__figure {place-items: end start;}
 
 .eis-web-card__figure > span {
   font-family: var(--font-family-mono);
@@ -928,9 +846,7 @@
   font-size: var(--font-size-400);
 }
 
-.eis-web-card__body p {
-  color: var(--color-ink-muted);
-}
+.eis-web-card__body p {color: var(--color-ink-muted);}
 
 .eis-web-card__body>:is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
   justify-self: start;
@@ -960,9 +876,7 @@
   line-height: var(--font-line-height-tight);
 }
 
-.eis-web-proof dd + dd {
-  color: var(--color-ink-muted);
-}
+.eis-web-proof dd + dd {color: var(--color-ink-muted);}
 
 .eis-web-plans {
   display: grid;
@@ -976,9 +890,7 @@
   flex-direction: column;
 }
 
-.eis-web-plan > .eis-panel__body {
-  flex: 1;
-}
+.eis-web-plan > .eis-panel__body {flex: 1;}
 
 .eis-web-plan h3 {
   font-weight: var(--font-weight-regular);
@@ -1012,9 +924,7 @@
   color: var(--color-ink);
 }
 
-.eis-web-faq {
-  margin-top: var(--spacing-md);
-}
+.eis-web-faq {margin-top: var(--spacing-md);}
 
 .eis-web-faq p {
   padding: 0 var(--spacing-sm) var(--spacing-sm);
@@ -1121,9 +1031,7 @@
   letter-spacing: var(--font-letter-spacing-wide);
 }
 
-.eis-web-steps p {
-  color: var(--color-ink-muted);
-}
+.eis-web-steps p {color: var(--color-ink-muted);}
 
 .eis-web-code {
   margin-top: var(--spacing-md);
@@ -1137,13 +1045,9 @@
   line-height: var(--font-line-height-normal);
 }
 
-.eis-web-code .c {
-  color: var(--color-neutral-400);
-}
+.eis-web-code .c {color: var(--color-neutral-400);}
 
-.eis-web-code .s {
-  color: var(--color-accent);
-}
+.eis-web-code .s {color: var(--color-accent);}
 
 .eis-web-cta {
   padding-block: var(--spacing-lg);
@@ -1186,9 +1090,7 @@
   color: var(--color-ink-muted);
 }
 
-.eis-web-footer nav {
-  grid-column: span 4;
-}
+.eis-web-footer nav {grid-column: span 4;}
 
 .eis-web-footer nav ul {
   list-style: none;
@@ -1201,9 +1103,7 @@
   color: var(--color-ink);
 }
 
-.eis-web-footer nav a:hover {
-  color: var(--color-accent-ink);
-}
+.eis-web-footer nav a:hover {color: var(--color-accent-ink);}
 
 .eis-web-footer__up {
   grid-column: span 2;
@@ -1233,18 +1133,12 @@
   margin-top: var(--spacing-xs);
 }
 
-.eis-web-arrow:hover {
-  border-color: var(--color-ink);
-}
+.eis-web-arrow:hover {border-color: var(--color-ink);}
 
 @media (max-width:1024px) {
-  .eis-web-brand {
-    grid-column: span 6;
-  }
+  .eis-web-brand {grid-column: span 6;}
 
-  .eis-web-header__meta {
-    display: none;
-  }
+  .eis-web-header__meta {display: none;}
 
   .eis-web-header nav {
     grid-column: 1 / -1;
@@ -1258,60 +1152,42 @@
     gap: var(--spacing-xs) var(--spacing-sm);
   }
 
-  .eis-web-header__cta {
-    grid-column: span 6;
-  }
+  .eis-web-header__cta {grid-column: span 6;}
 
   :is(.eis-web-hero, [class^="eis-web-hero--"], [class*=" eis-web-hero--"]) h1,
   .eis-web-hero__meta,
   .eis-web-hero__lead,
   .eis-web-hero__sub,
-  .eis-web-hero__actions {
-    grid-column: 1 / -1;
-  }
+  .eis-web-hero__actions {grid-column: 1 / -1;}
 
-  .eis-web-hero__meta {
-    grid-template-columns: repeat(4,minmax(0,1fr));
-  }
+  .eis-web-hero__meta {grid-template-columns: repeat(4,minmax(0,1fr));}
 
   .eis-web-section__head,
   .eis-web-section__head:not(:has(>p)),
   .eis-web-section__head>*,
   .eis-web-section__head>p,
-  .eis-web-section__body {
-    grid-column: 1 / -1;
-  }
+  .eis-web-section__body {grid-column: 1 / -1;}
 
   .eis-web-section__head>p {
     grid-row: auto;
     margin-top: var(--spacing-sm);
   }
 
-  .eis-web-section__body {
-    margin-top: var(--spacing-md);
-  }
+  .eis-web-section__body {margin-top: var(--spacing-md);}
 
   .eis-web-cta h2,
-  .eis-web-cta__actions {
-    grid-column: 1 / -1;
-  }
+  .eis-web-cta__actions {grid-column: 1 / -1;}
 
   .eis-web-cta__actions {
     justify-content: flex-start;
     margin-top: var(--spacing-md);
   }
 
-  .eis-web-lines {
-    margin-top: var(--spacing-md);
-  }
+  .eis-web-lines {margin-top: var(--spacing-md);}
 
-  .eis-web-hero--article .eis-web-hero__meta {
-    grid-column: 1 / -1;
-  }
+  .eis-web-hero--article .eis-web-hero__meta {grid-column: 1 / -1;}
 
-  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__date {
-    grid-column: 2 / span 3;
-  }
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__date {grid-column: 2 / span 3;}
 
   :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__title,
   :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__excerpt {
@@ -1332,23 +1208,15 @@
     align-items: baseline;
   }
 
-  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__tags li + li::before {
-    content: "·";
-  }
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__tags li + li::before {content: "·";}
 }
 
 @media (max-width:760px) {
-  .eis-web-sheet {
-    --eis-web-gap: calc(var(--spacing-sm) + var(--spacing-xs));
-  }
+  .eis-web-sheet {--eis-web-gap: calc(var(--spacing-sm) + var(--spacing-xs));}
 
-  .eis-web-numbered {
-    grid-template-columns: minmax(0,1fr);
-  }
+  .eis-web-numbered {grid-template-columns: minmax(0,1fr);}
 
-  .eis-web-hero__meta {
-    grid-template-columns: 1fr 1fr;
-  }
+  .eis-web-hero__meta {grid-template-columns: 1fr 1fr;}
 
   .eis-web-steps {
     grid-template-columns: minmax(0,1fr);
@@ -1375,44 +1243,28 @@
   }
 
   .eis-web-footer dl,
-  .eis-web-footer nav {
-    grid-column: 1 / -1;
-  }
+  .eis-web-footer nav {grid-column: 1 / -1;}
 
-  .eis-web-footer__up {
-    display: none;
-  }
+  .eis-web-footer__up {display: none;}
 
-  .eis-web-code {
-    padding: var(--spacing-sm);
-  }
+  .eis-web-code {padding: var(--spacing-sm);}
 
-  .eis-web-hero--article .eis-web-hero__lead {
-    font-size: var(--font-size-400);
-  }
+  .eis-web-hero--article .eis-web-hero__lead {font-size: var(--font-size-400);}
 
   .eis-web-prose pre {
     padding: var(--spacing-sm);
     font-size: var(--font-size-200);
   }
 
-  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post {
-    grid-template-columns: var(--spacing-lg) minmax(0,1fr);
-  }
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post {grid-template-columns: var(--spacing-lg) minmax(0,1fr);}
 
-  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__date {
-    grid-column: 2;
-  }
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) .eis-web-post__date {grid-column: 2;}
 
-  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) > li {
-    padding-block: var(--spacing-sm);
-  }
+  :is(.eis-web-post-list, [class^="eis-web-post-list--"], [class*=" eis-web-post-list--"]) > li {padding-block: var(--spacing-sm);}
 }
 
 @media (max-width:420px) {
-  .eis-web-header__cta {
-    display: none;
-  }
+  .eis-web-header__cta {display: none;}
 
   .eis-web-hero__actions :is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]) {
     flex: 1 1 100%;

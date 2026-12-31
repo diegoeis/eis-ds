@@ -6,6 +6,9 @@ src/ is for people. dist/ is for browsers: scripts/build-css.py minifies it. The
 - One selector per line in a selector list. The "{" is on the line of the last selector.
 - One declaration per line, with an indent of 2 spaces, and a space after the ":".
 - The "}" is on its own line. One blank line between blocks.
+- A block with one declaration only is on one line, with the braces next to it:
+  ".eis-py-xl {padding-block: var(--spacing-xl) !important;}". In a selector list, the last
+  selector line holds it. A block with a comment in it keeps one declaration per line.
 - The content of an at-rule block (@media, @starting-style) has one more indent.
 - Comments stay where they are. A comment on its own line stays next to the block below it.
   A comment at the end of a rule line goes above that rule. A comment at the end of a
@@ -18,7 +21,7 @@ Usage:
   python3 scripts/format-css.py --check   exit 1 if a CSS file in src/ (generated files too) is not formatted
 
 A generated file (first line has "GENERATED") is not written here: its generator writes the
-format. --check reads it too, so a generator that writes another format fails the check.
+format with format_css() of this script. --check reads it too, so a generator that writes another format fails the check.
 
 Standard library only.
 """
@@ -188,6 +191,12 @@ def comment_lines(c: Comment, ind: str) -> list[str]:
     return [ind + lines[0]] + lines[1:]
 
 
+def one_line(block: Block) -> bool:
+    """A block with one declaration and no comment goes on one line."""
+    return (len(block.items) == 1 and isinstance(block.items[0], Decl)
+            and not block.items[0].trailing and not block.items[0].text.startswith("@"))
+
+
 def render(items: list, level: int = 0) -> list[str]:
     ind = INDENT * level
     out: list[str] = []
@@ -216,9 +225,13 @@ def render(items: list, level: int = 0) -> list[str]:
             else:
                 sels = split_selectors(item.prelude)
                 head = [f"{ind}{s}," for s in sels[:-1]] + [f"{ind}{sels[-1]} {{"]
-            out.extend(head)
-            out.extend(render(item.items, level + 1))
-            out.append(f"{ind}}}")
+            if one_line(item):  # one declaration only: "selector {declaration;}"
+                out.extend(head[:-1])
+                out.append(f"{head[-1]}{decl_text(item.items[0].text)};}}")
+            else:
+                out.extend(head)
+                out.extend(render(item.items, level + 1))
+                out.append(f"{ind}}}")
         prev = item
     return out
 

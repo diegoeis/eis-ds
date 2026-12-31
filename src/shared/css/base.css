@@ -5,9 +5,7 @@
 /* ---------- base ---------- */
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-}
+*::after {box-sizing: border-box;}
 
 * {
   margin: 0;
@@ -28,17 +26,11 @@ body {
 
 /* lists: a bare <ul>/<ol> is a text list, with its markers. An element built on a list removes them in its own rule.
    :where keeps this at zero specificity, so any element rule wins */
-:where(ul) {
-  list-style: disc;
-}
+:where(ul) {list-style: disc;}
 
-:where(ol) {
-  list-style: decimal;
-}
+:where(ol) {list-style: decimal;}
 
-:where(ul,ol) {
-  padding-inline-start: var(--spacing-md);
-}
+:where(ul,ol) {padding-inline-start: var(--spacing-md);}
 
 table {
   border-collapse: collapse;
@@ -46,9 +38,7 @@ table {
 }
 
 th,
-td {
-  vertical-align: middle;
-}
+td {vertical-align: middle;}
 
 button,
 input,
@@ -69,9 +59,7 @@ code {
 }
 
 /* components that set display must not show hidden elements */
-[hidden] {
-  display: none !important;
-}
+[hidden] {display: none !important;}
 
 .eis-visually-hidden {
   position: absolute;
@@ -167,9 +155,7 @@ code {
   transition: color .12s linear,text-decoration-color .12s linear;
 }
 
-:where(a):hover {
-  color: var(--color-accent-ink);
-}
+:where(a):hover {color: var(--color-accent-ink);}
 
 .eis-link {
   color: var(--color-ink);

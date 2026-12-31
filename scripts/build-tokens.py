@@ -26,6 +26,7 @@ Scope rules:
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import sys
@@ -33,6 +34,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
+
+
+def _load_formatter():
+    """format_css() of scripts/format-css.py: the one place that sets the readable format of src/."""
+    spec = importlib.util.spec_from_file_location("format_css", Path(__file__).with_name("format-css.py"))
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # dataclasses in it look the module up
+    spec.loader.exec_module(module)
+    return module.format_css
+
+
+format_css = _load_formatter()
 
 TYPES = {"color", "dimension", "fontFamily", "fontWeight", "number", "duration",
          "cubicBezier", "typography", "border", "shadow", "strokeStyle", "gradient", "transition"}
@@ -204,12 +217,12 @@ def build_css(tokens: dict, scope: str) -> str:
                            ("\n  text-transform: uppercase;" if name.endswith(("label", "button")) else "") + "\n}")
             continue
         top = name.split(".")[0]
-        if top != group:  # readable format (scripts/format-css.py): a blank line above each group but the first
+        if top != group:  # a blank line above each group but the first
             lines.append(f"{'' if group is None else chr(10)}  /* {top} */")
             group = top
         lines.append(f"  {var_name(name)}: {css_value(tok['value'], tok['type'])};")
     lines.append("}\n")
-    return "\n".join(lines) + ("\n/* text styles */\n" + "\n\n".join(classes) + "\n" if classes else "")
+    return format_css("\n".join(lines) + ("\n/* text styles */\n" + "\n\n".join(classes) + "\n" if classes else ""))
 
 
 # Helper classes: one aspect, one value, from the shared tokens (docs/manual/elements.md, "Labels and helpers").
@@ -224,7 +237,7 @@ def is_role(tok: dict) -> bool:
 
 
 def rule(selector: str, declaration: str) -> str:
-    return f"{selector} {{\n  {declaration};\n}}"
+    return f"{selector} {{{declaration};}}"
 
 
 def build_helpers(tokens: dict) -> str:
@@ -263,9 +276,8 @@ def build_helpers(tokens: dict) -> str:
     for name in lines_:
         out.append(rule(f".eis-border-{name}", f"border-color: var(--color-{name}) !important"))
     out.append(rule(".eis-border-0", "border: 0 !important"))
-    # readable format (scripts/format-css.py): a blank line between blocks. A group comment sits on its first rule
-    text = "\n".join(out)
-    return re.sub(r"\}\n(?=[./])", "}\n\n", text) + "\n"
+    # format_css: a blank line between blocks. A group comment with no blank line below sits on its first rule
+    return format_css("\n".join(out))
 
 
 def scopes() -> list[str]:

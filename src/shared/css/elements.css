@@ -46,13 +46,9 @@
 
 /* the panel's title: label type, in ink (it names the panel, it is not a muted label) */
 /* mono in the head takes ink: --color-ink-muted fails on --color-surface-head (3.8:1). eis-label is already ink */
-.eis-panel__head .eis-mono {
-  color: var(--color-ink);
-}
+.eis-panel__head .eis-mono {color: var(--color-ink);}
 
-.eis-panel__head .eis-chip--outline {
-  --fg: var(--color-ink);
-}
+.eis-panel__head .eis-chip--outline {--fg: var(--color-ink);}
 
 .eis-panel__title {
   margin: 0;
@@ -82,26 +78,18 @@
 }
 
 /* body and footer share one gap, no double padding */
-.eis-panel__body + .eis-panel__footer {
-  padding-top: 0;
-}
+.eis-panel__body + .eis-panel__footer {padding-top: 0;}
 
 /* helper: a child of the body that touches the panel edges (no side padding; none above it
    when first, none below it when last). For a quoted block, a strip, an image */
 .eis-panel__body > .eis-bleed,
-.eis-panel__section > .eis-bleed {
-  margin-inline: calc(var(--spacing-sm) * -1);
-}
+.eis-panel__section > .eis-bleed {margin-inline: calc(var(--spacing-sm) * -1);}
 
 .eis-panel__body > .eis-bleed:first-child,
-.eis-panel__section > .eis-bleed:first-child {
-  margin-top: calc(var(--spacing-sm) * -1);
-}
+.eis-panel__section > .eis-bleed:first-child {margin-top: calc(var(--spacing-sm) * -1);}
 
 .eis-panel__body > .eis-bleed:last-child,
-.eis-panel__section > .eis-bleed:last-child {
-  margin-bottom: calc(var(--spacing-sm) * -1);
-}
+.eis-panel__section > .eis-bleed:last-child {margin-bottom: calc(var(--spacing-sm) * -1);}
 
 /* section: one whole part of a body that has two or more parts. Its title (h3.eis-label) and its content
    stack with the body gap. A hairline to the panel edges splits two sections: no <hr> between them */
@@ -119,9 +107,7 @@
 }
 
 /* the title of a section: label type one step up, as the heading of a disclosure, so it reads above the field labels */
-.eis-panel__section > .eis-label:first-child {
-  font-size: var(--font-size-200);
-}
+.eis-panel__section > .eis-label:first-child {font-size: var(--font-size-200);}
 
 /* ---------- button: rectangle, uppercase mono. Acts. ---------- */
 :is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]) {
@@ -207,9 +193,7 @@
   --glow: var(--color-danger);
 }
 
-.eis-button--danger:hover {
-  color: var(--color-on-danger);
-}
+.eis-button--danger:hover {color: var(--color-on-danger);}
 
 .eis-button--ghost {
   --bg: transparent;
@@ -235,13 +219,9 @@
   padding: 0;
 }
 
-.eis-button--icon.eis-button--sm {
-  min-width: var(--spacing-md);
-}
+.eis-button--icon.eis-button--sm {min-width: var(--spacing-md);}
 
-.eis-button--icon.eis-button--lg {
-  min-width: calc(var(--spacing-md) * 1.5);
-}
+.eis-button--icon.eis-button--lg {min-width: calc(var(--spacing-md) * 1.5);}
 
 :is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]):disabled {
   opacity: .4;
@@ -254,9 +234,7 @@
   box-shadow: none;
 }
 
-.eis-button--ghost:hover {
-  box-shadow: none;
-}
+.eis-button--ghost:hover {box-shadow: none;}
 
 /* ---------- chip: pill, sentence case. Describes a state, a category or a code. It never acts.
    A <span> chip has the default cursor and no hover. A chip can also be a link (<a>, it goes to a page) or a
@@ -327,33 +305,19 @@
 }
 
 /* category colours: tell groups apart, never a state. --pastel mixes the same hue with white */
-.eis-chip--pink {
-  --hue: var(--color-category-pink);
-}
+.eis-chip--pink {--hue: var(--color-category-pink);}
 
-.eis-chip--terracotta {
-  --hue: var(--color-category-terracotta);
-}
+.eis-chip--terracotta {--hue: var(--color-category-terracotta);}
 
-.eis-chip--yellow {
-  --hue: var(--color-category-yellow);
-}
+.eis-chip--yellow {--hue: var(--color-category-yellow);}
 
-.eis-chip--green {
-  --hue: var(--color-category-green);
-}
+.eis-chip--green {--hue: var(--color-category-green);}
 
-.eis-chip--aqua {
-  --hue: var(--color-category-aqua);
-}
+.eis-chip--aqua {--hue: var(--color-category-aqua);}
 
-.eis-chip--blue {
-  --hue: var(--color-category-blue);
-}
+.eis-chip--blue {--hue: var(--color-category-blue);}
 
-.eis-chip--lilac {
-  --hue: var(--color-category-lilac);
-}
+.eis-chip--lilac {--hue: var(--color-category-lilac);}
 
 :is(.eis-chip--pink,.eis-chip--terracotta,.eis-chip--yellow,.eis-chip--green,.eis-chip--aqua,.eis-chip--blue,.eis-chip--lilac) {
   --bg: var(--hue);
@@ -361,9 +325,7 @@
   --bg-hover: var(--bg);
 }
 
-.eis-chip--pastel {
-  --bg: color-mix(in srgb,var(--hue) calc(var(--color-pastel) * 100%),var(--color-white));
-}
+.eis-chip--pastel {--bg: color-mix(in srgb,var(--hue) calc(var(--color-pastel) * 100%),var(--color-white));}
 
 .eis-chip--hatch {
   --bg: repeating-linear-gradient(135deg,var(--color-surface-panel) 0 3px,var(--color-hairline) 3px 4px);
@@ -430,9 +392,7 @@
   color: var(--color-ink);
 }
 
-.eis-chip__remove:focus-visible {
-  outline-offset: 0;
-}
+.eis-chip__remove:focus-visible {outline-offset: 0;}
 
 /* ---------- form fields ---------- */
 /* a fieldset with no class is a field: it takes every rule of eis-field */
@@ -446,15 +406,11 @@ fieldset:not([class]) {
 
 /* a fieldset field (a group of options) has no border. The reset clears its padding and margin, min-width:0 its min-inline-size */
 fieldset:not([class]),
-fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {
-  border: 0;
-}
+fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) {border: 0;}
 
 /* a float takes the legend out of its special place, so it becomes a flex item and keeps the same gap as a label */
 fieldset:not([class]) > legend,
-fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend {
-  float: left;
-}
+fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend {float: left;}
 
 :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > label,
 :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend,
@@ -474,19 +430,13 @@ fieldset:not([class]) > legend {
   font-size: var(--font-size-200);
 }
 
-.eis-field__hint {
-  color: var(--color-ink-muted);
-}
+.eis-field__hint {color: var(--color-ink-muted);}
 
-.eis-field__error {
-  color: var(--color-accent-ink);
-}
+.eis-field__error {color: var(--color-accent-ink);}
 
 /* an empty hint or error takes no room (scripts fill them on demand) */
 .eis-field__hint:empty,
-.eis-field__error:empty {
-  display: none;
-}
+.eis-field__error:empty {display: none;}
 
 /* fields always use body type, even inside a label-styled container (a panel title being edited) */
 .eis-input,
@@ -514,15 +464,11 @@ fieldset:not([class]) > legend {
 }
 
 .eis-input::placeholder,
-.eis-textarea::placeholder {
-  color: var(--color-ink-muted);
-}
+.eis-textarea::placeholder {color: var(--color-ink-muted);}
 
 .eis-input:hover,
 .eis-select:hover,
-.eis-textarea:hover {
-  --bd: var(--color-ink);
-}
+.eis-textarea:hover {--bd: var(--color-ink);}
 
 .eis-input:focus-visible,
 .eis-select:focus-visible,
@@ -534,9 +480,7 @@ fieldset:not([class]) > legend {
 
 .eis-input[aria-invalid="true"],
 .eis-textarea[aria-invalid="true"],
-.eis-select[aria-invalid="true"] {
-  --bd: var(--color-accent-ink);
-}
+.eis-select[aria-invalid="true"] {--bd: var(--color-accent-ink);}
 
 .eis-input:disabled,
 .eis-select:disabled,
@@ -572,25 +516,15 @@ fieldset:not([class]) > legend {
 }
 
 .eis-multiselect:hover,
-.eis-multiselect:has([open]) {
-  --bd: var(--color-ink);
-}
+.eis-multiselect:has([open]) {--bd: var(--color-ink);}
 
-.eis-multiselect:has(summary:focus-visible) {
-  outline: 2px solid var(--color-ink);
-}
+.eis-multiselect:has(summary:focus-visible) {outline: 2px solid var(--color-ink);}
 
-fieldset[aria-invalid="true"] > .eis-multiselect {
-  --bd: var(--color-accent-ink);
-}
+fieldset[aria-invalid="true"] > .eis-multiselect {--bd: var(--color-accent-ink);}
 
-.eis-multiselect__chips {
-  display: contents;
-}
+.eis-multiselect__chips {display: contents;}
 
-.eis-multiselect__chips :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {
-  max-inline-size: 100%;
-}
+.eis-multiselect__chips :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {max-inline-size: 100%;}
 
 .eis-multiselect__menu {
   flex: 1 1 var(--spacing-md);
@@ -610,9 +544,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   outline: 0;
 }
 
-.eis-multiselect__menu > summary::-webkit-details-marker {
-  display: none;
-}
+.eis-multiselect__menu > summary::-webkit-details-marker {display: none;}
 
 .eis-multiselect__menu > summary::after {
   content: "";
@@ -625,9 +557,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   transition: rotate .12s linear;
 }
 
-.eis-multiselect__menu[open] > summary::after {
-  rotate: 180deg;
-}
+.eis-multiselect__menu[open] > summary::after {rotate: 180deg;}
 
 /* with a value, the placeholder leaves the view but stays the name of the summary for screen readers */
 .eis-multiselect:has(:checked) .eis-multiselect__placeholder {
@@ -660,9 +590,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   border-radius: calc(var(--rounded-sm) - var(--spacing-xs) / 2);
 }
 
-.eis-multiselect__options .eis-choice:hover {
-  background: var(--color-surface-hover);
-}
+.eis-multiselect__options .eis-choice:hover {background: var(--color-surface-hover);}
 
 /* All: the first option, checks or unchecks every option; a hairline sets it apart from them */
 .eis-multiselect__options .eis-multiselect__all {
@@ -680,18 +608,12 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   padding: var(--spacing-md) var(--spacing-sm);
 }
 
-.eis-form .eis-field--wide {
-  grid-column: 1/-1;
-}
+.eis-form .eis-field--wide {grid-column: 1/-1;}
 
-.eis-form > .eis-actions {
-  grid-column: 1/-1;
-}
+.eis-form > .eis-actions {grid-column: 1/-1;}
 
 @media (max-width:640px) {
-  .eis-form {
-    grid-template-columns: minmax(0,1fr);
-  }
+  .eis-form {grid-template-columns: minmax(0,1fr);}
 }
 
 /* actions: a group of buttons, at the right, under a hairline. Wraps. In a form, on a panel body or alone */
@@ -719,13 +641,9 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   place-content: center;
 }
 
-.eis-checkbox {
-  border-radius: 3px;
-}
+.eis-checkbox {border-radius: 3px;}
 
-.eis-radio {
-  border-radius: 50%;
-}
+.eis-radio {border-radius: 50%;}
 
 .eis-checkbox::after {
   content: "";
@@ -752,9 +670,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
 }
 
 .eis-checkbox:checked::after,
-.eis-radio:checked::after {
-  scale: 1;
-}
+.eis-radio:checked::after {scale: 1;}
 
 /* mixed: some of a group checked (a multi-select's All); set from a script, el.indeterminate = true */
 .eis-checkbox:indeterminate {
@@ -921,13 +837,9 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   border-top: var(--border-width-100) solid var(--color-hairline);
 }
 
-.eis-table tbody tr:has(.eis-disclosure) > :is(th,td) {
-  vertical-align: top;
-}
+.eis-table tbody tr:has(.eis-disclosure) > :is(th,td) {vertical-align: top;}
 
-.eis-table :is(th,td) > .eis-disclosure:not(:first-child) {
-  margin-top: var(--spacing-sm);
-}
+.eis-table :is(th,td) > .eis-disclosure:not(:first-child) {margin-top: var(--spacing-sm);}
 
 .eis-table thead th {
   border-top: 0;
@@ -948,9 +860,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
 }
 
 /* a selected row: its checkbox is checked, or the row has aria-selected="true" */
-.eis-table tbody tr[aria-selected="true"] {
-  background: var(--color-surface-selected);
-}
+.eis-table tbody tr[aria-selected="true"] {background: var(--color-surface-selected);}
 
 .eis-table .eis-num {
   text-align: right;
@@ -970,9 +880,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   margin-right: var(--spacing-xs);
 }
 
-.eis-breadcrumb [aria-current] {
-  color: var(--color-accent-ink);
-}
+.eis-breadcrumb [aria-current] {color: var(--color-accent-ink);}
 
 /* ---------- disclosure ---------- */
 .eis-disclosure > summary {
@@ -984,9 +892,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   padding: var(--spacing-sm);
 }
 
-.eis-disclosure > summary::-webkit-details-marker {
-  display: none;
-}
+.eis-disclosure > summary::-webkit-details-marker {display: none;}
 
 /* the open/closed marker: Lucide plus/minus from icons.css, drawn by the CSS */
 .eis-disclosure > summary::after {
@@ -1000,9 +906,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   align-self: center;
 }
 
-.eis-disclosure[open] > summary::after {
-  mask-image: var(--icon-minus);
-}
+.eis-disclosure[open] > summary::after {mask-image: var(--icon-minus);}
 
 .eis-disclosure[open] > summary {
   background: var(--color-canvas);
@@ -1010,18 +914,12 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
 }
 
 /* a closed summary under the pointer: --color-surface-hover. --color-ink-muted fails on it (4.3:1), so mono takes --color-ink */
-.eis-disclosure:not([open]) > summary:hover {
-  background: var(--color-surface-hover);
-}
+.eis-disclosure:not([open]) > summary:hover {background: var(--color-surface-hover);}
 
-.eis-disclosure:not([open]) > summary:hover .eis-mono {
-  color: var(--color-ink);
-}
+.eis-disclosure:not([open]) > summary:hover .eis-mono {color: var(--color-ink);}
 
 /* stacked disclosures: one hairline between them */
-.eis-disclosure + .eis-disclosure {
-  border-top: var(--border-width-100) solid var(--color-hairline);
-}
+.eis-disclosure + .eis-disclosure {border-top: var(--border-width-100) solid var(--color-hairline);}
 
 /* the heading of a disclosure: label type, one step up, in ink (it names the group) */
 .eis-disclosure > summary :is(h2,h3,h4) {
@@ -1037,9 +935,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
 
 /* a table right under the summary: the summary line already separates them */
 .eis-disclosure > summary + .eis-table > tbody:first-of-type > tr:first-child,
-.eis-disclosure > summary + .eis-table > tbody:first-of-type > tr:first-child > :is(th,td) {
-  border-top: 0;
-}
+.eis-disclosure > summary + .eis-table > tbody:first-of-type > tr:first-child > :is(th,td) {border-top: 0;}
 
 /* ---------- list: rows split by a hairline. Leading avatar, main text that grows, trailing items ---------- */
 .eis-list > li {
@@ -1050,9 +946,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   border-top: var(--border-width-100) solid var(--color-hairline);
 }
 
-.eis-list > li:first-child {
-  border-top: 0;
-}
+.eis-list > li:first-child {border-top: 0;}
 
 .eis-list > li > :is(p,.eis-grow) {
   flex: 1;
@@ -1060,13 +954,9 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   overflow-wrap: anywhere;
 }
 
-.eis-list > li > p > small {
-  display: block;
-}
+.eis-list > li > p > small {display: block;}
 
-.eis-list > li > :not(p,.eis-grow) {
-  flex: none;
-}
+.eis-list > li > :not(p,.eis-grow) {flex: none;}
 
 /* a row with a title, a description and a group of options: <div class="eis-grow"> holds h4–h6 + p + fieldset.
    The heading looks like the <p> title, the <p> after it like the <small> description. The fieldset puts its
@@ -1133,9 +1023,7 @@ hr {
   min-height: calc(var(--spacing-lg) * 2);
 }
 
-.eis-metrics > div + div {
-  border-left: var(--border-width-100) solid var(--color-hairline);
-}
+.eis-metrics > div + div {border-left: var(--border-width-100) solid var(--color-hairline);}
 
 .eis-metrics dt {
   margin-bottom: auto;
@@ -1181,25 +1069,15 @@ hr {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div {
-    min-height: 0;
-  }
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div {min-height: 0;}
 
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(3) {
-    border-left: 0;
-  }
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(3) {border-left: 0;}
 
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(n+3) {
-    border-top: var(--border-width-100) solid var(--color-hairline);
-  }
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(n+3) {border-top: var(--border-width-100) solid var(--color-hairline);}
 
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dt {
-    padding-bottom: var(--spacing-sm);
-  }
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dt {padding-bottom: var(--spacing-sm);}
 
-  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type {
-    font-size: var(--font-size-600);
-  }
+  .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type {font-size: var(--font-size-600);}
 }
 
 @media (max-width:640px) {
@@ -1208,18 +1086,14 @@ hr {
     grid-template-columns: minmax(0,1fr);
   }
 
-  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div {
-    min-height: 0;
-  }
+  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div {min-height: 0;}
 
   .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div + div {
     border-left: 0;
     border-top: var(--border-width-100) solid var(--color-hairline);
   }
 
-  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type {
-    font-size: var(--font-size-600);
-  }
+  .eis-metrics:not(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type {font-size: var(--font-size-600);}
 }
 
 /* ---------- avatar ---------- */
@@ -1254,13 +1128,9 @@ hr {
   border-radius: var(--rounded-lg);
 }
 
-:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {
-  display: flex;
-}
+:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {display: flex;}
 
-.eis-modal--lg {
-  inline-size: min(calc(var(--width-500) * 1.5),calc(100% - var(--spacing-sm) * 2));
-}
+.eis-modal--lg {inline-size: min(calc(var(--width-500) * 1.5),calc(100% - var(--spacing-sm) * 2));}
 
 :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])::backdrop {
   background: color-mix(in srgb,var(--color-surface-inverse) 24%,transparent);
@@ -1269,9 +1139,7 @@ hr {
 }
 
 /* the page under an open modal does not scroll */
-html:has(:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]) {
-  overflow: hidden;
-}
+html:has(:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]) {overflow: hidden;}
 
 .eis-modal__head {
   flex: none;
@@ -1318,9 +1186,7 @@ html:has(:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open])
   mask: var(--icon-x) center / contain no-repeat;
 }
 
-.eis-modal__close:hover {
-  background: var(--color-surface-hover);
-}
+.eis-modal__close:hover {background: var(--color-surface-hover);}
 
 .eis-modal__body {
   flex: 1 1 auto;
@@ -1345,13 +1211,9 @@ html:has(:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open])
 
 /* open: the modal and the backdrop fade in, the modal rises a little. No motion when the user asks for less */
 @media (prefers-reduced-motion:no-preference) {
-  :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {
-    transition: opacity .16s ease,translate .16s ease;
-  }
+  :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {transition: opacity .16s ease,translate .16s ease;}
 
-  :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]::backdrop {
-    transition: opacity .16s ease;
-  }
+  :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]::backdrop {transition: opacity .16s ease;}
 
   @starting-style {
     :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {
@@ -1359,9 +1221,7 @@ html:has(:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open])
       translate: 0 var(--spacing-xs);
     }
 
-    :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]::backdrop {
-      opacity: 0;
-    }
+    :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]::backdrop {opacity: 0;}
   }
 }
 

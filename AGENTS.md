@@ -82,7 +82,17 @@ The principles apply to a project that uses eis-ds and to work in this repositor
 - Every class of the system starts with `eis-`. Scope classes start with `eis-<scope>-` and live only in that scope. Scopes never use each other.
 - An `eis-*` class MUST exist in `src/**/*.css`. A class that lives only in the `<style>` of a page in `site/` or `index.html` (a documentation frame: swatch, specimen, demo row) starts with `doc-`. If two pages need it, or it is a real element, move it into `src/`. `scripts/check-css.py` fails on an `eis-*` class that is not in `src/`.
 - No raw values in CSS. All values come from the tokens.
-- The CSS in `src/` is for people: one selector per line in a selector list, `{` on the line of the last selector, one declaration per line with an indent of 2 spaces, `}` on its own line, one blank line between blocks. The content of an at-rule (`@media`) has one more indent. Comments stay in place. `scripts/format-css.py` writes this format and changes whitespace only. A generator writes it too: change the generator, never the generated file.
+- The CSS in `src/` is for people: one selector per line in a selector list, `{` on the line of the last selector, one declaration per line with an indent of 2 spaces, `}` on its own line, one blank line between blocks. The content of an at-rule (`@media`) has one more indent. Comments stay in place. `scripts/format-css.py` writes this format and changes whitespace only. A generator writes it too, with `format_css()` of that script: change the generator, never the generated file.
+- A rule with one declaration only is on one line, with the braces next to the declaration. In a selector list, the last selector line holds it. Inside `@media`, the same rule applies with the indent of the block. A rule with two or more declarations keeps one declaration per line.
+
+  ```css
+  /* wrong */
+  .eis-py-xl {
+    padding-block: var(--spacing-xl) !important;
+  }
+  /* right */
+  .eis-py-xl {padding-block: var(--spacing-xl) !important;}
+  ```
 - The CSS in `dist/` is for browsers: `scripts/build-css.py` minifies `src/`. Python standard library only: no npm, no external formatter.
 - A piece does not restyle a basic element. If it needs a change, change the element in the system.
 - A variant changes colour only. A size (`--sm`, `--lg`) changes size only, from the spacing and type tokens.

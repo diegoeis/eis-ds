@@ -9,6 +9,9 @@ src/ is for people. dist/ is for browsers: scripts/build-css.py minifies it. The
 - A block with one declaration only is on one line, with the braces next to it:
   ".eis-py-xl {padding-block: var(--spacing-xl) !important;}". In a selector list, the last
   selector line holds it. A block with a comment in it keeps one declaration per line.
+- One-line blocks in a row have no blank line between them. A block on more lines (more
+  declarations, or a selector list) has one blank line above and below it. A comment has one
+  blank line above it.
 - The content of an at-rule block (@media, @starting-style) has one more indent.
 - Comments stay where they are. A comment on its own line stays next to the block below it.
   A comment at the end of a rule line goes above that rule. A comment at the end of a
@@ -197,6 +200,12 @@ def one_line(block: Block) -> bool:
             and not block.items[0].trailing and not block.items[0].text.startswith("@"))
 
 
+def single_line(block: Block) -> bool:
+    """A one-declaration block with one selector: the whole rule is one line of text."""
+    prelude = collapse(block.prelude)
+    return one_line(block) and (prelude.startswith("@") or len(split_selectors(block.prelude)) == 1)
+
+
 def render(items: list, level: int = 0) -> list[str]:
     ind = INDENT * level
     out: list[str] = []
@@ -215,7 +224,11 @@ def render(items: list, level: int = 0) -> list[str]:
                 out.append("")
             out.extend(comment_lines(item, ind))
         else:
-            if prev is not None and not (isinstance(prev, Comment) and prev.glued):
+            glued_to_comment = isinstance(prev, Comment) and prev.glued
+            # one-line rules in a row: no blank line between them (a comment above a rule keeps its blank line)
+            one_line_run = (isinstance(prev, Block) and single_line(prev) and single_line(item)
+                            and not item.lead)
+            if prev is not None and not (glued_to_comment or one_line_run):
                 out.append("")
             for c in item.lead:  # a comment from the end of the rule line goes above the rule
                 out.extend(comment_lines(c, ind))

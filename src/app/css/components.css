@@ -135,11 +135,8 @@
 }
 
 .eis-app-nav__toggle > .eis-app-nav__count {margin-left: auto;}
-
 .eis-app-nav__toggle:has(> .eis-app-nav__count)::after {margin-left: 0;}
-
 .eis-app-nav__toggle[aria-expanded="false"]::after {rotate: 180deg;}
-
 .eis-app-nav__toggle[aria-expanded="false"] + .eis-app-nav__sub {display: none;}
 
 /* a link with a sub-list (a workspace and its teams): the link navigates; the toggle after it holds only
@@ -159,7 +156,6 @@
 }
 
 .eis-app-nav a + .eis-app-nav__toggle::after {margin-left: 0;}
-
 .eis-app-nav__sub {padding-left: var(--spacing-sm);}
 
 .eis-app-nav__count {
@@ -198,7 +194,6 @@
 /* links to other apps (the eis-ops plugin pages): one eis-app-nav__section in the footer, before the toggle.
    Plain links under the label. The label and the links line up with the toggle's arrow */
 .eis-app-sidebar__foot .eis-app-nav__section {padding-left: var(--spacing-xs);}
-
 .eis-app-sidebar__foot .eis-app-nav__section > .eis-label {padding: 0;}
 
 /* section labels in the sidebar (nav and footer) are mid gray: they name a group, the items are the content */
@@ -225,11 +220,8 @@
 
 @media (min-width:1025px) {
   .eis-app-shell[data-eis-app-animate] {transition: grid-template-columns .2s ease;}
-
   .eis-app-shell:has(.eis-app-sidebar__toggle[aria-expanded="false"]) {grid-template-columns: var(--app-size-sidebar-collapsed) minmax(0,1fr);}
-
   .eis-app-sidebar {overflow-x: clip;}
-
   .eis-app-sidebar:has(.eis-app-sidebar__toggle[aria-expanded="false"]) {overflow-y: hidden;}
 
   .eis-app-sidebar > :not(.eis-app-sidebar__foot),
@@ -264,7 +256,6 @@
   }
 
   .eis-app-sidebar__foot > :not([hidden]) + .eis-app-sidebar__toggle {margin-top: var(--spacing-sm);}
-
   .eis-app-sidebar__toggle:hover {--bg: var(--color-canvas);}
 
   /* the chevron icon: points left (collapse), turns to point right (expand) */
@@ -278,7 +269,6 @@
   }
 
   .eis-app-shell[data-eis-app-animate] .eis-app-sidebar__toggle::before {transition: rotate .2s ease;}
-
   .eis-app-sidebar__toggle[aria-expanded="false"]::before {rotate: 180deg;}
 }
 
@@ -394,7 +384,6 @@
 }
 
 .eis-app-agenda--now {box-shadow: inset 3px 0 0 var(--color-ink);}
-
 .eis-app-agenda--now time {color: var(--color-ink);}
 
 /* age cells */
@@ -412,15 +401,10 @@
 }
 
 .eis-app-cells [data-age="1"] {background: var(--color-neutral-300);}
-
 .eis-app-cells [data-age="2-7"] {background: var(--color-neutral-400);}
-
 .eis-app-cells [data-age="8-14"] {background: var(--color-neutral-500);}
-
 .eis-app-cells [data-age="15-21"] {background: var(--color-neutral-600);}
-
 .eis-app-cells [data-age="22+"] {background: var(--color-neutral-900);}
-
 .eis-app-cells [data-age="overdue"] {background: var(--color-accent);}
 
 .eis-app-legend {
@@ -451,7 +435,6 @@
 .eis-app-task-table.eis-table .eis-app-col-act {width: 48px;}
 
 .eis-app-task-table.eis-table .eis-app-col-idx {width: 56px;}
-
 .eis-app-task-table.eis-table .eis-app-col-src {width: 184px;}
 
 .eis-app-task-table.eis-table .eis-app-col-due,
@@ -787,9 +770,7 @@
 }
 
 .eis-app-flash:empty {display: none;}
-
 .eis-app-flash[data-state="ok"] {color: var(--color-success-ink);}
-
 .eis-app-flash[data-state="error"] {color: var(--color-danger-ink);}
 
 .eis-app-flash[data-fade] {
@@ -866,7 +847,6 @@
 }
 
 .eis-app-message__meta a {color: var(--color-ink);}
-
 .eis-app-message__meta img {display: block;}
 
 /* the quote: the other person's text, square, with an optional score on its top right, out of the flow */
@@ -964,14 +944,12 @@
 }
 
 .eis-app-message--handled .eis-app-message__quote {color: var(--color-ink-muted);}
-
 .eis-app-message--marked {outline: var(--border-width-100) solid var(--color-accent);}
 
 /* menu: a button that opens a small row of choices (role="menu", items menuitemradio).
    The list opens above the row, at the left of the nearest positioned container, so it never
    leaves the screen on a narrow card. The message footer is that container */
 .eis-app-menu {display: inline-flex;}
-
 :is(.eis-app-message, [class^="eis-app-message--"], [class*=" eis-app-message--"]) .eis-panel__footer {position: relative;}
 
 .eis-app-menu__list {
@@ -1000,7 +978,6 @@
 }
 
 .eis-app-menu__list button:hover {background: var(--color-canvas);}
-
 .eis-app-menu__list [aria-checked="true"] {background: var(--color-accent);}
 
 /* ---------- settings forms ---------- */
@@ -1166,7 +1143,6 @@
 
   /* a footer that holds only the collapse toggle (and hidden parts) has nothing to show in the drawer */
   .eis-app-sidebar__foot:not(:has(> :not(.eis-app-sidebar__toggle):not([hidden])))) {display: none;}
-
   .eis-app-shell:has(.eis-app-topbar [aria-expanded="true"]) {overflow: hidden;}
 
   .eis-app-shell:has(.eis-app-topbar [aria-expanded="true"]) .eis-app-sidebar {
@@ -1270,13 +1246,11 @@
   }
 
   .eis-app-agenda time {grid-column: 1/-1;}
-
   .eis-app-cells {grid-template-columns: repeat(12,1fr);}
 }
 
 @media (max-width:420px) {
   .eis-app-toolbar {width: 100%;}
-
   .eis-app-toolbar .eis-tabs {flex: 1 0 100%;}
 
   .eis-app-toolbar .eis-tabs label {

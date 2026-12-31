@@ -276,7 +276,7 @@ def build_helpers(tokens: dict) -> str:
     for name in lines_:
         out.append(rule(f".eis-border-{name}", f"border-color: var(--color-{name}) !important"))
     out.append(rule(".eis-border-0", "border: 0 !important"))
-    # format_css: a blank line between blocks. A group comment with no blank line below sits on its first rule
+    # format_css: one-line rules in a row have no blank line between them. A group comment with no blank line below sits on its first rule
     return format_css("\n".join(out))
 
 

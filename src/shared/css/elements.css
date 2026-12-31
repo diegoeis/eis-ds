@@ -47,7 +47,6 @@
 /* the panel's title: label type, in ink (it names the panel, it is not a muted label) */
 /* mono in the head takes ink: --color-ink-muted fails on --color-surface-head (3.8:1). eis-label is already ink */
 .eis-panel__head .eis-mono {color: var(--color-ink);}
-
 .eis-panel__head .eis-chip--outline {--fg: var(--color-ink);}
 
 .eis-panel__title {
@@ -220,7 +219,6 @@
 }
 
 .eis-button--icon.eis-button--sm {min-width: var(--spacing-md);}
-
 .eis-button--icon.eis-button--lg {min-width: calc(var(--spacing-md) * 1.5);}
 
 :is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]):disabled {
@@ -306,17 +304,11 @@
 
 /* category colours: tell groups apart, never a state. --pastel mixes the same hue with white */
 .eis-chip--pink {--hue: var(--color-category-pink);}
-
 .eis-chip--terracotta {--hue: var(--color-category-terracotta);}
-
 .eis-chip--yellow {--hue: var(--color-category-yellow);}
-
 .eis-chip--green {--hue: var(--color-category-green);}
-
 .eis-chip--aqua {--hue: var(--color-category-aqua);}
-
 .eis-chip--blue {--hue: var(--color-category-blue);}
-
 .eis-chip--lilac {--hue: var(--color-category-lilac);}
 
 :is(.eis-chip--pink,.eis-chip--terracotta,.eis-chip--yellow,.eis-chip--green,.eis-chip--aqua,.eis-chip--blue,.eis-chip--lilac) {
@@ -431,7 +423,6 @@ fieldset:not([class]) > legend {
 }
 
 .eis-field__hint {color: var(--color-ink-muted);}
-
 .eis-field__error {color: var(--color-accent-ink);}
 
 /* an empty hint or error takes no room (scripts fill them on demand) */
@@ -519,11 +510,8 @@ fieldset:not([class]) > legend {
 .eis-multiselect:has([open]) {--bd: var(--color-ink);}
 
 .eis-multiselect:has(summary:focus-visible) {outline: 2px solid var(--color-ink);}
-
 fieldset[aria-invalid="true"] > .eis-multiselect {--bd: var(--color-accent-ink);}
-
 .eis-multiselect__chips {display: contents;}
-
 .eis-multiselect__chips :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) {max-inline-size: 100%;}
 
 .eis-multiselect__menu {
@@ -609,7 +597,6 @@ fieldset[aria-invalid="true"] > .eis-multiselect {--bd: var(--color-accent-ink);
 }
 
 .eis-form .eis-field--wide {grid-column: 1/-1;}
-
 .eis-form > .eis-actions {grid-column: 1/-1;}
 
 @media (max-width:640px) {
@@ -642,7 +629,6 @@ fieldset[aria-invalid="true"] > .eis-multiselect {--bd: var(--color-accent-ink);
 }
 
 .eis-checkbox {border-radius: 3px;}
-
 .eis-radio {border-radius: 50%;}
 
 .eis-checkbox::after {
@@ -838,7 +824,6 @@ fieldset[aria-invalid="true"] > .eis-multiselect {--bd: var(--color-accent-ink);
 }
 
 .eis-table tbody tr:has(.eis-disclosure) > :is(th,td) {vertical-align: top;}
-
 .eis-table :is(th,td) > .eis-disclosure:not(:first-child) {margin-top: var(--spacing-sm);}
 
 .eis-table thead th {
@@ -915,7 +900,6 @@ fieldset[aria-invalid="true"] > .eis-multiselect {--bd: var(--color-accent-ink);
 
 /* a closed summary under the pointer: --color-surface-hover. --color-ink-muted fails on it (4.3:1), so mono takes --color-ink */
 .eis-disclosure:not([open]) > summary:hover {background: var(--color-surface-hover);}
-
 .eis-disclosure:not([open]) > summary:hover .eis-mono {color: var(--color-ink);}
 
 /* stacked disclosures: one hairline between them */
@@ -955,7 +939,6 @@ fieldset[aria-invalid="true"] > .eis-multiselect {--bd: var(--color-accent-ink);
 }
 
 .eis-list > li > p > small {display: block;}
-
 .eis-list > li > :not(p,.eis-grow) {flex: none;}
 
 /* a row with a title, a description and a group of options: <div class="eis-grow"> holds h4–h6 + p + fieldset.
@@ -1070,13 +1053,9 @@ hr {
   }
 
   .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div {min-height: 0;}
-
   .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(3) {border-left: 0;}
-
   .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) > div:nth-child(n+3) {border-top: var(--border-width-100) solid var(--color-hairline);}
-
   .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dt {padding-bottom: var(--spacing-sm);}
-
   .eis-metrics:is(:has(> div:nth-child(2):last-child),:has(> div:nth-child(4):last-child)) dd:first-of-type {font-size: var(--font-size-600);}
 }
 
@@ -1129,7 +1108,6 @@ hr {
 }
 
 :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {display: flex;}
-
 .eis-modal--lg {inline-size: min(calc(var(--width-500) * 1.5),calc(100% - var(--spacing-sm) * 2));}
 
 :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])::backdrop {
@@ -1212,7 +1190,6 @@ html:has(:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open])
 /* open: the modal and the backdrop fade in, the modal rises a little. No motion when the user asks for less */
 @media (prefers-reduced-motion:no-preference) {
   :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open] {transition: opacity .16s ease,translate .16s ease;}
-
   :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open]::backdrop {transition: opacity .16s ease;}
 
   @starting-style {

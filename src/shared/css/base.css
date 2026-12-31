@@ -27,9 +27,7 @@ body {
 /* lists: a bare <ul>/<ol> is a text list, with its markers. An element built on a list removes them in its own rule.
    :where keeps this at zero specificity, so any element rule wins */
 :where(ul) {list-style: disc;}
-
 :where(ol) {list-style: decimal;}
-
 :where(ul,ol) {padding-inline-start: var(--spacing-md);}
 
 table {

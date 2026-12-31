@@ -449,12 +449,6 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.lead}"
     padding: "{spacing.lg} 0"
-  web-bar:
-    backgroundColor: "{colors.ink}"
-    height: "{spacing.md}"
-  web-bar-accent:
-    backgroundColor: "{colors.accent}"
-    height: "{spacing.md}"
   web-inverse:
     backgroundColor: "{colors.neutral.900}"
     textColor: "{colors.neutral.0}"
@@ -885,13 +879,9 @@ Each component below is a class of the system. Use the class with native HTML. D
 
 **`web-hero`** — `eis-web-hero`. Top padding 64px. An index in `{colors.neutral.400}`, then the `<h1>` in `{typography.web-hero}` with a hairline below, a row of facts in mono, a lead in `{typography.heading}`, a sub-paragraph (16px, `{colors.ink-muted}`) and the actions.
 
-**`web-hero-plain`** — `eis-web-hero--plain`. A hero with no line art, for a blog home or a list page. Bottom padding 64px. The title is smaller and tighter than the base hero: `clamp(48px, 7vw, 134px)`, letter spacing three times the tight step. An optional `eis-web-bar` sits at the right of the meta row. The title of any hero can be a link (`h1 a`): ink, no underline, `{colors.accent-ink}` under the pointer.
+**`web-hero-plain`** — `eis-web-hero--plain`. A hero with no line art, for a blog home or a list page. Bottom padding 64px. The title is smaller and tighter than the base hero: `clamp(48px, 7vw, 134px)`, letter spacing three times the tight step. The title of any hero can be a link (`h1 a`): ink, no underline, `{colors.accent-ink}` under the pointer.
 
 **`web-hero-article`** — `eis-web-hero--article`. The head of an article or a content page. A top row (`__top`: chips in `__tags` on the left, a back link `__back` on the right), the `<h1>` at `clamp(36px, 6.4vw, 88px)` (`--web-font-size-title`), the `__lead`, then `__meta` (a `<dl>`) under a hairline. No index, no line art. Put it in `eis-web-inverse` for a dark head.
-
-**`web-bar`** — `eis-web-bar`. A thick flat rule, 32px high, in `{colors.ink}`. A graphic mark, not a divider.
-
-**`web-bar-accent`** — `eis-web-bar--accent`. The bar in `{colors.accent}`. It is the one accent block of the page.
 
 **`web-inverse`** — `eis-web-inverse`. A dark section of a web page: the head of an article, a dark band. It swaps the shared colour roles to the web roles `--web-color-inverse-*` (surface `{colors.neutral.900}`, text `{colors.neutral.0}`, muted text `{colors.neutral.400}`, hairline `{colors.neutral.700}`, hover surface `{colors.neutral.800}`). Every element inside works with no dark variant. It is a local section, not a dark mode. Put a header and a hero that touch in one `eis-web-inverse`.
 

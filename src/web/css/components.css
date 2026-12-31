@@ -85,11 +85,9 @@
 .eis-web-hero__back{margin-left:auto;display:inline-flex;align-items:center;gap:var(--spacing-xs);font-family:var(--font-family-mono);font-size:var(--font-size-200);
   text-transform:uppercase;letter-spacing:var(--font-letter-spacing-wide);text-decoration:none;color:var(--color-ink-muted)}
 .eis-web-hero__back:hover{color:var(--color-accent-ink)}
-/* --plain: a hero with no line art. Its own bottom space, a smaller and tighter title, and an optional eis-web-bar
-   at the right of the meta row (markup order: __index, h1, the bar, __meta) */
+/* --plain: a hero with no line art. Its own bottom space and a smaller and tighter title */
 .eis-web-hero--plain{padding-bottom:var(--spacing-lg)}
 .eis-web-hero--plain h1{font-size:clamp(var(--font-size-700),7vw,var(--web-font-size-hero));letter-spacing:calc(var(--font-letter-spacing-tight) * 3)}
-.eis-web-hero--plain .eis-web-bar{grid-column:9 / -1;grid-row:3;align-self:start}
 /* --article: the head of an article or a content page. __top, the title, __lead, then __meta under a hairline.
    No index, no line art, no rule under the title. Put it in eis-web-inverse for a dark head */
 .eis-web-hero--article{padding-bottom:var(--spacing-lg)}
@@ -99,9 +97,6 @@
 .eis-web-hero--article .eis-web-hero__meta{grid-column:1 / span 8;padding:var(--spacing-md) 0 0;margin-top:var(--spacing-lg);border-top:var(--border-width-100) solid var(--color-hairline)}
 .eis-web-hero--article .eis-web-hero__meta dt{margin-bottom:var(--spacing-xs)}
 .eis-web-hero--article .eis-web-hero__meta dd{color:var(--color-ink-muted)}
-/* bar: a thick flat rule, a graphic mark. --color-accent: the accent bar, the one accent of the page */
-.eis-web-bar{display:block;block-size:var(--spacing-md);background:var(--color-ink)}
-.eis-web-bar--accent{background:var(--color-accent)}
 
 /* ---------- inverse: a dark section of a web page (the head of an article, a dark band). It swaps the shared roles
    to the web.color.inverse tokens, so every element and component inside works with no dark variant: primary buttons turn
@@ -260,7 +255,6 @@
   .eis-web-cta h2,.eis-web-cta__actions{grid-column:1 / -1}
   .eis-web-cta__actions{justify-content:flex-start;margin-top:var(--spacing-md)}
   .eis-web-lines{margin-top:var(--spacing-md)}
-  .eis-web-hero--plain .eis-web-bar{grid-column:1 / span 6;grid-row:auto;margin-block:var(--spacing-xs) var(--spacing-md)}
   .eis-web-hero--article .eis-web-hero__meta{grid-column:1 / -1}
   .eis-web-post-list .eis-web-post__date{grid-column:2 / span 3}
   .eis-web-post-list .eis-web-post__title,.eis-web-post-list .eis-web-post__excerpt{grid-column:2 / -1;grid-row:auto}

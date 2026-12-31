@@ -154,9 +154,8 @@ Rules:
 | `eis-web-sheet`, `eis-web-wrap`, `eis-web-grid` | Landing sheet on the canvas (always 32px from the window edge, 24px up to 760px), side padding, 12-column grid |
 | `eis-web-header`, `eis-web-brand` | Landing top bar and brand mark |
 | `eis-web-hero` (`__index`, `__meta`, `__lead`, `__sub`, `__actions`, `__top`, `__tags`, `__back`) | Hero block. The `h1` can hold one link (on a blog home, the latest post): ink, no underline, accent ink on hover. `__top` is a row above the title: `__tags` (clickable chips) at the left, `__back` (a mono link with a Lucide `arrow-left`) at the right edge. When the two do not fit, the back link goes to a line of its own above the chips, still at the right |
-| `eis-web-hero--plain` | A hero with no line art: its own bottom space and a smaller, tighter title (`clamp(--font-size-700, 7vw, --web-font-size-hero)`, three times the tight letter spacing). Holds an optional `eis-web-bar` at the right of the meta row. Write the parts in this order: `__index`, `h1`, the bar, `__meta`, `__lead`, `__actions` |
+| `eis-web-hero--plain` | A hero with no line art: its own bottom space and a smaller, tighter title (`clamp(--font-size-700, 7vw, --web-font-size-hero)`, three times the tight letter spacing). Write the parts in this order: `__index`, `h1`, `__meta`, `__lead`, `__actions` |
 | `eis-web-hero--article` | The head of an article or a content page: `__top`, the title (`clamp(--font-size-600, 6.4vw, --web-font-size-title)`, no rule under it), `__lead`, then `__meta` under a hairline, with the values in muted ink. No index, no line art. Put `eis-web-inverse` on it, or around it, for a dark head. See "Blog and content pages" below |
-| `eis-web-bar` (`--accent`) | A thick flat rule (`--spacing-md` tall) as a graphic mark, in `--color-ink`. `--accent`: in the accent colour. It is then the one accent of the page |
 | `eis-web-inverse` | A dark section of a web page: the head of an article, a dark band. It swaps the shared roles to the `--web-color-inverse-*` tokens. Every element and component inside works with no dark variant. Primary buttons turn light, default buttons turn dark, and chips, links and the focus ring follow. A local section, not a dark mode. Put it on a whole band (header and hero together): two dark blocks side by side can leave a thin seam |
 | `eis-web-prose` | The running text of an article, as a CMS writes it: `h2`, `h3`, `p`, `ul`, `ol`, `code`, `pre`, `blockquote`, `figure` + `figcaption`, `hr`, links. `--font-size-400`, `--font-line-height-relaxed`, at most `--web-size-measure` (640px) wide. Each `h2` gets its number above it (`01 /`). Write no class inside it |
 | `eis-web-post` (`__index`, `__date`, `__title`, `__excerpt`, `__meta`, `__tags`) | One entry of a list of posts, on an `<article>`. Parts: number, `<time>`, title (`h2`/`h3` with one link), excerpt and a meta row. The meta row holds a `<ul>` of tags and optional `<span>` chips (Members, Paid) |
@@ -183,7 +182,6 @@ The web scope has what a blog or a content site needs: a list page (home, catego
   <div class="eis-web-wrap eis-web-grid">
     <p class="eis-web-hero__index">No. 128</p>
     <h1 id="hero-h"><a href="/latest-post/">Title of the latest post</a></h1>
-    <span class="eis-web-bar eis-web-bar--accent" aria-hidden="true"></span>
     <dl class="eis-web-hero__meta">
       <div><dt class="eis-label">Posts</dt><dd>128</dd></div>
       <div><dt class="eis-label">Latest</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div>

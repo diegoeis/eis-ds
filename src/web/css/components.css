@@ -37,10 +37,10 @@
 }
 
 .eis-web-intro h1 {
-  font-family: var(--typography-display-font-family);
-  font-weight: var(--typography-display-font-weight);
-  letter-spacing: var(--typography-display-letter-spacing);
-  line-height: var(--typography-display-line-height);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--font-letter-spacing-tight);
+  line-height: var(--font-line-height-tight);
   font-size: clamp(var(--font-size-600),7vw,var(--font-size-800));
   margin-top: var(--spacing-sm);
 }
@@ -104,10 +104,10 @@
 }
 
 .eis-web-doc h2 {
-  font-family: var(--typography-heading-font-family);
-  font-size: var(--typography-heading-font-size);
-  font-weight: var(--typography-heading-font-weight);
-  line-height: var(--typography-heading-line-height);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-snug);
 }
 
 .eis-web-doc h2 small {
@@ -537,7 +537,7 @@
   content: counter(eis-web-prose-h2,decimal-leading-zero) " /";
   display: block;
   margin-bottom: var(--spacing-xs);
-  font-family: var(--typography-label-font-family);
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-200);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--font-letter-spacing-wide);
@@ -953,11 +953,11 @@
 }
 
 .eis-web-proof dd:first-of-type {
-  font-family: var(--typography-metric-font-family);
-  font-size: var(--typography-metric-font-size);
-  font-weight: var(--typography-metric-font-weight);
-  letter-spacing: var(--typography-metric-letter-spacing);
-  line-height: var(--typography-metric-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-700);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--font-letter-spacing-tight);
+  line-height: var(--font-line-height-tight);
 }
 
 .eis-web-proof dd + dd {
@@ -986,11 +986,11 @@
 }
 
 .eis-web-plan__price {
-  font-family: var(--typography-metric-font-family);
-  font-size: var(--typography-metric-font-size);
-  font-weight: var(--typography-metric-font-weight);
-  letter-spacing: var(--typography-metric-letter-spacing);
-  line-height: var(--typography-metric-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-700);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--font-letter-spacing-tight);
+  line-height: var(--font-line-height-tight);
 }
 
 .eis-web-plan__price small {

@@ -548,7 +548,7 @@ A token of this file and a CSS variable of the system have the same name. Use th
 | `colors.<group>.<name>` | `--color-<group>-<name>` | `{colors.neutral.200}` is `var(--color-neutral-200)` |
 | `spacing.<name>` | `--spacing-<name>` | `{spacing.sm}` is `var(--spacing-sm)` |
 | `rounded.<name>` | `--rounded-<name>` | `{rounded.full}` is `var(--rounded-full)` |
-| `typography.<name>` | `--typography-<name>-font-size`, `-font-family`, `-font-weight`, `-line-height`, `-letter-spacing` | `{typography.body}` is also the class `eis-typography-body` |
+| `typography.<name>` | the class `eis-typography-<name>`. No variable: each value of a style is a primitive (`--font-family-*`, `--font-size-*`, `--font-weight-*`, `--font-line-height-*`, `--font-letter-spacing-*`) | `{typography.body}` is `class="eis-typography-body"`. In your own CSS: `var(--font-size-300)`, `var(--font-line-height-normal)` |
 | `components.<name>` | the class `eis-<name>` | `button-primary` is `class="eis-button eis-button--primary"` |
 
 - Link one stylesheet: `dist/eis-web.min.css` or `dist/eis-app.min.css`. It holds the variables and the classes.

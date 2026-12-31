@@ -1,7 +1,7 @@
 {
   "typography": {
     "$type": "typography",
-    "$description": "Text styles. Each becomes per-property variables and a .eis-typography-<name> class.",
+    "$description": "Text styles. Each becomes a .eis-typography-<name> class that applies its primitives, and a text style of DESIGN.md. No CSS variable: each value is a primitive.",
     "display": {
       "$value": {
         "fontFamily": "{font.family.sans}",

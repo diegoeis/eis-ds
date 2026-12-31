@@ -21,9 +21,9 @@ html {
 }
 
 body {
-  font-family: var(--typography-body-font-family);
-  font-size: var(--typography-body-font-size);
-  line-height: var(--typography-body-line-height);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-300);
+  line-height: var(--font-line-height-normal);
 }
 
 /* lists: a bare <ul>/<ol> is a text list, with its markers. An element built on a list removes them in its own rule.
@@ -86,18 +86,18 @@ code {
    label: in ink, on every surface (it names what follows; 13.9:1 on --color-surface-head, the lowest).
    mono: metadata, in muted ink */
 .eis-label {
-  font-family: var(--typography-label-font-family);
-  font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
-  letter-spacing: var(--typography-label-letter-spacing);
-  line-height: var(--typography-label-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
+  line-height: var(--font-line-height-tight);
   text-transform: uppercase;
   color: var(--color-ink);
 }
 
 .eis-mono {
-  font-family: var(--typography-mono-font-family);
-  font-size: var(--typography-mono-font-size);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
   color: var(--color-ink-muted);
   font-variant-numeric: tabular-nums;
 }

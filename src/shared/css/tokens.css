@@ -99,113 +99,71 @@
   --font-letter-spacing-tight: -1.5px;
   --font-letter-spacing-none: 0;
   --font-letter-spacing-wide: 0.88px;
-
-  /* typography */
-  --typography-display-font-family: var(--font-family-sans);
-  --typography-display-font-size: var(--font-size-800);
-  --typography-display-font-weight: var(--font-weight-light);
-  --typography-display-letter-spacing: var(--font-letter-spacing-tight);
-  --typography-display-line-height: var(--font-line-height-tight);
-  --typography-heading-font-family: var(--font-family-sans);
-  --typography-heading-font-size: var(--font-size-500);
-  --typography-heading-font-weight: var(--font-weight-regular);
-  --typography-heading-letter-spacing: var(--font-letter-spacing-none);
-  --typography-heading-line-height: var(--font-line-height-snug);
-  --typography-lead-font-family: var(--font-family-sans);
-  --typography-lead-font-size: var(--font-size-400);
-  --typography-lead-font-weight: var(--font-weight-regular);
-  --typography-lead-letter-spacing: var(--font-letter-spacing-none);
-  --typography-lead-line-height: var(--font-line-height-normal);
-  --typography-body-font-family: var(--font-family-sans);
-  --typography-body-font-size: var(--font-size-300);
-  --typography-body-font-weight: var(--font-weight-regular);
-  --typography-body-letter-spacing: var(--font-letter-spacing-none);
-  --typography-body-line-height: var(--font-line-height-normal);
-  --typography-metric-font-family: var(--font-family-mono);
-  --typography-metric-font-size: var(--font-size-700);
-  --typography-metric-font-weight: var(--font-weight-light);
-  --typography-metric-letter-spacing: var(--font-letter-spacing-tight);
-  --typography-metric-line-height: var(--font-line-height-tight);
-  --typography-mono-font-family: var(--font-family-mono);
-  --typography-mono-font-size: var(--font-size-200);
-  --typography-mono-font-weight: var(--font-weight-regular);
-  --typography-mono-letter-spacing: var(--font-letter-spacing-none);
-  --typography-mono-line-height: var(--font-line-height-normal);
-  --typography-label-font-family: var(--font-family-mono);
-  --typography-label-font-size: var(--font-size-100);
-  --typography-label-font-weight: var(--font-weight-medium);
-  --typography-label-letter-spacing: var(--font-letter-spacing-wide);
-  --typography-label-line-height: var(--font-line-height-tight);
-  --typography-button-font-family: var(--font-family-mono);
-  --typography-button-font-size: var(--font-size-200);
-  --typography-button-font-weight: var(--font-weight-medium);
-  --typography-button-letter-spacing: var(--font-letter-spacing-wide);
-  --typography-button-line-height: var(--font-line-height-tight);
 }
 
 /* text styles */
 .eis-typography-display {
-  font-family: var(--typography-display-font-family);
-  font-size: var(--typography-display-font-size);
-  font-weight: var(--typography-display-font-weight);
-  letter-spacing: var(--typography-display-letter-spacing);
-  line-height: var(--typography-display-line-height);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-800);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--font-letter-spacing-tight);
+  line-height: var(--font-line-height-tight);
 }
 
 .eis-typography-heading {
-  font-family: var(--typography-heading-font-family);
-  font-size: var(--typography-heading-font-size);
-  font-weight: var(--typography-heading-font-weight);
-  letter-spacing: var(--typography-heading-letter-spacing);
-  line-height: var(--typography-heading-line-height);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--font-letter-spacing-none);
+  line-height: var(--font-line-height-snug);
 }
 
 .eis-typography-lead {
-  font-family: var(--typography-lead-font-family);
-  font-size: var(--typography-lead-font-size);
-  font-weight: var(--typography-lead-font-weight);
-  letter-spacing: var(--typography-lead-letter-spacing);
-  line-height: var(--typography-lead-line-height);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--font-letter-spacing-none);
+  line-height: var(--font-line-height-normal);
 }
 
 .eis-typography-body {
-  font-family: var(--typography-body-font-family);
-  font-size: var(--typography-body-font-size);
-  font-weight: var(--typography-body-font-weight);
-  letter-spacing: var(--typography-body-letter-spacing);
-  line-height: var(--typography-body-line-height);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--font-letter-spacing-none);
+  line-height: var(--font-line-height-normal);
 }
 
 .eis-typography-metric {
-  font-family: var(--typography-metric-font-family);
-  font-size: var(--typography-metric-font-size);
-  font-weight: var(--typography-metric-font-weight);
-  letter-spacing: var(--typography-metric-letter-spacing);
-  line-height: var(--typography-metric-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-700);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--font-letter-spacing-tight);
+  line-height: var(--font-line-height-tight);
 }
 
 .eis-typography-mono {
-  font-family: var(--typography-mono-font-family);
-  font-size: var(--typography-mono-font-size);
-  font-weight: var(--typography-mono-font-weight);
-  letter-spacing: var(--typography-mono-letter-spacing);
-  line-height: var(--typography-mono-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--font-letter-spacing-none);
+  line-height: var(--font-line-height-normal);
 }
 
 .eis-typography-label {
-  font-family: var(--typography-label-font-family);
-  font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
-  letter-spacing: var(--typography-label-letter-spacing);
-  line-height: var(--typography-label-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
+  line-height: var(--font-line-height-tight);
   text-transform: uppercase;
 }
 
 .eis-typography-button {
-  font-family: var(--typography-button-font-family);
-  font-size: var(--typography-button-font-size);
-  font-weight: var(--typography-button-font-weight);
-  letter-spacing: var(--typography-button-letter-spacing);
-  line-height: var(--typography-button-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
+  line-height: var(--font-line-height-tight);
   text-transform: uppercase;
 }

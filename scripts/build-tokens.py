@@ -9,7 +9,8 @@ Stdlib only. Run from anywhere:
 Scopes: shared, then each folder in src/ that has tokens/<scope>.resolver.json.
 For each scope: merge the sets in resolutionOrder, check every rule in docs/tokens.md
 section 10 that a machine can check, then write one CSS custom property per token
-(aliases stay live as var()) plus an .eis-typography-<name> class per typography token.
+(aliases stay live as var()). A typography token gives no variable: it gives the class
+.eis-typography-<name>, which applies the primitives of the token.
 From the shared tokens it also writes src/shared/css/helpers.css: the helper classes for
 margin and padding (spacing), background (colour roles and categories) and border (border
 width and line colours). A new token of those groups gets its helpers on the next build.
@@ -195,19 +196,17 @@ def build_css(tokens: dict, scope: str) -> str:
     classes = []
     group = None
     for name, tok in tokens.items():
+        if tok["type"] == "typography" and isinstance(tok["value"], dict):
+            # a text style is a class, never variables: each value points to a primitive, so a
+            # --typography-* variable would only copy it (docs/tokens.md section 4)
+            decl = [f"  {prop}: {css_value(tok['value'][key], sub)};" for key, prop, sub in TYPO_PROPS]
+            classes.append(f".eis-{var_name(name)[2:]} {{\n" + "\n".join(decl) +
+                           ("\n  text-transform: uppercase;" if name.endswith(("label", "button")) else "") + "\n}")
+            continue
         top = name.split(".")[0]
         if top != group:  # readable format (scripts/format-css.py): a blank line above each group but the first
             lines.append(f"{'' if group is None else chr(10)}  /* {top} */")
             group = top
-        if tok["type"] == "typography" and isinstance(tok["value"], dict):
-            base = var_name(name)
-            decl = []
-            for key, prop, sub in TYPO_PROPS:
-                lines.append(f"  {base}-{prop}: {css_value(tok['value'][key], sub)};")
-                decl.append(f"  {prop}: var({base}-{prop});")
-            classes.append(f".eis-{base[2:]} {{\n" + "\n".join(decl) +
-                           ("\n  text-transform: uppercase;" if name.endswith(("label", "button")) else "") + "\n}")
-            continue
         lines.append(f"  {var_name(name)}: {css_value(tok['value'], tok['type'])};")
     lines.append("}\n")
     return "\n".join(lines) + ("\n/* text styles */\n" + "\n\n".join(classes) + "\n" if classes else "")

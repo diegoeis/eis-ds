@@ -112,7 +112,7 @@ Source: https://diegoeis.github.io/eis-ds/docs/manual/tokens-usage.md
 
 Which variable to use for what. Shared variables come from `src/shared/css/tokens.css`. Scope variables (`--web-*`, `--app-*`) come from `src/<scope>/css/tokens.css`. All are generated — never edit them.
 
-**One name everywhere.** A variable has the name of its token in `DESIGN.md` (the file at the repository root that describes the system to coding agents): `colors.canvas` is `--color-canvas`, `spacing.sm` is `--spacing-sm`, `rounded.full` is `--rounded-full`, `typography.body` is `--typography-body-*` and the class `eis-typography-body`.
+**One name everywhere.** A variable has the name of its token in `DESIGN.md` (the file at the repository root that describes the system to coding agents): `colors.canvas` is `--color-canvas`, `spacing.sm` is `--spacing-sm`, `rounded.full` is `--rounded-full`, `typography.body` is the class `eis-typography-body` (a text style has no variables: [§5](#5-type)).
 
 **Two layers.**
 - **Semantic roles** (`--color-canvas`, `--color-surface-*`, `--color-ink*`, `--color-hairline`, `--color-primary`, `--color-accent*`, `--color-on-*`) carry meaning and will change between modes (dark, paper). For backgrounds, text, lines and the accent colour you **MUST** use the role, never the primitive behind it.
@@ -276,7 +276,7 @@ Two voices. **Sans** (`--font-family-sans`, Geist) speaks text. **Mono** (`--fon
 
 ###### Text styles — prefer these
 
-Apply with the class (`.eis-typography-*`) or the per-property variables (`--typography-<style>-font-size`, `-font-family`, `-font-weight`, `-letter-spacing`, `-line-height`).
+Apply with the class (`.eis-typography-*`). A text style has no variables. In your own CSS, use the primitives of the style: the Spec column gives them in this order: `--font-family-*` / `--font-size-*` / `--font-weight-*` / `--font-letter-spacing-*` / `--font-line-height-*`. Example: `label` is `--font-family-mono`, `--font-size-100`, `--font-weight-medium`, `--font-letter-spacing-wide`, `--font-line-height-tight` and `text-transform: uppercase`.
 
 | Style | Spec | Use for |
 |---|---|---|

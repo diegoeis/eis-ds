@@ -56,11 +56,11 @@
 
 .eis-panel__title {
   margin: 0;
-  font-family: var(--typography-label-font-family);
-  font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
-  letter-spacing: var(--typography-label-letter-spacing);
-  line-height: var(--typography-label-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
+  line-height: var(--font-line-height-tight);
   text-transform: uppercase;
   color: var(--color-ink);
 }
@@ -144,11 +144,11 @@
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  font-family: var(--typography-button-font-family);
-  font-size: var(--typography-button-font-size);
-  font-weight: var(--typography-button-font-weight);
-  letter-spacing: var(--typography-button-letter-spacing);
-  line-height: var(--typography-button-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
+  line-height: var(--font-line-height-tight);
   text-transform: uppercase;
   transition: background-color .12s linear,border-color .12s linear,box-shadow .12s linear;
 }
@@ -460,10 +460,10 @@ fieldset:is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legen
 :is(.eis-field, [class^="eis-field--"], [class*=" eis-field--"]) > legend,
 fieldset:not([class]) > label,
 fieldset:not([class]) > legend {
-  font-family: var(--typography-label-font-family);
-  font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
-  letter-spacing: var(--typography-label-letter-spacing);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
   text-transform: uppercase;
   color: var(--color-ink);
 }
@@ -493,9 +493,9 @@ fieldset:not([class]) > legend {
 .eis-select,
 .eis-textarea {
   --bd: var(--color-ink-muted);
-  font-family: var(--typography-body-font-family);
-  font-weight: var(--typography-body-font-weight);
-  letter-spacing: var(--typography-body-letter-spacing);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--font-letter-spacing-none);
   text-transform: none;
   width: 100%;
   min-height: 40px;
@@ -880,11 +880,11 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   padding: 0 var(--spacing-sm);
   min-height: calc(40px - 2 * var(--border-width-100) - var(--spacing-xs));
   border-radius: calc(var(--rounded-sm) - var(--spacing-xs) / 2);
-  font-family: var(--typography-button-font-family);
-  font-size: var(--typography-button-font-size);
-  font-weight: var(--typography-button-font-weight);
-  letter-spacing: var(--typography-button-letter-spacing);
-  line-height: var(--typography-button-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
+  line-height: var(--font-line-height-tight);
   text-transform: uppercase;
   color: var(--color-ink-muted);
 }
@@ -933,10 +933,10 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
   border-top: 0;
   padding-block: calc(var(--spacing-xs) * 1.5);
   background: var(--color-surface-inverse);
-  font-family: var(--typography-label-font-family);
-  font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
-  letter-spacing: var(--typography-label-letter-spacing);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
   text-transform: uppercase;
   color: var(--color-ink-inverse);
 }
@@ -1026,11 +1026,11 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
 /* the heading of a disclosure: label type, one step up, in ink (it names the group) */
 .eis-disclosure > summary :is(h2,h3,h4) {
   margin: 0;
-  font-family: var(--typography-label-font-family);
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-200);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--typography-label-letter-spacing);
-  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--font-letter-spacing-wide);
+  line-height: var(--font-line-height-tight);
   text-transform: uppercase;
   color: var(--color-ink);
 }
@@ -1072,15 +1072,15 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
    The heading looks like the <p> title, the <p> after it like the <small> description. The fieldset puts its
    options in a row that wraps, and hides its legend (the heading already names the row) */
 .eis-list > li > .eis-grow > :is(h4,h5,h6) {
-  font-family: var(--typography-body-font-family);
-  font-size: var(--typography-body-font-size);
-  font-weight: var(--typography-body-font-weight);
-  line-height: var(--typography-body-line-height);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-normal);
 }
 
 .eis-list > li > .eis-grow > :is(h4,h5,h6) + p {
-  font-family: var(--typography-mono-font-family);
-  font-size: var(--typography-mono-font-size);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
   color: var(--color-ink-muted);
 }
 
@@ -1143,19 +1143,19 @@ hr {
 }
 
 .eis-metrics dd:first-of-type {
-  font-family: var(--typography-metric-font-family);
-  font-size: var(--typography-metric-font-size);
-  font-weight: var(--typography-metric-font-weight);
-  letter-spacing: var(--typography-metric-letter-spacing);
-  line-height: var(--typography-metric-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-700);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--font-letter-spacing-tight);
+  line-height: var(--font-line-height-tight);
 }
 
 .eis-metrics dd + dd {
-  font-family: var(--typography-mono-font-family);
-  font-size: var(--typography-mono-font-size);
-  font-weight: var(--typography-mono-font-weight);
-  letter-spacing: var(--typography-mono-letter-spacing);
-  line-height: var(--typography-mono-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--font-letter-spacing-none);
+  line-height: var(--font-line-height-normal);
   color: var(--color-ink-muted);
   margin-top: var(--spacing-xs);
 }
@@ -1231,9 +1231,9 @@ hr {
   border: var(--border-width-100) solid var(--color-hairline);
   display: grid;
   place-items: center;
-  font-family: var(--typography-label-font-family);
-  font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
   color: var(--color-ink-muted);
 }
 
@@ -1287,11 +1287,11 @@ html:has(:is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])[open])
 .eis-modal__title {
   margin: 0;
   min-inline-size: 0;
-  font-family: var(--typography-label-font-family);
-  font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
-  letter-spacing: var(--typography-label-letter-spacing);
-  line-height: var(--typography-label-line-height);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-wide);
+  line-height: var(--font-line-height-tight);
   text-transform: uppercase;
   color: var(--color-ink);
 }

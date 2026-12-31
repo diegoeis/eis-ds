@@ -82,7 +82,7 @@ Reserved properties (`$` prefix):
 | `colors.neutral.200` | `color.neutral.200` | `--color-neutral-200` |
 | `spacing.sm` | `spacing.sm` | `--spacing-sm` |
 | `rounded.full` | `rounded.full` | `--rounded-full` |
-| `typography.body` | `typography.body` | `--typography-body-font-size`, `-font-family`, … and the class `eis-typography-body` |
+| `typography.body` | `typography.body` | no variable: the class `eis-typography-body` (§8) |
 
 - The rule is the one of the format: `--color-<name>`, `--spacing-<name>`, `--rounded-<name>`, with `.` replaced by `-`. The DESIGN.md group is `colors` (plural). The token group and the variable are `color`.
 - When you add, rename or change a token of these four groups, make the same change in `DESIGN.md`. `python3 scripts/check-design.py` fails when a name or a value in `DESIGN.md` does not agree with the tokens.
@@ -98,7 +98,8 @@ Reserved properties (`$` prefix):
 
 Both layers put their colours in the group `color`, so every colour variable starts with `--color-`. The layer is the folder of the file, not a prefix of the name.
 
-- **Semantic only when it adds meaning.** A role exists if it says *what a color is for* (background, text, line, accent) or if it will change between modes. An alias that only renames a primitive is complexity with no gain and is not added.
+- **A variable exists only if it adds meaning: a value that changes in some context.** A context is a mode (`[data-mode]`, §7) or a local override in the CSS (`.eis-web-inverse` swaps the roles in a dark section). A token that points to the same variable in every context is a copy of that variable. A copy is not added, and the pieces use the original variable. "Same value today, another role" is a copy too: add the role when its value changes.
+- **A text style is a class, not variables.** The composite token `typography.<name>` defines the class `.eis-typography-<name>` and the text style of `DESIGN.md`. The build gives it no CSS variable, because each of its values is a primitive in every context. A component that needs the style without the class uses the primitives of the style (`docs/manual/tokens-usage.md` §5).
 - **Using the primitive directly is normal** for space (`--spacing-*`), radius (`--rounded-*`), border, font size and weight, and for the chart gray scale (`--color-neutral-200 · 400 · 600 · 900`).
 - **Surface, text, line and accent colors always through the role** (`--color-surface-panel`, `--color-ink-muted`, `--color-accent`), never through the primitive, because that is what changes when a new mode is added.
 - When creating dark mode, reassess the chart scale: if it needs to invert, then it gets semantic roles.
@@ -173,7 +174,7 @@ Each token becomes a native CSS custom property. Conversion rules:
 | `fontWeight` | number |
 | `number` | number |
 | alias | `var(--path-of-referenced)`, so the chain stays live in the CSS |
-| `typography` | CSS has no composite variable: it becomes one variable per property (`--typography-body-font-size`, `--typography-body-line-height`…) **and** a `.eis-typography-<name>` class that applies them all (`text-transform: uppercase` on `label` and `button`) |
+| `typography` | no variable. It becomes a `.eis-typography-<name>` class that applies the primitives of the style (`font-size: var(--font-size-300)`…), with `text-transform: uppercase` on `label` and `button`. A variable per property would only copy a primitive (§4) |
 | `border`, `shadow` | the CSS shorthand (`1px solid var(--…)`, `0 2px 8px 0 rgb(…)`) |
 
 Modes in CSS: the default mode goes in `:root`, the others in `[data-mode="<name>"]`, redefining **only** semantic variables.

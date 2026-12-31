@@ -11,10 +11,34 @@ Load one scope. Do not load a separate font link:
 
 Use and customize:
 
-1. Start with a component that exists. Use it as it is when it fits.
-2. A component can be extended and customized: helper classes for one aspect (spacing, background, border), modifiers, or project CSS for more.
-3. A project that uses eis-ds customizes components or adds new ones in its own code. It does not change the eis-ds code.
-4. A change to eis-ds itself starts only from an explicit request of the user.
+These principles apply to a project that uses eis-ds and to work in this repository.
+
+1. Start with the eis-ds components. When an eis-ds component solves the need alone, use only the eis-ds classes.
+2. When the project must customize an eis-ds component, put the class of the component and one project class on the same element: `<div class="eis-subscribe eis-panel">`. The eis-ds class gives the look. The project class adds only what is specific to the project (layout, spacing, size), with the eis-ds variables (tokens). Do not copy the CSS of the eis-ds component into the project.
+3. One element serves every context (hero, footer, sidebar). Do not make one variant for each place.
+4. A project class can combine eis-ds variables into a role that the project uses. Example: a project class `.eis-title` is light weight + `--font-size-800` + tight line height. This class stays in the project.
+5. Helper classes are for a one-off change of one aspect, in the HTML ("Labels and helpers"). A modifier changes the colour or the size of a component ("Modifiers"). In the CSS of a project component, use the eis-ds variables directly.
+6. A project customizes components or adds new ones in its own code. It does not change the eis-ds code.
+7. A change to eis-ds itself starts only from an explicit request of the user.
+8. When `@mixin` or `@apply` ship in browsers, the project class applies the eis-ds component, and the eis-ds class leaves the HTML. Until then, the eis-ds class in the HTML does that work.
+
+Example: a subscribe block of the project, built on the eis-ds panel.
+
+```html
+<div class="eis-subscribe eis-panel">
+  <div class="eis-panel__body">…</div>
+</div>
+```
+
+```css
+/* project CSS: layout, spacing and size only, with eis-ds variables */
+.eis-subscribe {
+  display: flex;
+  padding: var(--spacing-md);
+  max-width: var(--web-size-page);
+  margin-inline: auto;
+}
+```
 
 Rules that have no exceptions:
 
@@ -54,7 +78,7 @@ Related, not part of the manual:
 - `docs/visual-guidance/visual-guidance.md` — where the visual direction came from, and the decision log. Read it to understand *why*. This manual says *what*.
 - `site/` (at the repository root) — the visual manual for humans: this manual applied and rendered. Start at `site/foundations.html`. The tokens and the CSS live in `src/`: `shared/`, `web/` and `app/` (see `layout.md` §7). When the manual and the CSS disagree, the CSS in `src/css/` wins. Then fix the manual.
 
-For LLMs outside this repository, the site publishes the manual as one file: https://diegoeis.github.io/eis-ds/llms-full.txt. `scripts/build-llms.py` generates it from this folder and `llms.txt`. A new file in this folder needs a link in `llms.txt`. The script also copies the section "Rules with no exceptions" below into `llms.txt`. Change the rules here, never in `llms.txt`.
+For LLMs outside this repository, the site publishes the manual as one file: https://diegoeis.github.io/eis-ds/llms-full.txt. `scripts/build-llms.py` generates it from this folder and `llms.txt`. A new file in this folder needs a link in `llms.txt`. The script also copies into `llms.txt` the section "Rules with no exceptions" below and the section "Use and customize" of `elements.md`. Change them here, never in `llms.txt`.
 
 ##### Rules with no exceptions
 
@@ -351,6 +375,37 @@ A modifier of a block (`eis-chip--outline`, `eis-button--primary`, `eis-modal--l
 - In the CSS of your project, select a block that has modifiers with `:is(.eis-x, [class^="eis-x--"], [class*=" eis-x--"])`, not with `.eis-x`. `.eis-x` does not find a modifier that stands alone. Example: `.my-card :is(.eis-chip, [class^="eis-chip--"], [class*=" eis-chip--"]) { margin: 0; }`. Write `.eis-x--y` to select one modifier.
 - In eis-ds, every selector of a block that has modifiers uses this pattern. `scripts/check-css.py` fails on a selector with `.eis-x` alone.
 
+##### Use and customize
+
+These principles apply to a project that uses eis-ds and to work in this repository.
+
+1. Start with the eis-ds components. When an eis-ds component solves the need alone, use only the eis-ds classes.
+2. When the project must customize an eis-ds component, put the class of the component and one project class on the same element: `<div class="eis-subscribe eis-panel">`. The eis-ds class gives the look. The project class adds only what is specific to the project (layout, spacing, size), with the eis-ds variables (tokens). Do not copy the CSS of the eis-ds component into the project.
+3. One element serves every context (hero, footer, sidebar). Do not make one variant for each place.
+4. A project class can combine eis-ds variables into a role that the project uses. Example: a project class `.eis-title` is light weight + `--font-size-800` + tight line height. This class stays in the project.
+5. Helper classes are for a one-off change of one aspect, in the HTML ("Labels and helpers"). A modifier changes the colour or the size of a component ("Modifiers"). In the CSS of a project component, use the eis-ds variables directly.
+6. A project customizes components or adds new ones in its own code. It does not change the eis-ds code.
+7. A change to eis-ds itself starts only from an explicit request of the user.
+8. When `@mixin` or `@apply` ship in browsers, the project class applies the eis-ds component, and the eis-ds class leaves the HTML. Until then, the eis-ds class in the HTML does that work.
+
+Example: a subscribe block of the project, built on the eis-ds panel.
+
+```html
+<div class="eis-subscribe eis-panel">
+  <div class="eis-panel__body">…</div>
+</div>
+```
+
+```css
+/* project CSS: layout, spacing and size only, with eis-ds variables */
+.eis-subscribe {
+  display: flex;
+  padding: var(--spacing-md);
+  max-width: var(--web-size-page);
+  margin-inline: auto;
+}
+```
+
 ---
 
 ##### Decision table: which element?
@@ -526,6 +581,7 @@ A chip can take the user to a page (the page of a tag) or open a modal (the deta
 
 - Label always above the control, always present, linked with `for`/`id`. A placeholder is not a label.
 - A fieldset field (a group of options, a multi-select) uses `<legend>` as its label. The legend has the same style and the same gap to the control as a label.
+- A bare `<fieldset>` is a field. A `<fieldset>` with no class gets every rule of `eis-field`: no border, a stack with the same gap, the `<legend>` and each child `<label>` in the label style. `<fieldset>` and `<fieldset class="eis-field">` are the same. A `<fieldset>` with another class (`eis-tabs`) does not get these rules.
 - Use the right `type`: `email`, `date`, `number`, `search`, `url`…
 - Error: `aria-invalid="true"` on the control + `aria-describedby` pointing to `.eis-field__error`. Never colour alone.
 - Hint and error sit below the control. An empty hint or error takes no room, so a script can keep the `<p>` and fill it on demand.
@@ -636,7 +692,7 @@ A checkbox can show a mixed state, some of a group checked: set `indeterminate =
 ```
 
 - Always use a real `<input>`. Restyle it with `appearance:none`. Never replace it with a `span`.
-- Groups of related options go in `<fieldset class="eis-field">` + `<legend>`. On a `fieldset`, `eis-field` removes the border and stacks the options. No other class is necessary.
+- Groups of related options go in `<fieldset class="eis-field">` + `<legend>`, or in a bare `<fieldset>` + `<legend>` (the same field, see "Fields"). The fieldset has no border and stacks the options. No other class is necessary.
 - Radios in one group share `name`.
 - Switch = checkbox + `role="switch"`, only for settings that apply immediately (no Save button).
 - Wrapping the input in `<label class="eis-choice">` makes the whole text clickable and gives the hover.
@@ -929,7 +985,7 @@ A row with a title, a description and a group of options (a topic and the worksp
 
 - Use this form when a row holds more than a title and a description. The main part is a `<div class="eis-grow">` with a heading, then a `<p>`, then a `<fieldset>`. The `<p>` and the `<fieldset>` are optional.
 - The heading (`h4`, `h5` or `h6`, no class) looks like the title of the short form. The `<p>` right after it looks like the `<small>` description: mono, muted.
-- The `<fieldset>` needs no class. It puts its options (`eis-choice` + `eis-checkbox`) in a row that wraps on narrow screens. Its `<legend>` is hidden on screen, but it MUST name the group for screen readers: write the row title in it (`Workspaces for Atlas`).
+- The `<fieldset>` needs no class: it is a field (see "Fields"), with its options in the label style. It puts its options (`eis-choice` + `eis-checkbox`) in a row that wraps on narrow screens. Its `<legend>` is hidden on screen, but it MUST name the group for screen readers: write the row title in it (`Workspaces for Atlas`).
 - The short form (`<p>` + `<small>`) still works. Use it when the row has only a title and a description.
 - Put the box on the list itself (`eis-panel eis-list`) or put the list in an `eis-panel__body`. In a body, add `eis-bleed` so the rows touch the panel edges and do not get the body padding twice.
 - Avatar: initials in a circle, `aria-hidden` (the name is in the text). No photos, no colour fills.

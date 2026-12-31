@@ -2,9 +2,12 @@
 """Keep llms.txt and llms-full.txt in sync with the manual.
 
 llms.txt (repository root) follows the llms.txt format: H1, blockquote, context,
-then H2 sections with link lists. You write it by hand, except one block: the list
-after the line "Rules that have no exceptions:". The script copies that list from the
-section "Rules with no exceptions" of docs/manual/AGENTS.md.
+then H2 sections with link lists. You write it by hand, except two blocks:
+
+- the text after the line "Use and customize:". The script copies it from the section
+  "Use and customize" of docs/manual/elements.md (the whole section, code included);
+- the list after the line "Rules that have no exceptions:". The script copies it from the
+  section "Rules with no exceptions" of docs/manual/AGENTS.md.
 
 The script checks that every eis-ds URL in llms.txt points to a file in this
 repository, and that every file in docs/manual/ has a link in llms.txt (CLAUDE.md only
@@ -20,7 +23,7 @@ Then it writes llms-full.txt with the same structure as llms.txt:
 - The "Optional" section stays a list of links.
 
 Usage:
-  python3 scripts/build-llms.py           write llms.txt (rules block) and llms-full.txt
+  python3 scripts/build-llms.py           write llms.txt (copied blocks) and llms-full.txt
   python3 scripts/build-llms.py --check   exit 1 if one of the two files is not up to date
 
 Standard library only.
@@ -44,6 +47,8 @@ REL_LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)\s]+)\)")
 SITE_URL = re.compile(re.escape(BASE) + r"[^\s)`>\]]+")
 RULES_LEAD = "Rules that have no exceptions:"
 RULES_HEADING = "## Rules with no exceptions"
+CUSTOMIZE_LEAD = "Use and customize:"
+CUSTOMIZE_HEADING = "## Use and customize"
 
 
 def local_path(url: str) -> Path | None:
@@ -80,15 +85,40 @@ def manual_rules() -> list[str]:
     return rules
 
 
+def manual_customize() -> list[str]:
+    """The body of the section "Use and customize" of elements.md: up to the next H2 or rule line."""
+    lines = (MANUAL / "elements.md").read_text(encoding="utf-8").splitlines()
+    if CUSTOMIZE_HEADING not in lines:
+        raise SystemExit(f"docs/manual/elements.md has no section '{CUSTOMIZE_HEADING}'")
+    body, in_code = [], False
+    for line in lines[lines.index(CUSTOMIZE_HEADING) + 1:]:
+        if FENCE.match(line):
+            in_code = not in_code
+        elif not in_code and (line.startswith("## ") or line.strip() == "---"):
+            break
+        body.append(line)
+    text = "\n".join(body).strip()
+    if not text:
+        raise SystemExit(f"the section '{CUSTOMIZE_HEADING}' in docs/manual/elements.md is empty")
+    return text.splitlines()
+
+
+def sync_block(lines: list[str], lead: str, block: list[str], stop: str | None = None) -> list[str]:
+    """Put block after the line lead, in place of the lines up to the line stop (or the next H2)."""
+    if lead not in lines:
+        raise SystemExit(f"llms.txt has no line '{lead}'")
+    start = lines.index(lead) + 1
+    end = start
+    while end < len(lines) and lines[end] != stop and not lines[end].startswith("## "):
+        end += 1
+    return lines[:start] + [""] + block + [""] + lines[end:]
+
+
 def sync_rules(text: str) -> str:
     lines = text.splitlines()
-    if RULES_LEAD not in lines:
-        raise SystemExit(f"llms.txt has no line '{RULES_LEAD}'")
-    start = lines.index(RULES_LEAD) + 1
-    end = start
-    while end < len(lines) and not lines[end].startswith("## "):
-        end += 1
-    return "\n".join(lines[:start] + [""] + manual_rules() + [""] + lines[end:]) + "\n"
+    lines = sync_block(lines, CUSTOMIZE_LEAD, manual_customize(), RULES_LEAD)
+    lines = sync_block(lines, RULES_LEAD, manual_rules())
+    return "\n".join(lines) + "\n"
 
 
 def check_urls(text: str) -> list[str]:

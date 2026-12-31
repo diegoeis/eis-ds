@@ -17,7 +17,7 @@ Related, not part of the manual:
 - `docs/visual-guidance/visual-guidance.md` — where the visual direction came from, and the decision log. Read it to understand *why*. This manual says *what*.
 - `site/` (at the repository root) — the visual manual for humans: this manual applied and rendered. Start at `site/foundations.html`. The tokens and the CSS live in `src/`: `shared/`, `web/` and `app/` (see `layout.md` §7). When the manual and the CSS disagree, the CSS in `src/css/` wins. Then fix the manual.
 
-For LLMs outside this repository, the site publishes the manual as one file: https://diegoeis.github.io/eis-ds/llms-full.txt. `scripts/build-llms.py` generates it from this folder and `llms.txt`. A new file in this folder needs a link in `llms.txt`. The script also copies the section "Rules with no exceptions" below into `llms.txt`. Change the rules here, never in `llms.txt`.
+For LLMs outside this repository, the site publishes the manual as one file: https://diegoeis.github.io/eis-ds/llms-full.txt. `scripts/build-llms.py` generates it from this folder and `llms.txt`. A new file in this folder needs a link in `llms.txt`. The script also copies into `llms.txt` the section "Rules with no exceptions" below and the section "Use and customize" of `elements.md`. Change them here, never in `llms.txt`.
 
 ## Rules with no exceptions
 

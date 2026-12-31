@@ -559,10 +559,7 @@ A token of this file and a CSS variable of the system have the same name. Use th
 
 ### Use and Customize
 
-1. Start with a component that exists. Use it as it is when it fits.
-2. A component can be extended and customized: helper classes for one aspect (spacing, background, border), modifiers, or project CSS for more.
-3. A project that uses eis-ds customizes components or adds new ones in its own code. It does not change the eis-ds code.
-4. A change to eis-ds itself starts only from an explicit request of the user.
+Start with an eis-ds component. To customize it, put one project class next to its class and use the variables. The principles, with an example, are in `@docs/manual/elements.md`, section "Use and customize".
 
 Helper classes change one aspect of a component with one token value, in the HTML: `eis-m-*` and `eis-p-*` (margin and padding: `0` and the spacing steps, on all sides, `x`, `y`, `t`, `r`, `b`, `l`), `eis-bg-*` (the fill roles, the category colours, `none`) and `eis-border` with `eis-border-<width>`, `eis-border-<colour>` and `eis-border-0`. Example: `<div class="eis-panel eis-border-0 eis-bg-canvas">`. They use `!important`, so they win over the component. The list is in `@docs/manual/elements.md`, "Labels and helpers".
 

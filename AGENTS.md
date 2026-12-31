@@ -34,7 +34,7 @@ src/                     the design system. Copy shared/ + one scope into a proj
 dist/                    GENERATED. One minified file per scope: eis-web.min.css, eis-app.min.css. Committed
 DESIGN.md                the system for coding agents, in the DESIGN.md format. scripts/check-design.py keeps it equal to the tokens
 index.html               landing page: what the system is, for whom, how to start
-llms.txt                 index of the manual for LLMs (llmstxt.org format). Written by hand, except the rules block
+llms.txt                 index of the manual for LLMs (llmstxt.org format). Written by hand, except two blocks the script copies from the manual
 llms-full.txt            GENERATED from llms.txt + docs/manual/. The full manual in one file. Committed
 site/                    the visual manual for humans (web scope). foundations.html is the home
   foundations.html, elements.html, examples.html
@@ -48,7 +48,7 @@ scripts/check-css.py     checks that scopes never use each other's classes or va
 scripts/build-icons.py   writes src/shared/css/icons.css from pinned lucide-static (--check: fail if stale). Needs the network
 scripts/format-css.py    writes the hand-written CSS of src/ in the readable format (--check: fail if a file of src/, generated or not, is not in it)
 scripts/build-css.py     bundles each scope entry into dist/eis-<scope>.min.css (--check: fail if stale)
-scripts/build-llms.py    copies the manual rules into llms.txt and generates llms-full.txt (--check: fail if stale)
+scripts/build-llms.py    copies the manual rules and "Use and customize" into llms.txt and generates llms-full.txt (--check: fail if stale)
 scripts/check-design.py  checks that DESIGN.md agrees with the tokens and the CSS: names, values, references, components, sections
 .github/workflows/       check.yml: on every push and pull request, fails if a generated file is stale
 ```
@@ -65,18 +65,13 @@ A project needs `src/shared/` and one scope. `site/` and `docs/` document the sy
    Icon the CSS draws for an element (disclosure marker, done check, sidebar arrow): add its Lucide name to `ICONS` in `scripts/build-icons.py`, run it, then `build-css.py`. Content icons use `<i data-lucide>` (`docs/manual/elements.md`, "Icons").
 3. New example: put it in `site/examples/<kind>/`. Add a card on `examples.html` with a 1440×900 PNG screenshot next to the page (`<name>.png`), never a live iframe.
 4. New scope (slides, email…): follow `docs/manual/layout.md` §7, "Add a scope".
-5. Manual: after every change in `docs/manual/` or `llms.txt`, run `python3 scripts/build-llms.py` and commit `llms.txt` and `llms-full.txt` with the change. Never edit `llms-full.txt` by hand. The rules in `llms.txt` come from "Rules with no exceptions" in `docs/manual/AGENTS.md`: change them there. A new file in `docs/manual/` needs a link in `llms.txt`, or the script fails.
+5. Manual: after every change in `docs/manual/` or `llms.txt`, run `python3 scripts/build-llms.py` and commit `llms.txt` and `llms-full.txt` with the change. Never edit `llms-full.txt` by hand. The rules in `llms.txt` come from "Rules with no exceptions" in `docs/manual/AGENTS.md`, and "Use and customize" comes from `docs/manual/elements.md`: change them there. A new file in `docs/manual/` needs a link in `llms.txt`, or the script fails.
    The GitHub Action `check.yml` runs every `--check` on each push and pull request. A red check means a generated file is stale: run the script and commit the result.
 6. New reference: pin it on Pinterest and add the link to the source table in `visual-guidance.md`. Do not commit image files.
 
 ## Use and customize
 
-These principles apply to a project that uses eis-ds and to work in this repository.
-
-1. Start with a component that exists. Use it as it is when it fits.
-2. A component can be extended and customized: helper classes for one aspect (spacing, background, border), modifiers, or project CSS for more.
-3. A project that uses eis-ds customizes components or adds new ones in its own code. It does not change the eis-ds code.
-4. A change to eis-ds itself starts only from an explicit request of the user.
+The principles apply to a project that uses eis-ds and to work in this repository. They are in [`docs/manual/elements.md`, "Use and customize"](docs/manual/elements.md#use-and-customize). Change them there: `scripts/build-llms.py` copies them into `llms.txt`.
 
 ## Rules
 

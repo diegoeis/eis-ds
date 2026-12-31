@@ -11,10 +11,34 @@ Load one scope. Do not load a separate font link:
 
 Use and customize:
 
-1. Start with a component that exists. Use it as it is when it fits.
-2. A component can be extended and customized: helper classes for one aspect (spacing, background, border), modifiers, or project CSS for more.
-3. A project that uses eis-ds customizes components or adds new ones in its own code. It does not change the eis-ds code.
-4. A change to eis-ds itself starts only from an explicit request of the user.
+These principles apply to a project that uses eis-ds and to work in this repository.
+
+1. Start with the eis-ds components. When an eis-ds component solves the need alone, use only the eis-ds classes.
+2. When the project must customize an eis-ds component, put the class of the component and one project class on the same element: `<div class="eis-subscribe eis-panel">`. The eis-ds class gives the look. The project class adds only what is specific to the project (layout, spacing, size), with the eis-ds variables (tokens). Do not copy the CSS of the eis-ds component into the project.
+3. One element serves every context (hero, footer, sidebar). Do not make one variant for each place.
+4. A project class can combine eis-ds variables into a role that the project uses. Example: a project class `.eis-title` is light weight + `--font-size-800` + tight line height. This class stays in the project.
+5. Helper classes are for a one-off change of one aspect, in the HTML ("Labels and helpers"). A modifier changes the colour or the size of a component ("Modifiers"). In the CSS of a project component, use the eis-ds variables directly.
+6. A project customizes components or adds new ones in its own code. It does not change the eis-ds code.
+7. A change to eis-ds itself starts only from an explicit request of the user.
+8. When `@mixin` or `@apply` ship in browsers, the project class applies the eis-ds component, and the eis-ds class leaves the HTML. Until then, the eis-ds class in the HTML does that work.
+
+Example: a subscribe block of the project, built on the eis-ds panel.
+
+```html
+<div class="eis-subscribe eis-panel">
+  <div class="eis-panel__body">…</div>
+</div>
+```
+
+```css
+/* project CSS: layout, spacing and size only, with eis-ds variables */
+.eis-subscribe {
+  display: flex;
+  padding: var(--spacing-md);
+  max-width: var(--web-size-page);
+  margin-inline: auto;
+}
+```
 
 Rules that have no exceptions:
 

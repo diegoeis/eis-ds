@@ -152,7 +152,7 @@
           ],
           "hex": "#3a3a3a"
         },
-        "$description": "Line in a dark section of the web scope (web.color.inverse.hairline). neutral.0 at 18% over neutral.900. 1.7:1 on neutral.900. Never text, data or a page surface."
+        "$description": "Line in a dark section of the web scope (the hairline of eis-web-inverse). neutral.0 at 18% over neutral.900. 1.7:1 on neutral.900. Never text, data or a page surface."
       },
       "800": {
         "$value": {
@@ -164,7 +164,7 @@
           ],
           "hex": "#232323"
         },
-        "$description": "Hover surface in a dark section of the web scope (web.color.inverse.surface-hover). neutral.0 at 8% over neutral.900. neutral.0 on it 14.7:1. Never text, data or a page surface."
+        "$description": "Hover surface in a dark section of the web scope (the hover surface of eis-web-inverse). neutral.0 at 8% over neutral.900. neutral.0 on it 14.7:1. Never text, data or a page surface."
       },
       "900": {
         "$value": {

@@ -483,24 +483,24 @@
 }
 
 /* ---------- inverse: a dark section of a web page (the head of an article, a dark band). It swaps the shared roles
-   to the web.color.inverse tokens, so every element and component inside works with no dark variant: primary buttons turn
+   to neutral primitives, so every element and component inside works with no dark variant: primary buttons turn
    light, default buttons dark, chips, links and the focus ring follow. A local section, not a dark mode ---------- */
 .eis-web-inverse {
-  --color-canvas: var(--web-color-inverse-surface-hover);
-  --color-surface-panel: var(--web-color-inverse-surface);
-  --color-surface-raised: var(--web-color-inverse-surface);
-  --color-surface-head: var(--web-color-inverse-surface-hover);
-  --color-surface-selected: var(--web-color-inverse-surface-hover);
-  --color-surface-hover: var(--web-color-inverse-surface-hover);
-  --color-surface-inverse: var(--web-color-inverse-ink);
-  --color-ink-inverse: var(--web-color-inverse-surface);
-  --color-primary: var(--web-color-inverse-ink);
-  --color-on-primary: var(--web-color-inverse-surface);
-  --color-ink: var(--web-color-inverse-ink);
-  --color-ink-muted: var(--web-color-inverse-ink-muted);
-  --color-hairline: var(--web-color-inverse-hairline);
+  --color-canvas: var(--color-neutral-800);
+  --color-surface-panel: var(--color-neutral-900);
+  --color-surface-raised: var(--color-neutral-900);
+  --color-surface-head: var(--color-neutral-800);
+  --color-surface-selected: var(--color-neutral-800);
+  --color-surface-hover: var(--color-neutral-800);
+  --color-surface-inverse: var(--color-neutral-0);
+  --color-ink-inverse: var(--color-neutral-900);
+  --color-primary: var(--color-neutral-0);
+  --color-on-primary: var(--color-neutral-900);
+  --color-ink: var(--color-neutral-0);
+  --color-ink-muted: var(--color-neutral-400);
+  --color-hairline: var(--color-neutral-700);
   --color-accent-ink: var(--color-accent);
-  background: var(--web-color-inverse-surface);
+  background: var(--color-neutral-900);
   color: var(--color-ink);
 }
 
@@ -819,7 +819,7 @@
 
 .eis-web-section__head h2 {
   font-weight: var(--font-weight-light);
-  font-size: clamp(var(--font-size-600),4.4vw,var(--web-font-size-section));
+  font-size: clamp(var(--font-size-600),4.4vw,var(--font-size-800));
   line-height: var(--font-line-height-tight);
   letter-spacing: var(--font-letter-spacing-tight);
 }

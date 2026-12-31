@@ -200,7 +200,7 @@ A chip can take the user to a page (the page of a tag) or open a modal (the deta
 - Hover: the line and the text turn `--color-ink`. The neutral chips (default, `--outline`) take `--color-surface-hover`. `--solid`, `--accent` and `--success` take a lighter fill. A category colour, `--pastel` and `--hatch` keep their fill. No glow: the glow belongs to buttons.
 - Pressed: the ink line doubles. Focus: the base focus ring (2px `--color-ink`).
 - Measured on hover: `--color-ink` on `--color-surface-hover` 15.7:1, `--color-ink-inverse` on the lighter solid 9.5:1, `--color-ink` on the lighter accent 6.6:1 and on the lighter success 6.7:1. Category fills do not change (6.9:1 or more).
-- Inside `eis-web-inverse` (a dark section of the web scope) the chip takes the dark roles by itself: light text on `--web-color-inverse-surface-hover` (14.7:1) on hover.
+- Inside `eis-web-inverse` (a dark section of the web scope) the chip takes the dark roles by itself: light text on `--color-neutral-800` (14.7:1) on hover.
 - A `<button>` chip has `type="button"`. A clickable chip never holds an `eis-chip__remove` button: a control cannot hold another control.
 - A chip in a row that is a link (a row of `eis-web-post-list`) is a `<span>`. The row link covers the row, so a link chip there cannot get the click.
 

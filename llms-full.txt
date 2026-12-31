@@ -187,8 +187,8 @@ Use the role above whenever one exists. Use these primitives directly **only** f
 | `--color-neutral-400` | `#a3a3a3` | Data ramp. |
 | `--color-neutral-500` | `#858585` | Data ramp. Icons and non-text graphics (3.4:1 on panel). Section labels in the app sidebar (`.eis-app-sidebar .eis-label`, author's choice). Never body text. |
 | `--color-neutral-600` | `#6d6d6d` | Data ramp. (As text, use `--color-ink-muted`.) |
-| `--color-neutral-700` | `#3a3a3a` | — (use `--web-color-inverse-hairline`). Never data, text or a page surface. |
-| `--color-neutral-800` | `#232323` | — (use `--web-color-inverse-surface-hover`). Never data, text or a page surface. |
+| `--color-neutral-700` | `#3a3a3a` | The hairline of `eis-web-inverse` only: the component applies it. Never data, text or a page surface. |
+| `--color-neutral-800` | `#232323` | The canvas, head, selected and hover surface of `eis-web-inverse` only: the component applies it. Never data, text or a page surface. |
 | `--color-neutral-900` | `#111111` | Data ramp, highest step. (As text, use `--color-ink`.) |
 
 ###### Data ramp
@@ -301,7 +301,7 @@ Rules:
 
 Only the light mode exists. Pieces MUST still use roles for surfaces/ink/line/accent so a dark mode can be added by redefining roles only.
 
-The web scope has one local dark section, `eis-web-inverse` (layout.md §7). It is not a mode: it redefines the roles inside one section with the `--web-color-inverse-*` tokens. Because pieces use roles, every element in it works with no dark variant. Measured: `--web-color-inverse-ink` on `--web-color-inverse-surface` 17.6:1, `--web-color-inverse-ink-muted` 7.5:1 (6.2:1 on `--web-color-inverse-surface-hover`), `--accent` as link hover text 5.6:1, `--web-color-inverse-hairline` 1.7:1 (a hairline, like `--color-hairline` on the canvas).
+The web scope has one local dark section, `eis-web-inverse` (layout.md §7). It is not a mode: it redefines the roles inside one section with neutral primitives (surface `--color-neutral-900`, hover `--color-neutral-800`, text `--color-neutral-0`, muted text `--color-neutral-400`, hairline `--color-neutral-700`). The web scope has no variables for these values: each one would only copy a primitive. Because pieces use roles, every element in it works with no dark variant. Measured: `--color-neutral-0` on `--color-neutral-900` 17.6:1, `--color-neutral-400` 7.5:1 (6.2:1 on `--color-neutral-800`), `--accent` as link hover text 5.6:1, `--color-neutral-700` 1.7:1 (a hairline, like `--color-hairline` on the canvas).
 
 ##### 7. Scope tokens
 
@@ -313,12 +313,10 @@ Use a scope token only inside that scope.
 | `--web-size-page` | 1280px | Max width of a documentation page. |
 | `--web-font-size-hero` | 134px | Hero title. Use `clamp(--font-size-700, 9vw, --web-font-size-hero)`. |
 | `--web-font-size-cta` | 100px | Closing call-to-action title. |
-| `--web-font-size-section` | = `--font-size-800` | Landing section titles. |
 | `--web-font-size-sub` | 16px | Hero sub-paragraph (`eis-web-hero__sub`). |
 | `--web-font-size-specimen` | 90px | Large type specimen. |
 | `--web-font-size-title` | 88px | Title of an article or content page (`eis-web-hero--article`). Use `clamp(--font-size-600, 6.4vw, --web-font-size-title)`. |
 | `--web-size-measure` | 640px | Max width of running text (`eis-web-prose`, the excerpt of a post): 70 to 75 characters a line at 18px. A length, not `ch`: `ch` changes with the font size. |
-| `--web-color-inverse-surface` · `-surface-hover` · `-ink` · `-ink-muted` · `-hairline` | neutral.900 · 800 · 0 · 400 · 700 | The roles of a dark section. `eis-web-inverse` applies them: use the component, not the variables (§6). |
 | `--app-size-sidebar` | 248px | Sidebar width. |
 | `--app-size-sidebar-collapsed` | 64px | Collapsed sidebar width: the toggle plus the side padding. |
 | `--app-size-main` | 1200px | Max width of the main content, without its padding. |
@@ -547,7 +545,7 @@ A chip can take the user to a page (the page of a tag) or open a modal (the deta
 - Hover: the line and the text turn `--color-ink`. The neutral chips (default, `--outline`) take `--color-surface-hover`. `--solid`, `--accent` and `--success` take a lighter fill. A category colour, `--pastel` and `--hatch` keep their fill. No glow: the glow belongs to buttons.
 - Pressed: the ink line doubles. Focus: the base focus ring (2px `--color-ink`).
 - Measured on hover: `--color-ink` on `--color-surface-hover` 15.7:1, `--color-ink-inverse` on the lighter solid 9.5:1, `--color-ink` on the lighter accent 6.6:1 and on the lighter success 6.7:1. Category fills do not change (6.9:1 or more).
-- Inside `eis-web-inverse` (a dark section of the web scope) the chip takes the dark roles by itself: light text on `--web-color-inverse-surface-hover` (14.7:1) on hover.
+- Inside `eis-web-inverse` (a dark section of the web scope) the chip takes the dark roles by itself: light text on `--color-neutral-800` (14.7:1) on hover.
 - A `<button>` chip has `type="button"`. A clickable chip never holds an `eis-chip__remove` button: a control cannot hold another control.
 - A chip in a row that is a link (a row of `eis-web-post-list`) is a `<span>`. The row link covers the row, so a link chip there cannot get the click.
 
@@ -1244,7 +1242,7 @@ Rules:
 | `eis-web-hero` (`__index`, `__meta`, `__lead`, `__sub`, `__actions`, `__top`, `__tags`, `__back`) | Hero block. The `h1` can hold one link (on a blog home, the latest post): ink, no underline, accent ink on hover. `__top` is a row above the title: `__tags` (clickable chips) at the left, `__back` (a mono link with a Lucide `arrow-left`) at the right edge. When the two do not fit, the back link goes to a line of its own above the chips, still at the right |
 | `eis-web-hero--plain` | A hero with no line art: its own bottom space and a smaller, tighter title (`clamp(--font-size-700, 7vw, --web-font-size-hero)`, three times the tight letter spacing). Write the parts in this order: `__index`, `h1`, `__meta`, `__lead`, `__actions` |
 | `eis-web-hero--article` | The head of an article or a content page: `__top`, the title (`clamp(--font-size-600, 6.4vw, --web-font-size-title)`, no rule under it), `__lead`, then `__meta` under a hairline, with the values in muted ink. No index, no line art. Put `eis-web-inverse` on it, or around it, for a dark head. See "Blog and content pages" below |
-| `eis-web-inverse` | A dark section of a web page: the head of an article, a dark band. It swaps the shared roles to the `--web-color-inverse-*` tokens. Every element and component inside works with no dark variant. Primary buttons turn light, default buttons turn dark, and chips, links and the focus ring follow. A local section, not a dark mode. Put it on a whole band (header and hero together): two dark blocks side by side can leave a thin seam |
+| `eis-web-inverse` | A dark section of a web page: the head of an article, a dark band. It swaps the shared roles to neutral primitives (tokens-usage.md §6). Every element and component inside works with no dark variant. Primary buttons turn light, default buttons turn dark, and chips, links and the focus ring follow. A local section, not a dark mode. Put it on a whole band (header and hero together): two dark blocks side by side can leave a thin seam |
 | `eis-web-prose` | The running text of an article, as a CMS writes it: `h2`, `h3`, `p`, `ul`, `ol`, `code`, `pre`, `blockquote`, `figure` + `figcaption`, `hr`, links. `--font-size-400`, `--font-line-height-relaxed`, at most `--web-size-measure` (640px) wide. Each `h2` gets its number above it (`01 /`). Write no class inside it |
 | `eis-web-post` (`__index`, `__date`, `__title`, `__excerpt`, `__meta`, `__tags`) | One entry of a list of posts, on an `<article>`. Parts: number, `<time>`, title (`h2`/`h3` with one link), excerpt and a meta row. The meta row holds a `<ul>` of tags and optional `<span>` chips (Members, Paid) |
 | `eis-web-post-list` (`--compact`) | A list of posts (`<ol>` of `eis-web-post`): rows split by a hairline on the 12-column grid (number, date, title and excerpt, tags at the right). The whole row is the link: the title link covers the row, so write one `<a>` per row. On hover the title turns accent ink. Below 1024px the row stacks, below 760px the number takes a narrow first column. `--compact`: related posts under an article. Smaller rows, no excerpt, the hover and focus paint the row, no rule under the last row |

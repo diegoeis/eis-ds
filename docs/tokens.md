@@ -49,7 +49,7 @@ Reserved properties (`$` prefix):
 | `$deprecated` | token or group | `true` or a string pointing to the replacement. A token is never deleted without passing through here first. |
 | `$extensions` | token or group | Custom data, always under the `com.diegoeis.eis-ds` key. E.g.: provenance of the decision. |
 | `$extends` | group | Inherits another group (deep merge). Avoid, unless a mode really is a variation of another. |
-| `$root` | inside a group | "Default" token of a group that also has variations (`color.ink.$root`, `color.ink.muted`). |
+| `$root` | inside a group | "Default" token of a group that also has variations (`color.accent.$root`, `color.accent.strong`). |
 
 ## 3. Names
 
@@ -62,13 +62,13 @@ Reserved properties (`$` prefix):
 - All lowercase, `kebab-case`, no spaces or accents: `line-height`, not `Line Height`.
 - Never two names that differ only in case.
 - Path = category › property › variant, from general to specific: `color.neutral.900`, `spacing.sm`, `font.size.300`.
-- **The groups that `DESIGN.md` names use the names of the DESIGN.md format.** The group is `color`, `spacing`, `rounded` or `typography`. A colour role is named for its job (`canvas`, `hairline`, `ink`, `ink-muted`). Space and radius use t-shirt sizes: `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, `xxxl`, and `full` for the pill radius. See §3b.
+- **The groups that `DESIGN.md` names use the names of the DESIGN.md format.** The group is `color`, `spacing`, `rounded` or `typography`. A colour role is named for its job (`canvas`, `hairline`, `primary`, `on-primary`). Space and radius use t-shirt sizes: `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, `xxxl`, and `full` for the pill radius. See §3b.
 - The other numeric scales (`color.neutral`, `font.size`, `width`) use steps of 100 (`100`, `200`, `300`…) to leave room for insertion without renaming.
 - A palette name describes **what it is** (`color.neutral.900`). A role name describes **what it is for** (`color.surface.panel`, `color.ink.muted`). Never mix them.
-- Text and icons on a fill are `on-<fill>` when that text needs a role of its own. Today none does: text on an ink fill is `color.ink.inverse`, and text on the accent and status fills is `color.neutral.900` (§4).
+- Text and icons on a fill are `on-<fill>`: `color.on-primary`, `color.on-accent`.
 
 **From path to CSS:** replace `.` with `-` and prefix with `--`.
-`color.neutral.900` → `--color-neutral-900`. For `$root`, the segment is dropped: `color.ink.$root` → `--color-ink`.
+`color.neutral.900` → `--color-neutral-900`. For `$root`, the segment is dropped: `color.accent.$root` → `--color-accent`.
 
 ## 3b. Tokens, CSS and DESIGN.md use one name
 
@@ -78,7 +78,7 @@ Reserved properties (`$` prefix):
 |---|---|---|
 | `colors.canvas` | `color.canvas` | `--color-canvas` |
 | `colors.surface-panel` | `color.surface.panel` | `--color-surface-panel` |
-| `colors.accent-ink` | `color.accent.ink` | `--color-accent-ink` |
+| `colors.on-accent` | `color.on-accent` | `--color-on-accent` |
 | `colors.neutral.200` | `color.neutral.200` | `--color-neutral-200` |
 | `spacing.sm` | `spacing.sm` | `--spacing-sm` |
 | `rounded.full` | `rounded.full` | `--rounded-full` |
@@ -94,20 +94,21 @@ Reserved properties (`$` prefix):
 | Layer | Folder | Content | Consumed by |
 |---|---|---|---|
 | Primitives | `src/shared/tokens/primitive/` | Raw values: the palette (`color.neutral`, `color.orange`, `color.category`…), the space scale, the radii, the fonts. | Pieces, for everything without a semantic role. |
-| Semantics | `src/shared/tokens/semantic/` | Colour roles that carry meaning (`color.canvas`, `color.surface`, `color.hairline`, `color.ink`, `color.accent.ink`) and text styles (`typography`). They point to primitives by reference. | Pieces, whenever the role exists. |
+| Semantics | `src/shared/tokens/semantic/` | Colour roles that carry meaning (`color.canvas`, `color.surface`, `color.hairline`, `color.ink`, `color.primary`, `color.accent`…) and text styles (`typography`). They point to primitives by reference. | Pieces, whenever the role exists. |
 
 Both layers put their colours in the group `color`, so every colour variable starts with `--color-`. The layer is the folder of the file, not a prefix of the name.
 
-- **A variable exists only if it adds meaning: a value that changes in some context.** A context is a mode (`[data-mode]`, §7) or a local override in the CSS (`.eis-web-inverse` swaps the roles in a dark section). A token that points to the same variable in every context is a copy of that variable. A copy is not added, and the pieces use the original variable. "Same value today, another role" is a copy too: add the role when its value changes.
+- **A variable exists only if it adds meaning: a behaviour or a value that changes in some context.** A colour role gives a behaviour: what the colour does in the interface (a status, an action, a surface, the text on a fill). A role stays even when its value is the same as the value of another variable in every context: `--color-success` (= `--color-green-500`), `--color-primary` (= `--color-ink`) and `--color-surface-raised` (= `--color-surface-panel`) are roles. A context is a mode (`[data-mode]`, §7) or a local override in the CSS (`.eis-web-inverse` swaps the roles in a dark section).
+- **A copy is not added.** A copy is a variable that only repeats the value of another variable and gives no behaviour of its own: a variable per property of a text style (it repeats a primitive, the text style is the class), or a scope variable that holds a value of `eis-web-inverse` (it repeats a primitive, the role gives the behaviour). The pieces use the original variable.
 - **A text style is a class, not variables.** The composite token `typography.<name>` defines the class `.eis-typography-<name>` and the text style of `DESIGN.md`. The build gives it no CSS variable, because each of its values is a primitive in every context. A component that needs the style without the class uses the primitives of the style (`docs/manual/tokens-usage.md` §5).
 - **Using the primitive directly is normal** for space (`--spacing-*`), radius (`--rounded-*`), border, font size and weight, and for the chart gray scale (`--color-neutral-200 · 400 · 600 · 900`).
-- **Surface, text and line colours always through the role** (`--color-surface-panel`, `--color-ink-muted`, `--color-hairline`), never through the primitive: a context swaps the role. A colour with the same value in every context (the accent `--color-orange-500`, the status colours, the text on them) has no role, and the pieces use the primitive. When a new mode changes it, the role is added with the mode.
+- **Surface, text, line and accent colors always through the role** (`--color-surface-panel`, `--color-ink-muted`, `--color-accent`), never through the primitive, because that is what changes when a new mode is added.
 - When creating dark mode, reassess the chart scale: if it needs to invert, then it gets semantic roles.
 
 ## 5. References (aliases)
 
 - Standard syntax: curly braces with the full path, `"$value": "{color.neutral.900}"`.
-- A reference points to a **token**, never to a group. For a group's default, use `{color.ink.$root}`.
+- A reference points to a **token**, never to a group. For a group's default, use `{color.accent.$root}`.
 - Chained references are allowed (`a → b → c`). A circular reference is an error.
 - The type does not need to be repeated in an alias. It inherits the type of the referenced token.
 - JSON Pointer (`{ "$ref": "#/color/neutral/900/$value/components/0" }`) only when you need part of a composite value. In eis-ds this should be rare.

@@ -453,7 +453,7 @@
   padding-inline-start: var(--spacing-xxxl) !important;
 }
 
-/* background: the fill roles (ink is the dark fill), the accent and status fills, the category colours, none */
+/* background: the fill roles, the category colours, none */
 .eis-bg-canvas {
   background-color: var(--color-canvas) !important;
 }
@@ -474,20 +474,28 @@
   background-color: var(--color-surface-hover) !important;
 }
 
-.eis-bg-ink {
-  background-color: var(--color-ink) !important;
+.eis-bg-surface-raised {
+  background-color: var(--color-surface-raised) !important;
 }
 
-.eis-bg-orange-500 {
-  background-color: var(--color-orange-500) !important;
+.eis-bg-surface-inverse {
+  background-color: var(--color-surface-inverse) !important;
 }
 
-.eis-bg-green-500 {
-  background-color: var(--color-green-500) !important;
+.eis-bg-primary {
+  background-color: var(--color-primary) !important;
 }
 
-.eis-bg-red-500 {
-  background-color: var(--color-red-500) !important;
+.eis-bg-accent {
+  background-color: var(--color-accent) !important;
+}
+
+.eis-bg-success {
+  background-color: var(--color-success) !important;
+}
+
+.eis-bg-danger {
+  background-color: var(--color-danger) !important;
 }
 
 .eis-bg-category-pink {
@@ -553,28 +561,24 @@
   border-color: var(--color-accent-ink) !important;
 }
 
-.eis-border-orange-500 {
-  border-color: var(--color-orange-500) !important;
+.eis-border-success-ink {
+  border-color: var(--color-success-ink) !important;
 }
 
-.eis-border-orange-700 {
-  border-color: var(--color-orange-700) !important;
+.eis-border-danger-ink {
+  border-color: var(--color-danger-ink) !important;
 }
 
-.eis-border-green-500 {
-  border-color: var(--color-green-500) !important;
+.eis-border-accent {
+  border-color: var(--color-accent) !important;
 }
 
-.eis-border-green-700 {
-  border-color: var(--color-green-700) !important;
+.eis-border-success {
+  border-color: var(--color-success) !important;
 }
 
-.eis-border-red-500 {
-  border-color: var(--color-red-500) !important;
-}
-
-.eis-border-red-700 {
-  border-color: var(--color-red-700) !important;
+.eis-border-danger {
+  border-color: var(--color-danger) !important;
 }
 
 .eis-border-0 {

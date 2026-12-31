@@ -5,8 +5,8 @@ Which variable to use for what. Shared variables come from `src/shared/css/token
 **One name everywhere.** A variable has the name of its token in `DESIGN.md` (the file at the repository root that describes the system to coding agents): `colors.canvas` is `--color-canvas`, `spacing.sm` is `--spacing-sm`, `rounded.full` is `--rounded-full`, `typography.body` is the class `eis-typography-body` (a text style has no variables: [§5](#5-type)).
 
 **Two layers.**
-- **Semantic roles** (`--color-canvas`, `--color-surface-*`, `--color-hairline`, `--color-ink*`, `--color-accent-ink`) carry meaning and change value in some context: today the dark section `eis-web-inverse` swaps all of them, later a mode (dark, paper). For backgrounds, text and lines you **MUST** use the role when one exists, never the primitive behind it.
-- **Primitives** (`--color-neutral-*`, `--color-orange-*`, `--color-green-*`, `--color-red-*`, `--color-category-*`, `--spacing-*`, `--rounded-*`, `--width-*`, `--border-*`, `--font-*`): use them directly for everything that has no role: the accent and status fills, the text on them, spacing, radii, type, the grey ramp for data and the category hues. A variable exists only when its value changes in some context (`docs/tokens.md` §4): a name that copies a primitive in every context is not added.
+- **Semantic roles** (`--color-canvas`, `--color-surface-*`, `--color-ink*`, `--color-hairline`, `--color-primary`, `--color-accent*`, `--color-on-*`) carry meaning: each one is a behaviour (a status, an action, a surface, the text on a fill). A role exists even when its value is the same as another variable today, because a mode (dark, paper) can change it. For backgrounds, text, lines and the accent colour you **MUST** use the role, never the primitive behind it.
+- **Primitives** (`--color-neutral-*`, `--color-category-*`, `--spacing-*`, `--rounded-*`, `--width-*`, `--border-*`, `--font-*`): use them directly for everything that has no role: spacing, radii, type sizes and weights, the grey ramp for data and the category hues.
 
 **No raw values.** You MUST NOT write a hex, rgb, px font size, px spacing or radius in piece CSS. If a value is missing, the token is missing: add it (see `docs/tokens.md`), don't hard-code it. [§8](#8-allowed-raw-values) lists the allowed exceptions.
 
@@ -17,34 +17,35 @@ Which variable to use for what. Shared variables come from `src/shared/css/token
 | Variable | Value | Use for | MUST NOT |
 |---|---|---|---|
 | `--color-canvas` | `#f7f7f7` | Page background. Hover background of secondary/ghost controls. Background of an open disclosure summary. | Use as a card or panel background. |
-| `--color-surface-panel` | `#ffffff` | Panels, the app sidebar, inputs, table backgrounds: the surface that holds content. The background of a default button. The second and **last** surface level. | Stack a panel inside a panel to get a third level. Use a line instead. |
+| `--color-surface-raised` | `#ffffff` | Background of a default button: a control raised above the canvas. Same value as `--color-surface-panel` today, another role (see the note below the table). | Use for panels, cards or other page areas. It is not a third surface level. |
+| `--color-surface-panel` | `#ffffff` | Panels, the app sidebar, inputs, table backgrounds: the surface that holds content. The second and **last** surface level. | Stack a panel inside a panel to get a third level. Use a line instead. |
+| `--color-surface-inverse` | `#111111` | The dark surface: active nav item, checked tab, table head, solid chip, black button (`eis-button--black`), code block. | Use for large areas. |
+| `--color-primary` | `#111111` | **Fill** of the main action of a view or of a panel: the primary button (`eis-button--primary`). Ink, not the accent. Same value as `--color-surface-inverse` today, another role. | Use it for a surface that is not an action (that is `--color-surface-inverse`). |
+| `--color-on-primary` | `#f7f7f7` | Text and icons **on** a `--color-primary` fill. 17.6:1. | Put on `--color-accent` (use `--color-on-accent`). |
+| `--color-hairline` | `#cfcfcf` | **Every** border, divider and hairline: panels, table rows, separators, chip outlines. | Use `--color-ink` or any darker grey for borders of shapes, panels or cards. |
+| `--color-ink` | `#111111` | Primary text, headings, numbers, checked controls, focus outline. | — |
+| `--color-ink-muted` | `#6d6d6d` | Secondary text, metadata, placeholders, **outlines of interactive controls** (input, checkbox, radio, switch). 5.2:1 on panel, 4.8:1 on canvas, 4.5:1 on selected. | Use for decorative borders (that is `--color-hairline`). Put on `--color-surface-hover` (4.3:1) or `--color-surface-head` (3.8:1): both fail. |
+| `--color-ink-inverse` | `#f7f7f7` | Text on `--color-surface-inverse`. | Put on `--color-accent` (use `--color-on-accent`). |
+| `--color-accent` | `#f35919` | **Fills and marks** for the one thing that matters: overdue, conflict, urgent, record. | Use as text on light surfaces (3.1:1, fails). Decorate. Exceed ~5% of the visible area. |
+| `--color-accent-ink` | `#b5400c` | The accent **as text**: overdue dates, error messages, current breadcrumb item. 4.7:1 on canvas. | Use as a fill. |
+| `--color-on-accent` | `#111111` | Text and icons placed **on** a `--color-accent` fill. 5.6:1. | Use white on `--color-accent` (3.1:1, fails). |
+| `--color-success` | `#2a9d5c` | **Fills** for a positive state: done, saved, sent. Also the save button when the page needs one (`eis-button--success`). | Use as text on light surfaces (2.9:1, fails). Use it to decorate or to compete with the accent. |
+| `--color-success-ink` | `#16753f` | Success **as text**: "Saved", "Sent". 4.8:1 on canvas. | Use as a fill. |
+| `--color-on-success` | `#111111` | Text and icons **on** a `--color-success` fill. 5.5:1. | Use white on `--color-success` (3.5:1, fails). |
+| `--color-danger` | `#e5484d` | **Fill** of a danger button on hover. | Use as text (use `--color-danger-ink`), or to decorate. |
+| `--color-danger-ink` | `#b42318` | Danger **as text** and the line of a danger button. 6.6:1 on white. | Use as a fill. |
+| `--color-on-danger` | `#111111` | Text **on** a `--color-danger` fill. 4.8:1. | Use white on `--color-danger` (3.9:1, fails). |
 | `--color-surface-head` | `#dddddd` | Head strip of a panel. Text on it is `--color-ink` (13.9:1). `eis-mono` and an outline chip in the head take `--color-ink` by themselves. `eis-label` is always `--color-ink`. | Put `--color-ink-muted` on it (3.8:1, fails). Use as a page area. |
 | `--color-surface-selected` | `#f0f0f0` | Background of a selected table row: the row has `aria-selected="true"`. `eis-table` sets it. Every text role passes on it (`--color-ink` 16.6:1, `--color-ink-muted` 4.5:1, `--color-accent-ink` 5.0:1). | Use as a page area, a panel or a hover. |
 | `--color-surface-hover` | `#eaeaea` | Background of a closed disclosure summary under the pointer. `eis-disclosure` sets it. Text on it is `--color-ink` (15.7:1): `eis-mono` in the summary takes `--color-ink` on hover by itself. `eis-label` is always `--color-ink`. `--color-accent-ink` passes (4.7:1). | Put `--color-ink-muted` on it (4.3:1, fails). Use as a page area or a selected state. |
-| `--color-hairline` | `#cfcfcf` | **Every** border, divider and hairline: panels, table rows, separators, chip outlines. | Use `--color-ink` or any darker grey for borders of shapes, panels or cards. |
-| `--color-ink` | `#111111` | Primary text, headings, numbers, checked controls, focus outline. Also the **dark fill**: the primary button (`eis-button--primary`, the main action of a view or of a panel: ink, not the accent), the black button, the active nav item, the checked tab, the table head, the solid chip, the code block. | Use the dark fill for large areas. |
-| `--color-ink-muted` | `#6d6d6d` | Secondary text, metadata, placeholders, **outlines of interactive controls** (input, checkbox, radio, switch). 5.2:1 on panel, 4.8:1 on canvas, 4.5:1 on selected. | Use for decorative borders (that is `--color-hairline`). Put on `--color-surface-hover` (4.3:1) or `--color-surface-head` (3.8:1): both fail. |
-| `--color-ink-inverse` | `#f7f7f7` | Text and icons **on** an ink fill. 17.6:1. | Put on `--color-orange-500` (use `--color-neutral-900`). |
-| `--color-accent-ink` | `#b5400c` | The accent **as text**: overdue dates, error messages, current breadcrumb item, a link under the pointer. 4.7:1 on canvas. In `eis-web-inverse` it becomes `--color-orange-500`. | Use as a fill. |
 
-### Accent and status: palette colours with no role
-
-These colours have the same value in every context, so they have no role (`docs/tokens.md` §4). Use the primitive.
-
-| Variable | Value | Use for | MUST NOT |
-|---|---|---|---|
-| `--color-orange-500` | `#f35919` | The **accent**: fills and marks for the one thing that matters: overdue, conflict, urgent, record. | Use as text on light surfaces (3.1:1, fails). Decorate. Exceed ~5% of the visible area. |
-| `--color-green-500` | `#2a9d5c` | **Success fill** for a positive state: done, saved, sent. Also the save button when the page needs one (`eis-button--success`). | Use as text on light surfaces (2.9:1, fails). Use it to decorate or to compete with the accent. |
-| `--color-green-700` | `#16753f` | Success **as text**: "Saved", "Sent". 4.8:1 on canvas. | Use as a fill. |
-| `--color-red-500` | `#e5484d` | **Danger fill** of a danger button on hover. | Use as text (use `--color-red-700`), or to decorate. |
-| `--color-red-700` | `#b42318` | Danger **as text** and the line of a danger button. 6.6:1 on white. | Use as a fill. |
-| `--color-neutral-900` | `#111111` | Text and icons **on** an accent, success or danger fill: 5.6:1, 5.5:1, 4.8:1. It does not follow `--color-ink` in `eis-web-inverse`: the fills stay the same there. | Use white on these fills (3.1:1, 3.5:1, 3.9:1: all fail). |
+**`--color-surface-panel` and `--color-surface-raised` have the same value today (white), with two roles.** `--color-surface-panel` is a surface that holds content (panel, sidebar, field, table). `--color-surface-raised` is a control raised above the canvas (the default button). Keep both: a mode (dark, paper) can give them different values. Use the role of the job, never the one with the right colour.
 
 ### Accent budget
 
 - One accent per piece. If two things compete for it, one of them is not important.
 - Small state marks do not count for this rule: a count badge (`eis-app-nav__count--accent`), an overdue dot, a due date in `--color-accent-ink`. They can be on the same piece as the one accent action.
-- Accent covers ≤ 5% of the area. Exception: one "accent block" (a whole section in `--color-orange-500`) per page, declared on purpose.
+- Accent covers ≤ 5% of the area. Exception: one "accent block" (a whole section in `--color-accent`) per page, declared on purpose.
 - Normal data is grey. Accent marks only the exception.
 
 ### Pairing quick-reference
@@ -55,9 +56,9 @@ These colours have the same value in every context, so they have no role (`docs/
 | `--color-surface-panel` | `--color-ink` | `--color-ink-muted` | `--color-accent-ink` |
 | `--color-surface-selected` | `--color-ink` | `--color-ink-muted` | `--color-accent-ink` |
 | `--color-surface-hover` | `--color-ink` | — (use `--color-ink`) | `--color-accent-ink` |
-| `--color-ink` | `--color-ink-inverse` | — | — |
-| `--color-orange-500` | `--color-neutral-900` | — | — |
-| `--color-green-500` | `--color-neutral-900` | — | — |
+| `--color-surface-inverse` | `--color-ink-inverse` | — | — |
+| `--color-accent` | `--color-on-accent` | — | — |
+| `--color-success` | `--color-on-success` | — | — |
 
 Any other pair MUST be measured (WCAG 2.1: 4.5:1 text, 3:1 large text and UI graphics) before use.
 
@@ -67,7 +68,7 @@ Use the role above whenever one exists. Use these primitives directly **only** f
 
 | Variable | Value | Direct use allowed for |
 |---|---|---|
-| `--color-white` | `#ffffff` | — (use `--color-surface-panel`) |
+| `--color-white` | `#ffffff` | — (use `--color-surface-panel` / `--color-surface-raised`) |
 | `--color-neutral-0` | `#f7f7f7` | — (use `--color-canvas` / `--color-ink-inverse`) |
 | `--color-neutral-50` | `#f0f0f0` | — (use `--color-surface-selected`) |
 | `--color-neutral-100` | `#eaeaea` | — (use `--color-surface-hover`) |
@@ -84,11 +85,11 @@ Use the role above whenever one exists. Use these primitives directly **only** f
 
 Ordinal data (age, volume, intensity) goes from light to dark, low to high:
 
-`--color-neutral-200` → `300` → `400` → `500` → `600` → `900`, and `--color-orange-500` for the exception (overdue, anomaly).
+`--color-neutral-200` → `300` → `400` → `500` → `600` → `900`, and `--color-accent` for the exception (overdue, anomaly).
 
 - Use as many steps as there are buckets, keeping the order. With fewer than 6 buckets, prefer skipping steps so neighbours differ more (e.g. 4 buckets: `200 · 400 · 600 · 900`).
 - `200` and `300` are close (1.15:1). Don't put them next to each other when the difference matters.
-- No hues for data. Status colours: `--color-green-500` (green) for a positive state, `--color-red-500` (red) only on a remove/delete button. The accent still marks problems.
+- No hues for data. Status colours: `--color-success` (green) for a positive state, `--color-danger` (red) only on a remove/delete button. The accent still marks problems.
 
 ### Category colours
 
@@ -110,7 +111,7 @@ Seven hues tell groups apart: a team, a project, a topic, a calendar type. They 
 - `--color-category-green` is the green category. `--color-green-500` and `--color-green-700` are the success colours. Do not use one for the other.
 - Text and icons on a category colour are `--color-ink`. `--color-ink-muted` fails on some of them (1.9:1 on pink). White fails on all of them.
 - Use: chip fills, tag and legend dots, calendar events, illustration.
-- Do not use: as text, as a page or panel surface, for a state (use `--color-orange-500`, `--color-green-500`, `--color-red-500`), for ordinal data (use the data ramp).
+- Do not use: as text, as a page or panel surface, for a state (use `--color-accent`, `--color-success`, `--color-danger`), for ordinal data (use the data ramp).
 - The fills are light. They do not reach 3:1 against the canvas (pastel yellow is 1.1:1). The text inside carries the meaning, so this is correct for a chip. A shape with no text in a category colour needs a `--color-hairline` border.
 
 ## 3. Space
@@ -188,7 +189,7 @@ Rules:
 
 ## 6. Mode
 
-Only the light mode exists. Pieces MUST still use the roles for surfaces, text and lines, so a context can swap them: `eis-web-inverse` today, a dark mode later. When a mode needs a colour that has no role yet (the accent on a dark page), the role is added with the mode.
+Only the light mode exists. Pieces MUST still use roles for surfaces/ink/line/accent so a dark mode can be added by redefining roles only.
 
 The web scope has one local dark section, `eis-web-inverse` (layout.md §7). It is not a mode: it redefines the roles inside one section with neutral primitives (surface `--color-neutral-900`, hover `--color-neutral-800`, text `--color-neutral-0`, muted text `--color-neutral-400`, hairline `--color-neutral-700`). The web scope has no variables for these values: each one would only copy a primitive. Because pieces use roles, every element in it works with no dark variant. Measured: `--color-neutral-0` on `--color-neutral-900` 17.6:1, `--color-neutral-400` 7.5:1 (6.2:1 on `--color-neutral-800`), `--accent` as link hover text 5.6:1, `--color-neutral-700` 1.7:1 (a hairline, like `--color-hairline` on the canvas).
 

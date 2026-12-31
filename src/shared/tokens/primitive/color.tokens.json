@@ -1,7 +1,7 @@
 {
   "color": {
     "$type": "color",
-    "$description": "Colours. The palette first (neutral, orange, green, red, category). Pieces use orange, green and red directly for the accent and the status colours, which have the same value in every context, and the neutral ramp and the categories only for data and groups. Then the roles (canvas, surface, hairline, ink, accent-ink): pieces use these for every surface, text and line, because a context (eis-web-inverse) swaps them.",
+    "$description": "Colours. The palette first (neutral, orange, green, red, category): pieces use it only for data and categories. Then the roles (canvas, surface, hairline, ink, primary, accent, success, danger): pieces use these for every surface, text, line and accent.",
     "white": {
       "$value": {
         "colorSpace": "srgb",
@@ -12,7 +12,7 @@
         ],
         "hex": "#ffffff"
       },
-      "$description": "Pure white. For color.surface.panel (panels, sidebar, the default button). Not a third page surface."
+      "$description": "Pure white. For color.surface.panel (panels, sidebar) and color.surface.raised (controls). Not a third page surface."
     },
     "neutral": {
       "$description": "Cool neutral ramp. Kept deliberately small; no two steps within ~4 hex points.",

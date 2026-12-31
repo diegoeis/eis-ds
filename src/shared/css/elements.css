@@ -125,7 +125,7 @@
 
 /* ---------- button: rectangle, uppercase mono. Acts. ---------- */
 :is(.eis-button, [class^="eis-button--"], [class*=" eis-button--"]) {
-  --bg: var(--color-surface-panel);
+  --bg: var(--color-surface-raised);
   --fg: var(--color-ink);
   --bd: var(--color-hairline);
   --bg-hover: var(--color-canvas);
@@ -159,56 +159,56 @@
   box-shadow: 0 0 0 3px color-mix(in srgb,var(--glow) 28%,transparent),0 4px 15px color-mix(in srgb,var(--glow) 64%,transparent);
 }
 
-/* primary = the main action of a view or of a panel (each Save of a settings page): an ink fill */
+/* primary = the main action of a view or of a panel (each Save of a settings page). --color-primary: an ink fill */
 .eis-button--primary {
-  --bg: var(--color-ink);
-  --fg: var(--color-ink-inverse);
-  --bd: var(--color-ink);
-  --bg-hover: color-mix(in srgb,var(--color-ink) 80%,var(--color-surface-panel));
+  --bg: var(--color-primary);
+  --fg: var(--color-on-primary);
+  --bd: var(--color-primary);
+  --bg-hover: color-mix(in srgb,var(--color-primary) 80%,var(--color-surface-panel));
   --bd-hover: var(--bg-hover);
-  --glow: var(--color-ink);
+  --glow: var(--color-primary);
 }
 
-/* black = the dark fill as a button that is not the main action (a pressed choice). Same CSS as primary */
+/* black = the inverse surface as a button. Same look as primary today, another role */
 .eis-button--black {
-  --bg: var(--color-ink);
+  --bg: var(--color-surface-inverse);
   --fg: var(--color-ink-inverse);
-  --bd: var(--color-ink);
-  --bg-hover: color-mix(in srgb,var(--color-ink) 80%,var(--color-surface-panel));
+  --bd: var(--color-surface-inverse);
+  --bg-hover: color-mix(in srgb,var(--color-surface-inverse) 80%,var(--color-surface-panel));
   --bd-hover: var(--bg-hover);
-  --glow: var(--color-ink);
+  --glow: var(--color-surface-inverse);
 }
 
 .eis-button--accent {
-  --bg: var(--color-orange-500);
-  --fg: var(--color-neutral-900);
-  --bd: var(--color-orange-500);
-  --bg-hover: color-mix(in srgb,var(--color-orange-500) 85%,var(--color-surface-panel));
+  --bg: var(--color-accent);
+  --fg: var(--color-on-accent);
+  --bd: var(--color-accent);
+  --bg-hover: color-mix(in srgb,var(--color-accent) 85%,var(--color-surface-panel));
   --bd-hover: var(--bg-hover);
-  --glow: var(--color-orange-500);
+  --glow: var(--color-accent);
 }
 
 .eis-button--success {
-  --bg: var(--color-green-500);
-  --fg: var(--color-neutral-900);
-  --bd: var(--color-green-500);
-  --bg-hover: color-mix(in srgb,var(--color-green-500) 85%,var(--color-surface-panel));
+  --bg: var(--color-success);
+  --fg: var(--color-on-success);
+  --bd: var(--color-success);
+  --bg-hover: color-mix(in srgb,var(--color-success) 85%,var(--color-surface-panel));
   --bd-hover: var(--bg-hover);
-  --glow: var(--color-green-500);
+  --glow: var(--color-success);
 }
 
 /* danger: a ghost with a red line and red text; on hover it fills red. For Remove, Delete */
 .eis-button--danger {
   --bg: transparent;
-  --fg: var(--color-red-700);
-  --bd: var(--color-red-700);
-  --bg-hover: var(--color-red-500);
-  --bd-hover: var(--color-red-500);
-  --glow: var(--color-red-500);
+  --fg: var(--color-danger-ink);
+  --bd: var(--color-danger-ink);
+  --bg-hover: var(--color-danger);
+  --bd-hover: var(--color-danger);
+  --glow: var(--color-danger);
 }
 
 .eis-button--danger:hover {
-  color: var(--color-neutral-900);
+  color: var(--color-on-danger);
 }
 
 .eis-button--ghost {
@@ -305,25 +305,25 @@
 }
 
 .eis-chip--solid {
-  --bg: var(--color-ink);
+  --bg: var(--color-surface-inverse);
   --fg: var(--color-ink-inverse);
-  --bg-hover: color-mix(in srgb,var(--color-ink) 80%,var(--color-surface-panel));
+  --bg-hover: color-mix(in srgb,var(--color-surface-inverse) 80%,var(--color-surface-panel));
   --fg-hover: var(--color-ink-inverse);
   --bd-hover: var(--bg-hover);
 }
 
 .eis-chip--accent {
-  --bg: var(--color-orange-500);
-  --fg: var(--color-neutral-900);
-  --bg-hover: color-mix(in srgb,var(--color-orange-500) 85%,var(--color-surface-panel));
-  --fg-hover: var(--color-neutral-900);
+  --bg: var(--color-accent);
+  --fg: var(--color-on-accent);
+  --bg-hover: color-mix(in srgb,var(--color-accent) 85%,var(--color-surface-panel));
+  --fg-hover: var(--color-on-accent);
 }
 
 .eis-chip--success {
-  --bg: var(--color-green-500);
-  --fg: var(--color-neutral-900);
-  --bg-hover: color-mix(in srgb,var(--color-green-500) 85%,var(--color-surface-panel));
-  --fg-hover: var(--color-neutral-900);
+  --bg: var(--color-success);
+  --fg: var(--color-on-success);
+  --bg-hover: color-mix(in srgb,var(--color-success) 85%,var(--color-surface-panel));
+  --fg-hover: var(--color-on-success);
 }
 
 /* category colours: tell groups apart, never a state. --pastel mixes the same hue with white */
@@ -896,7 +896,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
 }
 
 .eis-tabs input:checked + span {
-  background: var(--color-ink);
+  background: var(--color-surface-inverse);
   color: var(--color-ink-inverse);
 }
 
@@ -932,7 +932,7 @@ fieldset[aria-invalid="true"] > .eis-multiselect {
 .eis-table thead th {
   border-top: 0;
   padding-block: calc(var(--spacing-xs) * 1.5);
-  background: var(--color-ink);
+  background: var(--color-surface-inverse);
   font-family: var(--font-family-mono);
   font-size: var(--font-size-100);
   font-weight: var(--font-weight-medium);
@@ -1172,7 +1172,7 @@ hr {
   width: var(--spacing-xs);
   height: var(--spacing-xs);
   border-radius: 50%;
-  background: var(--color-orange-500);
+  background: var(--color-accent);
 }
 
 @media (max-width:760px) {
@@ -1263,7 +1263,7 @@ hr {
 }
 
 :is(.eis-modal, [class^="eis-modal--"], [class*=" eis-modal--"])::backdrop {
-  background: color-mix(in srgb,var(--color-ink) 24%,transparent);
+  background: color-mix(in srgb,var(--color-surface-inverse) 24%,transparent);
   -webkit-backdrop-filter: blur(calc(var(--spacing-xs) / 2));
   backdrop-filter: blur(calc(var(--spacing-xs) / 2));
 }

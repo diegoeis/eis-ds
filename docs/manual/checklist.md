@@ -8,7 +8,7 @@ Run this before calling a piece, element or token done. Every box must be true.
 - [ ] Uses only shared classes and the classes of its own scope.
 - [ ] Scope CSS or a page in `site/` changed? `python3 scripts/check-css.py` passes.
 - [ ] No raw colours, font sizes, spacing or radii (only the exceptions in `tokens-usage.md` §8).
-- [ ] Backgrounds, text and lines use roles (`--color-canvas`, `--color-surface-*`, `--color-ink*`, `--color-hairline`, `--color-accent-ink`), not primitives. The accent and status fills use their primitive (`--color-orange-500`, `--color-green-*`, `--color-red-*`): they have no role.
+- [ ] Backgrounds, text, lines and accent use roles (`--color-surface-*`, `--color-ink*`, `--color-hairline`, `--color-accent*`), not primitives.
 - [ ] Does not restyle any element from `elements.css`.
 - [ ] Every class of the system starts with `eis-`. Every `eis-*` class on the page exists in eis-ds. Classes of your own page CSS use your own prefix (`doc-` on the pages of this repository).
 - [ ] Variants change colour only.
@@ -41,7 +41,7 @@ Run this before calling a piece, element or token done. Every box must be true.
 ## Contrast
 
 - [ ] You measured every text/background pair that is not in the pairing table (`tokens-usage.md` §1): ≥ 4.5:1 text, ≥ 3:1 large text and UI graphics.
-- [ ] No white or `--color-ink-inverse` on `--color-orange-500`. No `--color-orange-500` as text.
+- [ ] No white or `--color-ink-inverse` on `--color-accent`. No `--color-accent` as text.
 
 ## Responsive
 
